@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl" data-theme="kali">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2d">
+  <title>Szymon Harciarek — Cybersecurity Portfolio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+  <script src="./filesystem.js" defer></script>
+  <script src="./projects.js" defer></script>
+  <script src="./terminal.js" defer></script>
+</head>
+<body>
+  <header class="system-bar">
+    <details class="start">
+      <summary><span aria-hidden="true">▦</span> Aplikacje</summary>
+      <nav id="app-menu" aria-label="Menu aplikacji"></nav>
+    </details>
+    <nav id="tasks" aria-label="Pasek zadań"></nav>
+    <time id="clock" aria-label="Czas lokalny"></time>
+  </header>
+  <main class="desktop" aria-label="Pulpit portfolio">
+    <nav class="dock" aria-label="Aplikacje">
+      <button class="shortcut" type="button" aria-controls="about" aria-expanded="false">
+        <span class="file-icon" aria-hidden="true">txt</span>
+        O mnie
+      </button>
+      <button class="shortcut" type="button" aria-controls="projects" aria-expanded="false">
+        <span class="file-icon" aria-hidden="true">dir</span>
+        Projekty
+      </button>
+      <button class="shortcut" type="button" aria-controls="terminal" aria-expanded="false">
+        <span class="file-icon" aria-hidden="true">&gt;_</span>
+        Terminal
+      </button>
+    </nav>
+    <section class="app-window" id="about" aria-labelledby="about-title" hidden>
+      <header class="title-bar">
+        <span>About_me.txt</span>
+        <button class="close" type="button" data-close aria-label="Zamknij okno O mnie">×</button>
+      </header>
+      <div class="document">
+        <h1 id="about-title">Szymon Harciarek</h1>
+        <p>Uczę się cyberbezpieczeństwa i szukam pierwszej roli w IT. Interesują mnie analiza zdarzeń w SOC i rozwiązywanie problemów użytkowników.</p>
+      </div>
+    </section>
+    <section class="app-window" id="projects" aria-labelledby="projects-title" hidden>
+      <header class="title-bar">
+        <span id="projects-title">Projekty</span>
+        <button class="close" type="button" data-close aria-label="Zamknij okno Projekty">×</button>
+      </header>
+      <div class="document">
+        <div class="project-toolbar">
+          <button type="button" id="project-back" hidden>← Wstecz</button>
+          <code id="project-path">/home/guest/projects/</code>
+        </div>
+        <div id="project-content" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="app-window" id="terminal" aria-labelledby="terminal-title" hidden>
+      <header class="title-bar">
+        <span id="terminal-title">Terminal · guest@portfolio</span>
+        <button class="close" type="button" data-close aria-label="Zamknij terminal">×</button>
+      </header>
+      <div class="shell">
+        <div id="shell-log" role="log">Portfolio Szymona Harciarka. Wpisz help, aby zobaczyć polecenia.</div>
+        <form id="shell-form">
+          <label for="shell-input" id="shell-prompt">guest@portfolio:~$</label>
+          <input id="shell-input" aria-label="Polecenie terminala" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </form>
+      </div>
+    </section>
+  </main>
+  <template id="window-tools">
+    <div class="window-tools">
+      <button type="button" data-minimize title="Minimalizuj" aria-label="Minimalizuj">−</button>
+      <button type="button" data-maximize title="Maksymalizuj" aria-label="Maksymalizuj">□</button>
+    </div>
+  </template>
+</body>
+</html>
