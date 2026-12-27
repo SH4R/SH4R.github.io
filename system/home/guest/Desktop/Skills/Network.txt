@@ -1,0 +1,5 @@
+Sieci komputerowe
+
+• Dla adresu IPv4 i maski /24 potrafię wskazać adres sieci i adres rozgłoszeniowy. Umiem też ustalić, do których hostów komputer może wysłać pakiet bez pośrednictwa bramy.
+• Potrafię prześledzić, jak klient dostaje adres IP przez DHCP i jak za pomocą DNS ustala adres serwera na podstawie jego nazwy.
+• Gdy usługa działa po adresie IP, ale nie po nazwie, zaczynam od sprawdzenia DNS. Rozumiem, co pokazują ping i traceroute oraz jak TTL pomaga prześledzić trasę pakietu.

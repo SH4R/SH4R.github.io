@@ -1,0 +1,211 @@
+{
+  "/": [
+    {
+      "name": "bin",
+      "directory": true
+    },
+    {
+      "name": "boot",
+      "directory": true
+    },
+    {
+      "name": "dev",
+      "directory": true
+    },
+    {
+      "name": "etc",
+      "directory": true
+    },
+    {
+      "name": "home",
+      "directory": true
+    },
+    {
+      "name": "lib",
+      "directory": true
+    },
+    {
+      "name": "media",
+      "directory": true
+    },
+    {
+      "name": "mnt",
+      "directory": true
+    },
+    {
+      "name": "opt",
+      "directory": true
+    },
+    {
+      "name": "proc",
+      "directory": true
+    },
+    {
+      "name": "root",
+      "directory": true
+    },
+    {
+      "name": "run",
+      "directory": true
+    },
+    {
+      "name": "sbin",
+      "directory": true
+    },
+    {
+      "name": "srv",
+      "directory": true
+    },
+    {
+      "name": "sys",
+      "directory": true
+    },
+    {
+      "name": "tmp",
+      "directory": true
+    },
+    {
+      "name": "usr",
+      "directory": true
+    },
+    {
+      "name": "var",
+      "directory": true
+    }
+  ],
+  "/bin": [],
+  "/boot": [],
+  "/dev": [],
+  "/etc": [],
+  "/home": [
+    {
+      "name": "guest",
+      "directory": true
+    }
+  ],
+  "/home/guest": [
+    {
+      "name": "Desktop",
+      "directory": true
+    },
+    {
+      "name": "Documents",
+      "directory": true
+    },
+    {
+      "name": "Downloads",
+      "directory": true
+    },
+    {
+      "name": "Pictures",
+      "directory": true
+    },
+    {
+      "name": "projects",
+      "directory": true
+    }
+  ],
+  "/home/guest/Desktop": [
+    {
+      "name": "Doświadczenie i certyfikaty.txt"
+    },
+    {
+      "name": "experience",
+      "directory": true
+    },
+    {
+      "name": "explorer.desktop",
+      "app": "explorer",
+      "label": "Eksplorator"
+    },
+    {
+      "name": "O mnie.txt"
+    },
+    {
+      "name": "projects.desktop",
+      "app": "projects",
+      "label": "Projekty"
+    },
+    {
+      "name": "settings.desktop",
+      "app": "settings",
+      "label": "settings"
+    },
+    {
+      "name": "Skills",
+      "directory": true
+    },
+    {
+      "name": "terminal.desktop",
+      "app": "terminal",
+      "label": "Terminal"
+    }
+  ],
+  "/home/guest/Desktop/experience": [],
+  "/home/guest/Desktop/Skills": [
+    {
+      "name": "Linux.txt"
+    },
+    {
+      "name": "Network.txt"
+    },
+    {
+      "name": "PowerShell.txt"
+    },
+    {
+      "name": "SOC.txt"
+    },
+    {
+      "name": "Windows.txt"
+    }
+  ],
+  "/home/guest/Documents": [],
+  "/home/guest/Downloads": [],
+  "/home/guest/Pictures": [],
+  "/home/guest/projects": [
+    {
+      "name": "portfolio.txt",
+      "source": "portfolio.md"
+    }
+  ],
+  "/lib": [],
+  "/media": [],
+  "/mnt": [],
+  "/opt": [],
+  "/proc": [],
+  "/root": [],
+  "/run": [],
+  "/sbin": [],
+  "/srv": [],
+  "/sys": [],
+  "/tmp": [],
+  "/usr": [
+    {
+      "name": "bin",
+      "directory": true
+    },
+    {
+      "name": "lib",
+      "directory": true
+    },
+    {
+      "name": "local",
+      "directory": true
+    },
+    {
+      "name": "share",
+      "directory": true
+    }
+  ],
+  "/usr/bin": [],
+  "/usr/lib": [],
+  "/usr/local": [],
+  "/usr/share": [],
+  "/var": [
+    {
+      "name": "log",
+      "directory": true
+    }
+  ],
+  "/var/log": []
+}

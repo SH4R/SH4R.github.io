@@ -4,13 +4,11 @@
   const panel = document.querySelector("#terminal");
   const form = document.querySelector("#shell-form");
   const input = document.querySelector("#shell-input");
-  const prompt = document.querySelector("#shell-prompt");
+  const prompt = form.querySelector(".shell-prompt");
+  const promptPath = prompt.querySelector(".term-path");
   const log = document.querySelector("#shell-log");
-  const home = "/home/guest";
+  const home = systemFiles.home;
   const projects = projectFiles.directory.slice(0, -1);
-  const folders = new Map([
-    ["/", ["home/"]], ["/home", ["guest/"]], [home, ["projects/"]], [projects, []]
-  ]);
   const history = [];
   let cwd = home;
   let position = 0;
@@ -28,51 +26,85 @@
   }
 
   async function list(path) {
-    if (!folders.has(path)) throw new Error("Nie znaleziono katalogu: " + path);
-    if (path === projects) return [...(await projectFiles.list()).keys()];
-    return folders.get(path);
+    return (await systemFiles.list(path)).map(entry => entry.name + (entry.directory ? "/" : ""));
   }
 
   async function cat(arg) {
     if (!arg) throw new Error("Użycie: cat nazwa-pliku");
-    const path = resolve(arg);
-    if (folders.has(path)) throw new Error("To jest katalog: " + path);
-    const split = path.lastIndexOf("/");
-    if (path.slice(0, split) === projects) {
-      const files = await projectFiles.list();
-      const name = path.slice(split + 1);
-      if (files.has(name)) return projectFiles.read(files.get(name));
-    }
-    throw new Error("Nie znaleziono pliku: " + path);
+    return systemFiles.read(resolve(arg));
   }
 
   const commands = {
-    help: () => "ls [ścieżka]   lista plików\ncd [katalog]   zmiana katalogu (.. poziom wyżej, ~ do domu)\npwd            bieżąca ścieżka\ncat <plik>     odczyt pliku\nprojects       przejdź do projektów i pokaż listę\nabout          o autorze\nwhoami         bieżący użytkownik\nhistory        historia poleceń\ndate           data i czas\nclear          wyczyść ekran\nexit           zamknij terminal\n\n↑ ↓ historia · Tab uzupełnia polecenie lub ścieżkę",
-    pwd: () => cwd,
-    whoami: () => "guest",
-    about: () => document.querySelector("#about .document").innerText.trim() ||
-      document.querySelector("#about .document").textContent.trim(),
+    help: () => {
+      const entries = [
+        ["ls [ścieżka]", "lista plików"],
+        ["cd [katalog]", "zmiana katalogu (.. poziom wyżej, ~ do domu)"],
+        ["pwd", "bieżąca ścieżka"],
+        ["cat <plik>", "odczyt pliku"],
+        ["projects", "przejdź do projektów i pokaż listę"],
+        ["about", "o autorze"],
+        ["whoami", "bieżący użytkownik"],
+        ["history", "historia poleceń"],
+        ["date", "data i czas"],
+        ["clear", "wyczyść ekran"],
+        ["exit", "zamknij terminal"],
+      ];
+      const result = formatItems(entries, ([usage, description]) => {
+        const row = document.createDocumentFragment();
+        row.append(styled(usage.padEnd(15), "term-command"), description);
+        return row;
+      }, "\n");
+      result.append("\n\n↑ ↓ historia · Tab uzupełnia polecenie lub ścieżkę");
+      return result;
+    },
+    pwd: () => styled(cwd, "term-path"),
+    whoami: () => styled("guest", "prompt-host"),
+    about: () => systemFiles.read(systemFiles.about),
     date: () => new Date().toLocaleString("pl-PL"),
-    history: () => history.map((line, i) => (i + 1) + "  " + line).join("\n"),
+    history: () => formatItems(history, (line, i) => {
+      const row = document.createDocumentFragment();
+      row.append((i + 1) + "  ", styled(line, "term-command"));
+      return row;
+    }, "\n"),
     clear: () => { log.replaceChildren(); },
     exit: () => { panel.querySelector("[data-close]").click(); },
-    ls: async arg => (await list(resolve(arg))).join("\n"),
-    cd: arg => {
+    ls: async arg => formatItems(await list(resolve(arg)), fileName, "\n"),
+    cd: async arg => {
       const path = resolve(arg || home);
-      if (!folders.has(path)) throw new Error("Nie znaleziono katalogu: " + path);
+      await systemFiles.list(path);
       cwd = path;
     },
     projects: async () => {
       const names = await list(projects);
       cwd = projects;
-      return names.join("\n");
+      return formatItems(names, fileName, "\n");
     },
     cat
   };
 
-  function print(text) {
+  function styled(text, className) {
+    const span = document.createElement("span");
+    span.className = className;
+    span.textContent = text;
+    return span;
+  }
+
+  function fileName(name) {
+    return name.endsWith("/") ? styled(name, "term-path") : name;
+  }
+
+  function formatItems(items, format, separator) {
+    const fragment = document.createDocumentFragment();
+    items.forEach((item, index) => {
+      if (index) fragment.append(separator);
+      fragment.append(format(item, index));
+    });
+    return fragment.childNodes.length ? fragment : "";
+  }
+
+  function print(...parts) {
     const line = document.createElement("div");
-    line.textContent = text;
+    line.append(...parts);
     log.append(line);
   }
 
@@ -87,7 +119,9 @@
     event.preventDefault();
     const line = input.value.trim();
     if (!line || input.readOnly) return;
-    print(prompt.textContent + " " + line);
+    const pastPrompt = styled("", "shell-prompt");
+    pastPrompt.append(...Array.from(prompt.childNodes, node => node.cloneNode(true)));
+    print(pastPrompt, " ", styled(line, "term-command"));
     input.value = "";
     input.readOnly = true;
     history.push(line);
@@ -99,9 +133,9 @@
       const result = await commands[name](rest.replace(/^(["'])(.*)\1$/, "$2"));
       if (result) print(result);
     } catch (error) {
-      print(errorMessage(error));
+      print(styled(errorMessage(error), "term-error"));
     } finally {
-      prompt.textContent = "guest@portfolio:" + (cwd.startsWith(home) ? "~" + cwd.slice(home.length) : cwd) + "$";
+      promptPath.textContent = cwd === home || cwd.startsWith(home + "/") ? "~" + cwd.slice(home.length) : cwd;
       input.readOnly = false;
       form.parentElement.scrollTop = form.parentElement.scrollHeight;
     }
@@ -139,8 +173,10 @@
     if (input.value !== original) return;
     const matches = options.filter(name => name.startsWith(fragment));
     if (matches.length === 1) input.value = prefix + matches[0];
-    if (matches.length > 1) print(matches.join("  "));
+    if (matches.length > 1) {
+      print(formatItems(matches, match ? fileName : name => styled(name, "term-command"), "  "));
+    }
   });
 
-  document.querySelector('.shortcut[aria-controls="terminal"]').click();
+  openApp("terminal");
 })();

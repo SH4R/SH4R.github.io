@@ -1,0 +1,8 @@
+PowerShell
+
+• Filtruję obiekty za pomocą Where-Object, sortuję wyniki przez Sort-Object i wybieram potrzebne właściwości za pomocą Select-Object.
+• Przykład: poniższe polecenie pokazuje pięć uruchomionych procesów z największym zestawem roboczym pamięci. Wynik zawiera nazwę procesu i liczbę bajtów.
+
+  Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 5 ProcessName, WorkingSet64
+
+• Do wyszukiwania tekstu w plikach używam Select-String.

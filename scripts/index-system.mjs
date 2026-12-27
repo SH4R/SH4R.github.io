@@ -1,0 +1,62 @@
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { watch } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+
+const root = fileURLToPath(new URL("../system/", import.meta.url));
+const target = new URL("../data/tree.json", import.meta.url);
+const aliases = new URL("../data/filesystem.json", import.meta.url);
+
+async function buildIndex() {
+  const tree = {};
+  const names = JSON.parse(await readFile(aliases, "utf8"));
+
+  async function visit(path) {
+    const entries = [];
+    tree[path] = entries;
+    const children = await readdir(join(root, path), { withFileTypes: true });
+    children.sort((a, b) => a.name.localeCompare(b.name, "pl"));
+    const mappings = Object.entries(names[path + "/"] ?? {});
+    for (const child of children) {
+      if (child.name === ".gitkeep") continue;
+      const childPath = (path === "/" ? "" : path) + "/" + child.name;
+      if (child.isDirectory()) {
+        entries.push({ name: child.name, directory: true });
+        await visit(childPath);
+      } else if (child.isFile()) {
+        const alias = mappings.find(([, filename]) => filename === child.name);
+        const entry = alias ? { name: alias[0], source: child.name } : { name: child.name };
+        if (child.name.endsWith(".desktop")) {
+          const text = await readFile(join(root, childPath), "utf8");
+          const app = /^URL=#([a-z][a-z0-9-]*)\s*$/m.exec(text);
+          if (app) {
+            entry.app = app[1];
+            entry.label = /^Name=(.+)$/m.exec(text)?.[1].trim() || child.name;
+          }
+        }
+        entries.push(entry);
+      }
+    }
+    if (new Set(entries.map(entry => entry.name)).size !== entries.length) {
+      throw new Error("Powtarzająca się nazwa w katalogu " + path);
+    }
+  }
+
+  await visit("/");
+  const json = JSON.stringify(tree, null, 2) + "\n";
+  if (json !== await readFile(target, "utf8").catch(() => "")) await writeFile(target, json);
+}
+
+await buildIndex();
+if (process.argv.includes("--watch")) {
+  let pending = Promise.resolve();
+  let timer;
+  const schedule = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      pending = pending.then(buildIndex).catch(error => console.error(error.message));
+    }, 100);
+  };
+  watch(root, { recursive: true }, schedule);
+  watch(aliases, schedule);
+}

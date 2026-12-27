@@ -9,43 +9,31 @@
   <script src="./main.js" defer></script>
   <script src="./filesystem.js" defer></script>
   <script src="./projects.js" defer></script>
+  <script src="./explorer.js" defer></script>
   <script src="./terminal.js" defer></script>
 </head>
 <body>
   <header class="system-bar">
     <details class="start">
-      <summary><span aria-hidden="true">▦</span> Aplikacje</summary>
-      <nav id="app-menu" aria-label="Menu aplikacji"></nav>
+      <summary><svg aria-hidden="true"><use href="./icons.svg#launcher"/></svg> Aplikacje</summary>
+      <div class="launcher-menu">
+        <div class="launcher-user"><svg aria-hidden="true"><use href="./icons.svg#launcher"/></svg>guest@portfolio</div>
+        <nav id="app-menu" aria-label="Menu aplikacji"></nav>
+      </div>
     </details>
     <nav id="tasks" aria-label="Pasek zadań"></nav>
-    <time id="clock" aria-label="Czas lokalny"></time>
+    <div class="panel-clock"><svg aria-hidden="true"><use href="./icons.svg#clock"/></svg><time id="clock" aria-label="Czas lokalny"></time></div>
   </header>
   <main class="desktop" aria-label="Pulpit portfolio">
-    <nav class="dock" aria-label="Aplikacje">
-      <button class="shortcut" type="button" aria-controls="about" aria-expanded="false">
-        <span class="file-icon" aria-hidden="true">txt</span>
-        O mnie
-      </button>
-      <button class="shortcut" type="button" aria-controls="projects" aria-expanded="false">
-        <span class="file-icon" aria-hidden="true">dir</span>
-        Projekty
-      </button>
-      <button class="shortcut" type="button" aria-controls="terminal" aria-expanded="false">
-        <span class="file-icon" aria-hidden="true">&gt;_</span>
-        Terminal
-      </button>
-    </nav>
-    <section class="app-window" id="about" aria-labelledby="about-title" hidden>
+    <nav class="desktop-files" aria-label="Pliki na pulpicie"></nav>
+    <section class="app-window" id="about" data-name="O mnie" aria-labelledby="about-title" hidden>
       <header class="title-bar">
-        <span>About_me.txt</span>
+        <span id="about-title">O mnie.txt</span>
         <button class="close" type="button" data-close aria-label="Zamknij okno O mnie">×</button>
       </header>
-      <div class="document">
-        <h1 id="about-title">Szymon Harciarek</h1>
-        <p>Uczę się cyberbezpieczeństwa i szukam pierwszej roli w IT. Interesują mnie analiza zdarzeń w SOC i rozwiązywanie problemów użytkowników.</p>
-      </div>
+      <div class="document" id="about-content" aria-live="polite"></div>
     </section>
-    <section class="app-window" id="projects" aria-labelledby="projects-title" hidden>
+    <section class="app-window" id="projects" data-name="Projekty" aria-labelledby="projects-title" hidden>
       <header class="title-bar">
         <span id="projects-title">Projekty</span>
         <button class="close" type="button" data-close aria-label="Zamknij okno Projekty">×</button>
@@ -58,15 +46,40 @@
         <div id="project-content" aria-live="polite"></div>
       </div>
     </section>
-    <section class="app-window" id="terminal" aria-labelledby="terminal-title" hidden>
+    <section class="app-window" id="explorer" data-name="Eksplorator" aria-labelledby="explorer-title" hidden>
+      <header class="title-bar">
+        <span id="explorer-title">Eksplorator plików</span>
+        <button class="close" type="button" data-close aria-label="Zamknij eksplorator">×</button>
+      </header>
+      <div class="explorer-toolbar">
+        <nav aria-label="Nawigacja po katalogach">
+          <button type="button" id="explorer-back" title="Wstecz" aria-label="Wstecz"><svg aria-hidden="true"><use href="./icons.svg#back"/></svg></button>
+          <button type="button" id="explorer-up" title="Katalog wyżej" aria-label="Katalog wyżej"><svg aria-hidden="true"><use href="./icons.svg#up"/></svg></button>
+          <button type="button" id="explorer-home" title="Katalog domowy" aria-label="Katalog domowy"><svg aria-hidden="true"><use href="./icons.svg#home"/></svg></button>
+        </nav>
+        <code id="explorer-path"></code>
+      </div>
+      <div class="explorer-body">
+        <nav class="places" aria-label="Miejsca">
+          <span>Miejsca</span>
+          <button type="button" data-place="home"><svg aria-hidden="true"><use href="./icons.svg#home"/></svg>Dom</button>
+          <button type="button" data-place="desktop"><svg aria-hidden="true"><use href="./icons.svg#monitor"/></svg>Pulpit</button>
+          <button type="button" data-place="root"><svg aria-hidden="true"><use href="./icons.svg#drive"/></svg>System plików</button>
+        </nav>
+        <div id="explorer-content" aria-live="polite"></div>
+      </div>
+      <div id="explorer-status" class="window-status"></div>
+    </section>
+    <section class="app-window" id="terminal" data-name="Terminal" aria-labelledby="terminal-title" hidden>
       <header class="title-bar">
         <span id="terminal-title">Terminal · guest@portfolio</span>
         <button class="close" type="button" data-close aria-label="Zamknij terminal">×</button>
       </header>
+      <div class="terminal-tabs"><span><svg aria-hidden="true"><use href="./icons.svg#terminal"/></svg>guest@portfolio</span></div>
       <div class="shell">
-        <div id="shell-log" role="log">Portfolio Szymona Harciarka. Wpisz help, aby zobaczyć polecenia.</div>
+        <div id="shell-log" role="log"><div class="shell-welcome"><svg aria-hidden="true"><use href="./icons.svg#terminal"/></svg><div><strong>Szymon Harciarek</strong><br>Cybersecurity Portfolio</div></div><div>Wpisz <kbd>help</kbd>, aby zobaczyć polecenia.</div></div>
         <form id="shell-form">
-          <label for="shell-input" id="shell-prompt">guest@portfolio:~$</label>
+          <label for="shell-input" class="shell-prompt"><span class="prompt-host">guest@portfolio</span>:<span class="term-path">~</span>$</label>
           <input id="shell-input" aria-label="Polecenie terminala" autocomplete="off" autocapitalize="off" spellcheck="false">
         </form>
       </div>

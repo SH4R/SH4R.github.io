@@ -23,6 +23,19 @@ const windows = [];
 let active = null;
 let layer = 0;
 
+const appIcons = { about: "file", projects: "projects", explorer: "folder", terminal: "terminal", settings: "settings" };
+
+function systemIcon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "./icons.svg#" + name);
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("file-icon");
+  svg.append(use);
+  return svg;
+}
+
 function activate(app) {
   active?.panel.classList.remove("is-active");
   active?.task.setAttribute("aria-pressed", "false");
@@ -58,7 +71,7 @@ function show(app) {
   app.panel.hidden = false;
   app.task.hidden = false;
   app.task.classList.remove("is-minimized");
-  app.shortcut.setAttribute("aria-expanded", "true");
+  app.shortcut?.setAttribute("aria-expanded", "true");
   layout(app);
   activate(app);
   (app.panel.querySelector("#shell-input") ?? app.panel).focus();
@@ -66,7 +79,7 @@ function show(app) {
 
 function hide(app, minimize) {
   app.panel.hidden = true;
-  app.shortcut.setAttribute("aria-expanded", "false");
+  app.shortcut?.setAttribute("aria-expanded", "false");
   app.task.hidden = !minimize;
   app.task.classList.toggle("is-minimized", minimize);
   app.task.setAttribute("aria-pressed", "false");
@@ -75,7 +88,7 @@ function hide(app, minimize) {
   const next = windows.filter(item => !item.panel.hidden)
     .sort((a, b) => b.panel.style.zIndex - a.panel.style.zIndex)[0];
   if (next) show(next);
-  else (minimize ? app.task : app.shortcut).focus();
+  else (minimize ? app.task : app.shortcut ?? start.querySelector("summary")).focus();
 }
 
 function toggleSize(app) {
@@ -116,29 +129,42 @@ function bindGesture(app, handle, resize) {
   });
 }
 
-for (const shortcut of document.querySelectorAll(".shortcut")) {
-  const panel = document.getElementById(shortcut.getAttribute("aria-controls"));
+function openApp(id) {
+  const app = windows.find(item => item.panel.id === id);
+  if (!app) return false;
+  show(app);
+  app.panel.dispatchEvent(new Event("appopen"));
+  return true;
+}
+
+for (const panel of document.querySelectorAll(".app-window")) {
   const bar = panel.querySelector(".title-bar");
+  bar.prepend(systemIcon(appIcons[panel.id]));
   const close = bar.querySelector("[data-close]");
   const controls = document.querySelector("#window-tools").content.firstElementChild.cloneNode(true);
   bar.append(controls);
   controls.append(close);
   panel.tabIndex = -1;
 
-  const name = shortcut.lastChild.textContent.trim();
+  const name = panel.dataset.name;
   const task = document.createElement("button");
   task.textContent = name;
+  task.prepend(systemIcon(appIcons[panel.id]));
   task.setAttribute("aria-controls", panel.id);
   const entry = task.cloneNode(true);
   menu.append(entry);
   tasks.append(task);
   task.hidden = true;
 
-  const offset = panel.id === "terminal" ? 0 : windows.length * 38;
-  const app = { panel, shortcut, task, box: {
-    x: (desktop.clientWidth - 540) / 2 + offset,
-    y: (desktop.clientHeight - 280) / 2 + offset,
-    width: 540, height: 280,
+  const isTerminal = panel.id === "terminal";
+  const isExplorer = panel.id === "explorer";
+  const width = Math.min(desktop.clientWidth, isTerminal || isExplorer ? 580 : 540);
+  const height = isExplorer ? 380 : isTerminal ? 310 : 280;
+  const freeWidth = desktop.clientWidth - width;
+  const app = { panel, task, box: {
+    x: isTerminal ? freeWidth * .93 : isExplorer ? Math.min(115, freeWidth * .2) : freeWidth / 2,
+    y: (desktop.clientHeight - height) * (isTerminal ? .26 : .16),
+    width, height,
   }};
   windows.push(app);
   const grip = document.createElement("div");
@@ -148,9 +174,7 @@ for (const shortcut of document.querySelectorAll(".shortcut")) {
   bindGesture(app, bar, false);
   bindGesture(app, grip, true);
 
-  for (const launcher of [shortcut, entry]) {
-    launcher.addEventListener("click", () => show(app));
-  }
+  entry.addEventListener("click", () => openApp(panel.id));
   task.addEventListener("click", () => active === app ? hide(app, true) : show(app));
   panel.addEventListener("pointerdown", () => activate(app));
   panel.addEventListener("focusin", () => activate(app));
