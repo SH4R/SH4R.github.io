@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#000;color:#f5fbff;font:14px system-ui;overflow:hidden}
+iframe,main,#boot{position:fixed;inset:0;width:100%;height:100%;border:0;margin:0}
+main{background:radial-gradient(ellipse at 86% 0%,#65c3e3,transparent 58%),radial-gradient(ellipse at 40% 67%,#1dbfc3,transparent 60%),linear-gradient(145deg,#397bdd,#22539a)}
+main:before{content:"";position:absolute;inset:7% 15% 11%;background:url(../paw.svg) center/contain no-repeat;opacity:.068;transform:rotate(-17deg)}
+header,footer,nav{display:flex;align-items:center;gap:12px}
+header{height:32px;background:#1a293fe8;position:relative;padding:0 10px;font-size:13px;font-variant-numeric:tabular-nums}
+header strong{margin-right:auto}
+button,input{font:inherit;color:inherit;border:1px solid #ffffff14;border-radius:4px;padding:.47rem 1rem;background:#181e29}
+button{cursor:pointer;box-shadow:0 1px 3px #0004}
+button:hover{filter:brightness(1.3)}
+:focus-visible{outline:2px solid #8bcfff;outline-offset:2px}
+header button{padding:2px;background:none;border:none;box-shadow:none}
+header button:hover{color:#7fe4ff}
+#power{font-size:19px}
+#power svg,#on svg{display:block;width:1em;height:1em;margin:auto}
+section{position:absolute;inset:32px 0 0;display:grid;place-items:center;overflow:auto;padding:16px}
+form,dialog{background:#20323ded;color:white;border:1px solid #ffffff18;border-radius:6px;box-shadow:0 10px 36px #071d4338;overflow:hidden}
+form{width:min(350px,100%);transform:translateY(-16px)}
+.credentials{padding:28px 24px 16px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px 18px;align-items:center}
+img{grid-row:span 2;width:62px;background:linear-gradient(135deg,#2373ff,#2fc9ed);border-radius:50%;padding:10px;justify-self:center}
+input{width:100%;min-width:0;background:#1626319c;box-shadow:inset 0 1px 4px #0004;padding:.5rem .65rem}
+input::placeholder{color:#a7bacb}
+footer{padding:18px 24px;background:#20232d;justify-content:space-between}
+#submit,nav button.primary{background:linear-gradient(#3c94ff,#1969db);border-color:#57a1ff}
+form p{margin:0;padding:0 24px 14px;color:#ffbabb}
+.brand{position:absolute;bottom:8%;text-align:center;text-shadow:0 2px 6px #00223c50}
+.brand b{display:block;font-size:38px;letter-spacing:-1px;border:4px solid white;padding:0 12px 3px}
+small{display:block;font-size:10px;letter-spacing:3px;margin-top:6px}
+aside{display:none}
+dialog{width:min(390px,92vw);padding:22px;background:#202a38;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#06132280}
+dialog h2{margin:0;font-size:18px}
+dialog p{white-space:pre-line;line-height:1.55}
+nav{flex-wrap:wrap;justify-content:flex-end}
+#on{position:absolute;inset:0;margin:auto;width:90px;height:90px;border-radius:50%;background:#090909;color:#eee;font-size:42px}
+#boot{background:#050608;white-space:pre-wrap;overflow:auto;font:clamp(12px,1.35vw,18px)/1.55 monospace;padding:4vw;color:#dce7ea}
+@media(max-width:600px){aside{display:block;position:absolute;bottom:4%;max-width:90%;font-size:12px;text-align:center}.brand{bottom:14%}.brand b{font-size:26px}header{font-size:11px;gap:7px}.credentials{padding:20px 14px;grid-template-columns:56px 1fr;gap:8px 12px}img{width:50px}input{font-size:16px}}
+@media(max-height:590px){.brand,aside{display:none}form{transform:none}}
+
+#boot.panic{background:#000;color:#c5c5c5;padding:.5rem;font:clamp(12px,1.3vw,19px)/1.22 monospace;overflow-wrap:anywhere;outline:none}
+#boot.panic strong{color:#fff;background:#a00;animation:fatal-in .38s ease-out}
+#boot.panic::after{content:"_";animation:panic-cursor .8s steps(2) infinite}
+@keyframes fatal-in{from{background:#fff;color:#000}}
+@keyframes panic-cursor{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#boot.panic strong,#boot.panic::after{animation:none}}
+
+@media(max-width:600px){
+  header{height:44px;gap:4px;padding:0 6px}
+  header button{min-width:36px;min-height:40px}
+  section{inset:44px 0 0}
+  footer button,dialog button,#on{min-height:42px}
+  .credentials{grid-template-columns:52px minmax(0,1fr)}
+}
+@media(max-height:360px){section{align-items:start;padding:6px}footer{padding:8px 16px}.credentials{padding:12px}}

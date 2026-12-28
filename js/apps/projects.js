@@ -1,10 +1,11 @@
 "use strict";
 
 (() => {
-  const directory = projectFiles.directory;
+  const directory = systemFiles.home + "/projects/";
   const path = document.querySelector("#project-path");
   const content = document.querySelector("#project-content");
   const back = document.querySelector("#project-back");
+  path.textContent = directory;
   let files = new Map();
   let revision = 0;
 

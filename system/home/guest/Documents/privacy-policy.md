@@ -22,7 +22,7 @@ Nie wykorzystuję danych z formularza do marketingu. Filtry antyspamowe mogą za
 
 **Hosting.** GitHub Pages udostępnia stronę. Przy odwiedzinach GitHub rejestruje adres IP w celach bezpieczeństwa. Zasady przechowywania logów przez GitHub opisuje [polityka prywatności GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Ustawienia pulpitu.** Strona odczytuje i zapisuje w pamięci przeglądarki (localStorage) motyw, ostatnią pozę Capri i położenie przesuniętych ikon, aby przywracać wygląd pulpitu. Ustawienia pozostają na urządzeniu do ich zastąpienia lub usunięcia. Możesz je usunąć albo zablokować w ustawieniach danych witryny w przeglądarce. Po zablokowaniu ustawienia mogą się nie zachować przy kolejnej wizycie.
+**Ustawienia i logi sh4rOS.** Strona zapisuje w pamięci przeglądarki (localStorage) język, motywy, pozę Capri, położenie ikon, stan zasilania, postęp w koszu, stan zagadki Backstage Pass (bez wpisanej odpowiedzi) i dzienniki symulacji. Każdy dziennik zawiera do 150 wpisów z czasem, nazwą symulowanego konta i rodzajem zdarzenia. Część wpisów to fikcyjne przykłady szkoleniowe. Dzienniki nie zapisują haseł, nierozpoznanych loginów, pełnej treści poleceń ani treści formularza. Mogą zawierać nazwę symulowanego polecenia sudo, konto docelowe su lub stały fragment ścieżki przy odmowie dostępu. Dane pozostają na urządzeniu do zastąpienia lub usunięcia. Możesz je usunąć przez reset fabryczny w ustawieniach sh4rOS lub wyczyszczenie danych witryny. Zablokowanie pamięci może uniemożliwić zachowanie preferencji.
 
 ## Gdy korzystasz z formularza
 
@@ -36,7 +36,7 @@ Cloudflare przetwarza te sygnały na moje zlecenie w celu ochrony przed botami. 
 
 ## Jak długo przechowywane są dane
 
-**Wersja robocza.** Aplikacja nie zapisuje wiadomości w localStorage. Zamknięcie okna Kontakt tylko je ukrywa. Wpisy pozostają w otwartej stronie do wyczyszczenia formularza, potwierdzenia przyjęcia zgłoszenia lub zamknięcia strony.
+**Wersja robocza.** Aplikacja nie zapisuje wiadomości w localStorage. Zamknięcie okna Kontakt, blokada lub przełączenie konta zachowują formularz w otwartej karcie. Wpisy znikają po wyczyszczeniu formularza, potwierdzeniu przyjęcia zgłoszenia, wylogowaniu lub zamknięciu strony. Konta i hasła są fikcyjne i publiczne. Nie wpisuj prawdziwych haseł. Na wspólnym urządzeniu wyloguj się po zakończeniu pracy.
 
 **Korespondencja.** Wiadomości w skrzynce usuwam najpóźniej w ciągu 90 dni od zakończenia sprawy. Jeśli rozmowa się urwie, termin liczę od ostatniej wiadomości. W tym czasie mogę wrócić do ustaleń, jeśli pojawią się dodatkowe pytania. W razie sporu zachowuję tylko potrzebne dane do przedawnienia roszczeń lub prawomocnego zakończenia postępowania, jeśli nastąpi później.
 

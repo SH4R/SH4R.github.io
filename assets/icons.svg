@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <symbol id="bell" viewBox="0 0 24 24">
+    <path d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="backstage" viewBox="0 0 48 48">
+    <rect x="7" y="5" width="34" height="38" rx="6" fill="#9434c8" stroke="#feadff" stroke-width="2"/>
+    <path d="M24 10l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1Z" fill="#ffdb78"/>
+  </symbol>
+  <symbol id="power" viewBox="0 0 24 24">
+    <path d="M12 1v10M8 5a9 9 0 1 0 8 0" fill="none" stroke="currentColor" stroke-width="1.9"/>
+  </symbol>
   <symbol id="launcher" viewBox="0 0 32 32">
     <path d="M3 16 15 3h7L10 16l5 5-4 4z" fill="#79caff"/>
     <path d="m15 17 10-11 4 4-10 11 5 5-4 4z" fill="#438af9"/>
@@ -63,4 +73,6 @@
     <path d="M4 11 22 26q2 2 4 0l18-15" fill="var(--accent, #85baff)" stroke="var(--text, #fff)" stroke-width="2"/>
     <rect x="3" y="9" width="42" height="31" rx="4" fill="none" stroke="var(--text, #fff)" stroke-width="2"/>
   </symbol>
+  <symbol id="bin" viewBox="0 0 48 48"><path d="M10 13h28l-3 29H13Z" fill="#8099b4" stroke="#bdd5e7" stroke-width="2"/><path d="M7 9h34M19 5h10M19 18l1 18m9-18-1 18" fill="none" stroke="#edf6ff" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="bin-full" viewBox="0 0 48 48"><use href="#bin"/><path fill="#ffc34c" d="M14 4h19v23H14z"/><path stroke="#745422" stroke-width="2" d="M17 10h13m-13 5h13m-13 5h9"/></symbol>
 </svg>

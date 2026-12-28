@@ -27,17 +27,25 @@
   let checked = false;
 
   // Ta sama treść jest dostępna w eksploratorze i terminalu, bez ładowania Turnstile.
-  policy.addEventListener("toggle", async () => {
-    const body = policy.querySelector(".privacy-text");
-    if (!policy.open || body.hasAttribute("aria-busy") || body.querySelector("article")) return;
-    body.setAttribute("aria-busy", "true");
+  const body = policy.querySelector(".privacy-text");
+  const fallback = body.querySelector("a");
+  async function loadPolicy() {
+    const path = systemFiles.privacyForLanguage();
+    fallback.href = "./system" + path;
+    fallback.textContent = tr("Otwórz politykę prywatności w pliku Markdown","Open the privacy policy in Markdown");
+    if (body.dataset.path !== path) body.replaceChildren(fallback);
+    if (!policy.open || body.dataset.path === path) return;
     try {
-      body.replaceChildren(renderMarkdown(await systemFiles.read(systemFiles.privacy)));
-    } catch {
-      // W razie błędu pozostaw bezpośredni odnośnik do dokumentu.
-    } finally {
-      body.removeAttribute("aria-busy");
-    }
+      const text = await systemFiles.read(path);
+      if (path !== systemFiles.privacyForLanguage()) return;
+      body.replaceChildren(renderMarkdown(text));
+      body.dataset.path = path;
+    } catch { /* The direct file link stays available. */ }
+  }
+  policy.addEventListener("toggle",loadPolicy);
+  window.addEventListener("localechange",()=>{
+    if (!body.contains(fallback)) delete body.dataset.path;
+    loadPolicy();
   });
 
   function fieldError(field) {
@@ -93,7 +101,7 @@
       widgetId = window.turnstile.render(widget, {
         sitekey: widget.dataset.sitekey,
         size: form.clientWidth < 345 ? "compact" : "normal",
-        language: "pl",
+        language: os.lang,
         retry: "never",
         "response-field": false,
         callback(value) {
@@ -151,6 +159,7 @@
   }
 
   function report(text, error = false) {
+    if(error)desktopUI.notify("Nie potwierdzono wysyłki formularza.","Form submission was not confirmed.");
     status.classList.toggle("has-errors", error);
     status.textContent = text;
     status.scrollIntoView({ block: "nearest" });
@@ -220,6 +229,7 @@
         return;
       }
       clearFields();
+      desktopUI.notify("Formspree przyjęło wiadomość.","Formspree received your message.");
       report("Formspree przyjęło wiadomość. Dziękuję za kontakt!");
       nextSend = Date.now() + 60000;
       const timer = setInterval(() => {

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pl" data-theme="kali">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Reguły obowiązują od tego miejsca. Przy zmianie formularza zaktualizuj też connect-src. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    base-uri 'none';
+    object-src 'none';
+    worker-src 'none';
+    script-src 'self' https://challenges.cloudflare.com;
+    style-src 'self';
+    img-src 'self';
+    frame-src https://challenges.cloudflare.com;
+    connect-src 'self' https://formspree.io/f/mwlbyplz;
+    form-action 'none';
+  ">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2d">
+  <title>Szymon Harciarek — Cybersecurity Portfolio</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/themes.css">
+  <link rel="stylesheet" href="./assets/css/contact.css">
+  <!-- Kolejność defer zapewnia aplikacjom dostęp do okien, plików i siatki po odczytaniu HTML. -->
+  <link rel="stylesheet" href="./assets/css/session.css">
+  <script src="./js/core/session.js" defer></script>
+  <script src="./js/core/ui.js" defer></script>
+  <script src="./js/core/windows.js" defer></script>
+  <script src="./js/core/filesystem.js" defer></script>
+  <script src="./js/core/markdown.js" defer></script>
+  <script src="./js/core/desktop-grid.js" defer></script>
+  <script src="./js/apps/projects.js" defer></script>
+  <script src="./js/core/i18n.js" defer></script>
+  <script src="./js/core/desktop-ui.js" defer></script>
+  <script src="./js/apps/simulation.js" defer></script>
+  <script src="./js/apps/explorer.js" defer></script>
+  <script src="./js/apps/terminal.js" defer></script>
+  <script src="./js/apps/settings.js" defer></script>
+  <script src="./js/apps/contact.js" defer></script>
+</head>
+<body>
+  <header class="system-bar">
+    <details class="start">
+      <summary><svg aria-hidden="true"><use href="./assets/icons.svg#launcher"/></svg> Aplikacje</summary>
+      <div class="launcher-menu">
+        <div class="launcher-user"><svg aria-hidden="true"><use href="./assets/icons.svg#launcher"/></svg>guest@portfolio</div>
+        <nav id="app-menu" aria-label="Menu aplikacji"></nav>
+      </div>
+    </details>
+    <nav id="tasks" aria-label="Pasek zadań"></nav>
+    <button id="notifications" type="button" aria-expanded="false" aria-controls="notification-list"><svg aria-hidden="true"><use href="./assets/icons.svg#bell"/></svg></button>
+    <button id="lang-switch" type="button"></button><button type="button" id="session-power"><svg aria-hidden="true"><use href="./assets/icons.svg#power"/></svg></button>
+    <div class="panel-clock"><svg aria-hidden="true"><use href="./assets/icons.svg#clock"/></svg><time id="clock" aria-label="Czas lokalny"></time></div>
+  </header>
+  <main class="desktop" aria-label="Pulpit portfolio">
+    <nav class="desktop-files" aria-label="Pliki na pulpicie"></nav>
+    <img id="capri" alt="" draggable="false" hidden>
+    <section class="app-window" id="settings" data-name="Ustawienia" aria-labelledby="settings-title" hidden>
+      <header class="title-bar">
+        <span id="settings-title">Ustawienia</span>
+        <button class="close" type="button" data-close aria-label="Zamknij ustawienia">×</button>
+      </header>
+      <div class="settings-body">
+        <nav id="preferences"></nav><fieldset id="theme-picker">
+          <legend>Motyw pulpitu</legend>
+          <div class="theme-options"></div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="app-window" id="about" data-name="O mnie" aria-labelledby="about-title" hidden>
+      <header class="title-bar">
+        <span id="about-title">O mnie.txt</span>
+        <button class="close" type="button" data-close aria-label="Zamknij okno O mnie">×</button>
+      </header>
+      <div class="document" id="about-content" aria-live="polite"></div>
+    </section>
+    <section class="app-window" id="contact" data-name="Kontakt" aria-labelledby="contact-title" hidden>
+      <header class="title-bar">
+        <span id="contact-title">Kontakt</span>
+        <button class="close" type="button" data-close aria-label="Zamknij kontakt">×</button>
+      </header>
+      <form id="contact-form" method="post" action="https://formspree.io/f/mwlbyplz" novalidate autocomplete="off" aria-label="Nowa wiadomość" aria-describedby="contact-info">
+        <p class="contact-direct">Skorzystaj z formularza lub napisz bezpośrednio na <a href="mailto:sh4rcybersecurity@gmail.com">sh4rcybersecurity@gmail.com</a>.</p>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <div class="contact-pair">
+          <label>Imię i nazwisko (opcjonalnie)<input name="name" maxlength="100"></label>
+          <label>Adres e-mail<input name="email" type="email" maxlength="254" required></label>
+        </div>
+        <label>Firma (opcjonalnie)<input name="company" maxlength="100"></label>
+        <label>Temat<input name="subject" minlength="3" maxlength="150" required></label>
+        <div class="contact-message">
+          <label for="contact-text">Wiadomość</label>
+          <span id="contact-count">0 / 3000</span>
+          <textarea id="contact-text" name="message" rows="5" minlength="10" maxlength="3000" aria-describedby="contact-count" required></textarea>
+        </div>
+        <div id="contact-verification">
+          <span id="contact-verification-info">Aby wysłać wiadomość przez Formspree, uruchom weryfikację Cloudflare Turnstile. Cloudflare otrzyma m.in. Twój adres IP i informacje o przeglądarce.</span>
+          <div id="contact-turnstile" data-sitekey="0x4AAAAAAHFbfUl-tPxjXuAX"></div>
+          <span id="contact-check" role="status"></span>
+          <button type="button" id="contact-verify" aria-describedby="contact-verification-info">Uruchom weryfikację</button>
+        </div>
+        <div class="contact-privacy">
+          <p id="contact-info">Administratorem danych jest Szymon Harciarek. Przetwarzam dane, żeby odpowiedzieć na wiadomość i chronić formularz przed spamem (art. 6 ust. 1 lit. f RODO).</p>
+          <details id="contact-policy">
+            <summary>Jak przetwarzam Twoje dane (RODO)</summary>
+            <div class="privacy-text" aria-live="polite">
+              <a href="./system/home/guest/Documents/privacy-policy.md" target="_blank" rel="noopener noreferrer">Otwórz politykę prywatności w pliku Markdown</a>
+            </div>
+          </details>
+        </div>
+        <div id="contact-status" role="status" aria-atomic="true"></div>
+        <div class="contact-actions">
+          <button type="button" id="contact-clear" aria-haspopup="dialog">Wyczyść</button>
+          <button type="submit" disabled>Wyślij</button>
+        </div>
+      </form>
+      <dialog id="contact-confirm" aria-labelledby="clear-title" aria-describedby="clear-description">
+        <h2 id="clear-title">Wyczyścić formularz?</h2>
+        <p id="clear-description">Usuniesz treść wszystkich pól. Tej operacji nie można cofnąć.</p>
+        <form method="dialog" class="contact-actions">
+          <button value="cancel" autofocus>Anuluj</button>
+          <button value="clear">Wyczyść</button>
+        </form>
+      </dialog>
+    </section>
+    <section class="app-window" id="projects" data-name="Projekty" aria-labelledby="projects-title" hidden>
+      <header class="title-bar">
+        <span id="projects-title">Projekty</span>
+        <button class="close" type="button" data-close aria-label="Zamknij okno Projekty">×</button>
+      </header>
+      <div class="document">
+        <div class="project-toolbar">
+          <button type="button" id="project-back" hidden>← Wstecz</button>
+          <code id="project-path">/home/guest/projects/</code>
+        </div>
+        <div id="project-content" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="app-window" id="explorer" data-name="Eksplorator" aria-labelledby="explorer-title" hidden>
+      <header class="title-bar">
+        <span id="explorer-title">Eksplorator plików</span>
+        <button class="close" type="button" data-close aria-label="Zamknij eksplorator">×</button>
+      </header>
+      <div class="explorer-toolbar">
+        <nav aria-label="Nawigacja po katalogach">
+          <button type="button" id="explorer-back" title="Wstecz" aria-label="Wstecz"><svg aria-hidden="true"><use href="./assets/icons.svg#back"/></svg></button>
+          <button type="button" id="explorer-up" title="Katalog wyżej" aria-label="Katalog wyżej"><svg aria-hidden="true"><use href="./assets/icons.svg#up"/></svg></button>
+          <button type="button" id="explorer-home" title="Katalog domowy" aria-label="Katalog domowy"><svg aria-hidden="true"><use href="./assets/icons.svg#home"/></svg></button>
+        </nav>
+        <button id="hidden-files" type="button" aria-pressed="false">.*</button><code id="explorer-path"></code>
+      </div>
+      <div class="explorer-body">
+        <nav class="places" aria-label="Miejsca">
+          <span>Miejsca</span>
+          <button type="button" data-place="home"><svg aria-hidden="true"><use href="./assets/icons.svg#home"/></svg>Dom</button>
+          <button type="button" data-place="desktop"><svg aria-hidden="true"><use href="./assets/icons.svg#monitor"/></svg>Pulpit</button>
+          <button type="button" data-place="root"><svg aria-hidden="true"><use href="./assets/icons.svg#drive"/></svg>System plików</button>
+        </nav>
+        <div id="explorer-content" aria-live="polite"></div>
+      </div>
+      <div id="explorer-status" class="window-status"></div>
+    </section>
+    <section class="app-window" id="terminal" data-name="Terminal" aria-labelledby="terminal-title" hidden>
+      <header class="title-bar">
+        <span id="terminal-title">Terminal · guest@portfolio</span>
+        <button class="close" type="button" data-close aria-label="Zamknij terminal">×</button>
+      </header>
+      <div class="terminal-tabs"><span><svg aria-hidden="true"><use href="./assets/icons.svg#terminal"/></svg>guest@portfolio</span></div>
+      <div class="shell">
+        <div id="shell-log" role="log"><div class="shell-welcome"><svg aria-hidden="true"><use href="./assets/icons.svg#terminal"/></svg><div><strong>Szymon Harciarek</strong><br>Cybersecurity Portfolio</div></div><div class="shell-hint">Wpisz <kbd>help</kbd>, aby zobaczyć polecenia.</div></div>
+        <form id="shell-form">
+          <label for="shell-input" class="shell-prompt"><span class="prompt-host">guest@portfolio</span>:<span class="term-path">~</span>$</label>
+          <input id="shell-input" maxlength="1024" aria-label="Polecenie terminala" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="selection-box" hidden></div>
+  <div id="desktop-actions" class="flyout" hidden></div>
+  <aside id="notification-list" class="flyout" hidden></aside>
+  <div id="desktop-toast" role="status" hidden></div>
+  <dialog id="file-properties" class="os-modal" aria-labelledby="properties-title"><strong id="properties-title"></strong><pre></pre><button type="button"></button></dialog>
+  <template id="window-tools">
+    <div class="window-tools">
+      <button type="button" data-minimize title="Minimalizuj" aria-label="Minimalizuj">−</button>
+      <button type="button" data-maximize title="Maksymalizuj" aria-label="Maksymalizuj">□</button>
+    </div>
+  </template>
+</body>
+</html>

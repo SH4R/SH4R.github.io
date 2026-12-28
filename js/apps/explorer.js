@@ -17,12 +17,28 @@
   const history = [];
   let current = { path: systemFiles.home };
   let revision = 0;
+  let hiddenFiles = false;
+  const hiddenButton = document.querySelector("#hidden-files");
+  hiddenButton.title = tr("Ukryte pliki","Hidden files");
+  hiddenButton.setAttribute("aria-label",hiddenButton.title);
+  hiddenButton.onclick = () => {
+    hiddenFiles = !hiddenFiles;
+    hiddenButton.setAttribute("aria-pressed", String(hiddenFiles));
+    render();
+  };
+  document.querySelector("#explorer").addEventListener("keydown", event=>{
+    if(event.ctrlKey && event.key.toLowerCase()==="h"){
+      event.preventDefault();
+      hiddenButton.click();
+    }
+  });
 
   function failed(container, error, retry) {
+    desktopUI.notify("Nie można otworzyć elementu.","Could not open item.");
     const message = location.protocol === "file:"
-      ? "Otwórz stronę przez podgląd HTTP w VS Code lub GitHub Pages."
+      ? tr("Otwórz stronę przez podgląd HTTP w VS Code lub GitHub Pages.","Open the site via an HTTP preview in VS Code or GitHub Pages.")
       : error.message;
-    container.replaceChildren(message + " ", createButton("Spróbuj ponownie", retry));
+    container.replaceChildren(message + " ", createButton(tr("Spróbuj ponownie","Try again"), retry));
   }
 
   function navigate(path, file) {
@@ -32,11 +48,17 @@
   }
 
   function launch(directory, entry) {
+    if (entry.trash) {
+      openApp("explorer");
+      navigate(systemFiles.trash);
+      return;
+    }
     if (entry.href?.startsWith("https://")) {
       window.open(entry.href, "_blank", "noopener,noreferrer");
       return;
     }
     const path = systemFiles.join(directory, entry.name);
+    if (path === "/home/hannah/Downloads/Backstage-Pass.desktop") return simulation.backstage();
     if (path === systemFiles.about) return openApp("about");
     if (entry.app && openApp(entry.app)) return;
     openApp("explorer");
@@ -45,13 +67,25 @@
 
   function fileButton(directory, entry, onDesktop) {
     const isAbout = systemFiles.join(directory, entry.name) === systemFiles.about;
-    const label = isAbout ? "O mnie" : entry.label ?? entry.name;
+    const label = isAbout ? tr("O mnie","About me") : uiLabel(entry.app==="settings" ? "Ustawienia" : entry.label ?? entry.name);
     const element = createButton(onDesktop ? label : entry.name, () => launch(directory, entry));
     const folderIcon = directory === systemFiles.home ? homeIcons.get(entry.name) : null;
-    const fileIcon = entry.href?.startsWith("https://github.com/") ? "github" : appIcons[entry.app] ?? "file";
+    const fileIcon = entry.trash ? (user==="guest" && !systemFiles.restored() ? "bin-full" : "bin") : entry.href?.startsWith("https://github.com/") ? "github" : appIcons[entry.app] ?? "file";
     const icon = systemIcon(entry.directory ? folderIcon ?? "folder" : fileIcon);
+    const path=systemFiles.join(directory,entry.name);
+    const {owner,group,mode}=systemFiles.stat(path,entry.directory);
+    element.dataset.path=path;
+    element.dataset.permissions=mode+"  "+owner+":"+group;
+    if(!onDesktop){
+      element.title=element.dataset.permissions;
+      if(path==="/home/hannah/Downloads/Backstage-Pass.desktop"){
+        element.textContent="Backstage Pass";
+        element.classList.add("backstage");
+        icon.querySelector("use").setAttribute("href","./assets/icons.svg#backstage");
+      }
+    }
     element.prepend(icon);
-    element.className = onDesktop ? "shortcut" : "explorer-entry";
+    element.classList.add(onDesktop ? "shortcut" : "explorer-entry");
     if (onDesktop) {
       const caption = document.createElement("span");
       caption.className = "shortcut-label";
@@ -66,7 +100,7 @@
         element.setAttribute("aria-expanded", String(!app.panel.hidden));
       }
     }
-    if (entry.href) element.title = label + " (otwiera się w nowej karcie)";
+    if (entry.href) element.title = label + tr(" (otwiera się w nowej karcie)", " (opens in a new tab)");
     return element;
   }
 
@@ -89,7 +123,7 @@
     try {
       if (file) {
         status.textContent = file.name;
-        if (!/\.(txt|md|desktop|json|log|conf|csv|ini|ya?ml|xml|sh)$/i.test(file.source ?? file.name) && file.name.includes(".")) {
+        if (!/\.(txt|md|desktop|json|log|conf|csv|ini|ya?ml|xml|sh)$/i.test(file.source ?? file.name) && file.name.slice(1).includes(".")) {
           const link = document.createElement("a");
           link.href = systemFiles.url(path, file);
           link.download = file.source ?? file.name;
@@ -99,7 +133,7 @@
         }
         const text = await systemFiles.read(path);
         if (request !== revision) return;
-        if (path === systemFiles.privacy) {
+        if (systemFiles.isPolicy(path)) {
           const policy = renderMarkdown(text);
           policy.className = "privacy-text";
           content.replaceChildren(policy);
@@ -110,10 +144,24 @@
         pre.textContent = text;
         content.replaceChildren(pre);
       } else {
-        const entries = await systemFiles.list(path);
+        const entries = (await systemFiles.list(path)).filter(e=>hiddenFiles || !e.name.startsWith("."));
         if (request !== revision) return;
         status.textContent = "Liczba elementów: " + entries.length;
         content.classList.toggle("file-grid", entries.length > 0);
+        if (user==="guest" && path===systemFiles.trash && entries.some(e=>e.name==="ctf-01.txt")) {
+          content.classList.remove("file-grid");
+          const info=document.createElement("p");
+          info.textContent="ctf-01.txt · 0 B · "+systemFiles.home+"/Downloads";
+          const restore=createButton(tr("Przywróć","Restore"),()=>{
+            os.set("restored","1");
+            sessionLog("syslog","trash: restored ctf-01.txt to Downloads");
+            desktopUI.notify("Przywrócono ctf-01.txt do Downloads.","Restored ctf-01.txt to Downloads.");
+            renderDesktop();
+            navigate(systemFiles.home+"/Downloads");
+          });
+          content.replaceChildren(info,restore);
+          return;
+        }
         content.replaceChildren(...entries.map(entry => fileButton(path, entry, false)));
         if (!entries.length) content.textContent = "Ten katalog jest pusty.";
       }
@@ -149,10 +197,11 @@
     }
   }
 
-  const privacyEntry = createButton("Prywatność", () => {
+  const privacyEntry = createButton(uiLabel("Prywatność"), () => {
     openApp("explorer");
-    navigate(systemFiles.privacy, { name: systemFiles.privacy.split("/").pop() });
+    navigate(systemFiles.privacyForLanguage(), { name: systemFiles.privacyForLanguage().split("/").pop() });
   });
+  privacyEntry.id="privacy-entry";
   privacyEntry.prepend(systemIcon("file"));
   privacyEntry.setAttribute("aria-controls", "explorer");
   document.querySelector("#app-menu").append(privacyEntry);
@@ -167,6 +216,16 @@
     place.title = place.textContent;
     place.addEventListener("click", () => navigate(placePaths[place.dataset.place]));
   }
+  window.addEventListener("localechange",()=>{
+    if(systemFiles.isPolicy(current.path)){
+      const path=systemFiles.privacyForLanguage();
+      current={path,file:{name:path.split("/").pop()}};
+    }
+    renderDesktop();
+    render();
+  });
+  window.addEventListener("refreshfolder",render);
+  window.addEventListener("resume",()=>{render();renderDesktop()});
   document.querySelector("#about").addEventListener("appopen", readAbout);
   renderDesktop();
   render();

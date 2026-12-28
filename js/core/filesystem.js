@@ -1,22 +1,73 @@
 "use strict";
 
-const systemFiles = (() => {
-  const home = "/home/guest";
+let fileIndex;
+function filesFor(user) {
+  const guest = "/home/guest";
+  const home = user === "root" ? "/root" : "/home/" + user;
+  const trash = home + "/.local/share/Trash/files";
+  const file = "ctf-01.txt";
+  const restored = () => os.get("restored") === "1";
+  const privacyForLanguage = () => guest + "/Documents/privacy-policy" + (os.lang==="en"?".en":"") + ".md";
+  const isPolicy = path => ["privacy-policy.md","privacy-policy.en.md"].some(name => path===guest+"/Documents/"+name);
+  const groups = user==="sh4r" ? [user,"adm","sudo"] : [user];
+  function stat(path,directory=false){
+    const owner=path.match(/^\/home\/([^/]+)/)?.[1] || "root";
+    const privateHome=path.startsWith("/home/") || /^\/root(?:\/|$)/.test(path);
+    let group=owner, mode=directory?"rwxr-xr-x":"rw-r--r--";
+    if(privateHome)mode=directory?"rwx------":"rw-------";
+    if(isPolicy(path))mode="rw-r--r--";
+    if(path==="/bin/bash")mode="rwxr-xr-x";
+    if(path==="/etc/shadow"){group="shadow";mode="rw-r-----"}
+    if(path.startsWith("/etc/sudoers.d/"))mode="r--r-----";
+    if(path==="/var/log/auth.log" || path.startsWith("/var/log/journal")){
+      group="adm";
+      mode=directory?"rwxr-x---":"rw-r-----";
+    }
+    if(path.startsWith("/proc/"))mode="r--r--r--";
+    const offset=user===owner?0:groups.includes(group)?3:6;
+    const allowed=user==="root" || (mode[offset]==="r" && (!directory || mode[offset+2]==="x"));
+    return {owner,group,mode:(directory?"d":"-")+mode,allowed};
+  }
+  function access(path,directory=false) {
+    if (!path.startsWith("/") || path.split("/").some(part=>part===".." || part===".")) throw Error("Invalid path");
+    if (stat(path,directory).allowed) return;
+    // Log known virtual paths only. Never copy arbitrary command input into storage.
+    const scope = path.match(/^\/(?:home\/(?:guest|hannah|sh4r)|root|etc\/(?:shadow|sudoers\.d)|var\/log\/(?:auth\.log|journal))(?=\/|$)/)?.[0];
+    os.log("auth.log","access denied path="+(scope || "/home/*"),user);
+    throw Error(tr("Brak dostępu","Permission denied"));
+  }
   const desktop = home + "/Desktop";
-  let index;
+
 
   async function list(path) {
+    access(path,true);
     // Pulpit, eksplorator i terminal współdzielą odczyt indeksu. Po błędzie pobieranie można ponowić.
-    index ??= fetch("./data/tree.json").then(response => {
-      if (!response.ok) throw new Error("Nie udało się odczytać drzewa katalogów.");
+    fileIndex ??= fetch("./data/tree.json").then(response => {
+      if (!response.ok) throw new Error(tr("Nie udało się odczytać drzewa katalogów.","Could not read the file index."));
       return response.json();
     }).catch(error => {
-      index = null;
+      fileIndex = null;
       throw error;
     });
-    const tree = await index;
-    if (!Object.hasOwn(tree, path)) throw new Error("Nie znaleziono katalogu: " + path);
-    return tree[path];
+    const tree = await fileIndex;
+    // Profiles inherit the portfolio. Files placed in a profile override shared entries.
+    const shared = [desktop,home+"/projects"].some(dir=>path===dir || path.startsWith(dir+"/"));
+    const base = shared && user!=="guest" ? guest+path.slice(home.length) : path;
+    if (!Object.hasOwn(tree,base) && !Object.hasOwn(tree,path)) {
+      throw new Error(tr("Nie znaleziono katalogu: ","Directory not found: ") + path);
+    }
+    let entries = tree[path] ?? [];
+    if (base!==path) {
+      const byName=new Map((tree[base] ?? []).map(item=>[item.name,{...item,sourceDir:base}]));
+      for(const item of entries) byName.set(item.name,item);
+      entries=[...byName.values()];
+    }
+    if (path===desktop) {
+      entries = [...entries, {name:"Trash.desktop", label:tr("Kosz","Trash"), trash:true}];
+    }
+    if (path===guest+"/.local/share/Trash/files" && !restored()) entries=[...entries,{name:file}];
+    if (path===guest+"/Downloads" && !restored()) entries=entries.filter(item=>item.name!==file);
+    return entries;
   }
 
   const parent = path => path.slice(0, path.lastIndexOf("/")) || "/";
@@ -24,23 +75,35 @@ const systemFiles = (() => {
 
   function url(path, entry) {
     // Ścieżka w terminalu jest wirtualna. Na serwerze plik leży w system/ i może mieć nazwę source.
-    return "./system" + join(parent(path), entry.source ?? entry.name)
+    return "./system" + join(entry.sourceDir ?? parent(path), entry.source ?? entry.name)
       .split("/").map(encodeURIComponent).join("/");
   }
 
   async function read(path) {
+    access(path);
+    if (isPolicy(path)) {
+      const response=await fetch("./system"+path);
+      if(!response.ok) throw Error(tr("Polityka prywatności jest niedostępna.","Policy unavailable"));
+      return response.text();
+    }
     const entries = await list(parent(path));
     const entry = entries.find(item => item.name === path.slice(path.lastIndexOf("/") + 1));
-    if (path === "/" || entry?.directory) throw new Error("To jest katalog: " + path);
-    if (!entry) throw new Error("Nie znaleziono pliku: " + path);
+    if (path === "/" || entry?.directory) throw new Error(tr("To jest katalog: ","Is a directory: ") + path);
+    if (!entry) throw new Error(tr("Nie znaleziono pliku: ","File not found: ") + path);
+    if (parent(path).endsWith("/.local/share/Trash/files")) throw Error(tr("Najpierw przywróć plik.","Restore the file first."));
+    if (path==="/proc/uptime") return ((Date.now()-os.started)/1000).toFixed(2)+" 0.00";
+    if (parent(path)==="/var/log" && Object.hasOwn(os.logs,entry.name)) return os.logs[entry.name].join("\n");
+
+    if(entry.trash) return "[Desktop Entry]\nType=Link\nURL=trash:///";
     const response = await fetch(url(path, entry));
-    if (!response.ok) throw new Error("Nie udało się odczytać pliku: " + path);
+    if (!response.ok) throw new Error(tr("Nie udało się odczytać pliku: ","Could not read file: ") + path);
     return response.text();
   }
 
-  const privacy = home + "/Documents/privacy-policy.md";
-  return { home, desktop, about: desktop + "/O mnie.txt", privacy, list, parent, join, url, read };
-})();
+
+  return { stat, groups, home, desktop, about: desktop + "/O mnie.txt", privacyForLanguage, isPolicy, trash, restored, list, parent, join, url, read };
+}
+const systemFiles = filesFor(user);
 
 const projectFiles = {
   // Aplikacja Projekty ma własną listę publikowanych opisów i ich nazw wyświetlanych.

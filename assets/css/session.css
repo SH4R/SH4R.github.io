@@ -1,0 +1,134 @@
+#lang-switch,#session-power,#preferences button,#reset-os,#explorer-content>button:not(.explorer-entry){
+  border-radius:.3rem;border:1px solid var(--border);background:var(--panel);padding:.35rem .55rem;
+}
+#session-power{font-size:1.05rem}
+#session-power svg{display:block;width:1em;height:1em}
+#lang-switch:hover,#session-power:hover,#preferences button:hover,#preferences button[aria-pressed=true],#hidden-files[aria-pressed=true]{background:var(--selected)}
+#preferences{display:flex;gap:.3rem;flex-wrap:wrap;font-size:.84rem;margin-bottom:.8rem}
+.settings-body section{line-height:1.6;font-size:.9rem}
+.settings-body pre{white-space:pre-wrap}
+.launcher-menu{max-height:calc(100dvh - 4rem);overflow:auto}
+#explorer-content>button:not(.explorer-entry){color:var(--accent)}
+@media(max-width:600px){
+  .system-bar{gap:.2rem;padding:0 .2rem;font-size:.72rem}
+  #tasks button:not([hidden]){font-size:0;gap:0;min-width:2.1rem;justify-content:center;padding:.3rem}
+  .panel-clock{padding-left:.2rem}.panel-clock svg{display:none}
+  #lang-switch,#session-power{padding:.2rem .4rem}
+  .start summary{padding:.2rem}
+  .desktop-files{grid-template-columns:repeat(auto-fill,min(6.5rem,100%))}
+  .shortcut{max-width:6.25rem;touch-action:pan-y}
+  .app-window:not([hidden]){width:100%!important;height:100%!important;top:0!important;left:0!important}
+  .size-grip{display:none}
+}
+
+.settings-body [hidden]{display:none}
+.settings-body section button{border:1px solid var(--border);padding:.5rem .75rem;margin:.5rem .4rem 0 0;background:var(--panel);border-radius:.3rem}
+.settings-body section button:disabled{color:var(--accent)}
+
+.os-modal{width:min(92vw,40rem);max-height:85dvh;color:var(--term-text);background:var(--term-bg);border:1px solid var(--accent);border-radius:.5rem;padding:1.2rem;overflow-wrap:anywhere}
+.os-modal::backdrop{background:#050716b8}
+.os-modal strong{display:block;color:var(--accent);margin-bottom:1rem}
+.os-modal pre{white-space:pre-wrap;overflow:auto;max-height:55dvh;font:14px/1.55 monospace}
+.os-modal button,.os-modal input{background:var(--panel);color:inherit;border:1px solid var(--border);border-radius:.3rem;padding:.5rem;margin:.25rem;max-width:95%}
+.os-modal button:hover{border-color:var(--accent)}
+@media(max-width:600px){
+  .shell{padding:.5rem;font-size:.8rem}
+  #shell-input{font-size:16px;min-width:8ch}
+  .explorer-toolbar{gap:.15rem;padding:.25rem}
+  .title-bar{touch-action:pan-y}
+}
+
+.pressure{margin:.65rem 0;color:var(--term-text)}
+.pressure progress{display:block;width:100%;height:1.1rem;accent-color:#ff9446;margin-top:.35rem}
+.overloaded #shell-form{display:none}
+.os-modal.incident{
+  position:fixed;inset:auto 1rem 3.75rem auto;margin:0;z-index:100;
+  width:min(21rem,calc(100vw - 2rem));max-height:calc(100dvh - 5rem);
+  --accent:#ff8194;background:#210e1a;color:#ffe5ef;
+  box-shadow:0 12px 45px #09020bcc;border-top:4px solid var(--accent);
+}
+.incident strong{font:700 .95rem monospace;letter-spacing:.04em}
+.incident p{line-height:1.45}
+.incident button{margin:0;background:#502139;color:white;border-color:#a14460}
+.backstage-active [data-mask]{font-size:0!important}
+.backstage-active [data-mask]::after{
+  content:attr(data-mask);font:600 .76rem/1.3 monospace;
+  color:inherit;overflow-wrap:anywhere;letter-spacing:.025em
+}
+.backstage-active [data-mask]>.shortcut-label{display:none!important}
+.backstage-active .title-bar:has(>[data-mask])>.file-icon use,
+.backstage-active [data-mask]>.file-icon use{display:none}
+.backstage-active .title-bar:has(>[data-mask])>.file-icon,.backstage-active [data-mask]>.file-icon{
+  background:url(../locked.svg) center/contain no-repeat;filter:none
+}
+.backstage-active .project-file[data-mask]::before{
+  content:"";display:inline-block;width:1rem;height:1rem;vertical-align:middle;
+  margin-right:.45rem;background:url(../locked.svg) center/contain no-repeat
+}
+@media(max-width:600px){
+  .backstage-active #tasks [data-mask]::after{display:none}
+  .os-modal.incident{padding:.75rem}
+  .incident p{font-size:.84rem;margin:.5rem 0}
+}
+
+.incident progress{width:100%;accent-color:var(--accent)}
+.incident label{font-weight:600}
+.incident section>div{display:flex;gap:.45rem;margin:.75rem 0}
+.incident input{flex:1;min-width:0;margin:0;background:#160910;color:white;font-size:1rem}
+.incident small{display:block;color:#ffbdcb;line-height:1.45}
+.incident input[aria-invalid=true]{border-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  [data-mask]::after{animation:lock-in .23s ease-out}
+  @keyframes lock-in{from{color:#ffb751;letter-spacing:.14em}}
+}
+
+.os-modal.incident.decrypting{--accent:#70e1bb;background:#0e2421;border-color:var(--accent)}
+
+/* Shared desktop surfaces and controls */
+:root{--corner:.5rem;--elevation:0 12px 32px #0005,0 2px 6px #0004}
+.app-window,.launcher-menu,.flyout,.os-modal,#contact-confirm{border-radius:var(--corner);box-shadow:var(--elevation)}
+.app-window.is-maximized{border-radius:0}
+.title-bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.55rem;min-height:2.25rem;padding:0 .25rem 0 .7rem;border-color:var(--border)}
+.title-bar>span{font-weight:600;color:var(--muted)}
+.is-active .title-bar>span{color:var(--text)}
+.window-tools button{border-radius:.28rem;width:2rem;height:1.75rem}
+.window-tools .close:hover{color:white}
+:is(.settings-body,.document,#contact-form,.shell,#explorer-content){scrollbar-color:var(--border) var(--canvas);scrollbar-width:thin;overscroll-behavior:contain}
+:is(.document,.settings-body,#contact-form){padding:1.1rem;line-height:1.5}
+:is(#projects .document,.settings-body,#explorer-content,.os-modal) button:not(.explorer-entry):enabled:hover{border-color:var(--accent)}
+#tasks button{max-width:13rem;overflow:hidden;text-overflow:ellipsis}
+#notifications{position:relative;display:grid;place-items:center;padding:.34rem;border:1px solid transparent;border-radius:.3rem;background:transparent}
+#notifications svg{width:1.1rem;height:1.1rem}
+#notifications:hover,#notifications[aria-expanded=true]{background:var(--selected)}
+#notifications.unread::after{content:"";position:absolute;right:.12rem;top:.12rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+.flyout,#desktop-toast{position:fixed;z-index:20;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:.35rem;font-size:.86rem;max-height:calc(100dvh - 5rem);overflow:auto}
+.flyout button{border:0;background:transparent;display:block;width:100%;padding:.55rem .8rem;text-align:left;border-radius:.3rem}
+.flyout button:hover,.flyout button:focus-visible{background:var(--selected)}
+#desktop-actions{width:min(14rem,96vw)}
+#notification-list,#desktop-toast{right:.65rem;bottom:3.35rem;width:min(21rem,94vw);padding:.9rem}
+#notification-list strong{display:block;color:var(--accent)}
+#notification-list p{display:flex;gap:.75rem;align-items:baseline;margin:0;padding:.75rem 0;line-height:1.4;border-bottom:1px solid var(--border)}
+#notification-list time{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#desktop-toast{pointer-events:none;border-left:3px solid var(--accent);box-shadow:var(--elevation);border-radius:.4rem;line-height:1.45}
+#selection-box,.shortcut.chosen{background:color-mix(in srgb,var(--selected) 78%,transparent);outline:1px solid var(--accent);outline-offset:-1px}
+#selection-box{position:fixed;z-index:2;pointer-events:none;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.desktop-files,.explorer-entry{user-select:none;-webkit-touch-callout:none}
+.shortcut{touch-action:pan-y}
+@media(max-width:600px){
+  .title-bar{cursor:default;min-height:2.8rem}
+  .window-tools button,.explorer-toolbar button{width:2.45rem;height:2.45rem}
+  .explorer-toolbar button{flex:none}
+  .window-tools [data-maximize]{display:none}
+  .app-window{border-radius:0}
+  .system-bar{min-height:3rem;padding-bottom:env(safe-area-inset-bottom)}
+  .start summary{font-size:0;gap:0;min-width:2.4rem;min-height:2.5rem;justify-content:center}
+  #notifications,#lang-switch,#session-power,#tasks button:not([hidden]){min-width:2.3rem;min-height:2.4rem}
+  #tasks button:not([hidden]){flex:none}
+  #app-menu button,.flyout button,.places button,#preferences button,.contact-actions button,#contact-verify{min-height:2.65rem}
+  .places button{justify-content:center}
+  .settings-body,.document,#contact-form{padding:.8rem}
+  #desktop-toast,#notification-list{bottom:calc(3.35rem + env(safe-area-inset-bottom))}
+  .os-modal input{font-size:1rem}
+  .shell{overflow-wrap:anywhere}
+  #contact-form label,.contact-pair{min-width:0}
+}

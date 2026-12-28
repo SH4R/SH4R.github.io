@@ -38,6 +38,7 @@ function layout(app) {
   const box = app.box;
   const width = desktop.clientWidth;
   const height = desktop.clientHeight;
+  if (!width || !height) return;
   box.width = clamp(box.width, 240, width);
   box.height = clamp(box.height, 140, height);
   box.x = clamp(box.x, 0, width - box.width);
@@ -63,6 +64,7 @@ function show(app) {
 }
 
 function hide(app, minimize) {
+  if(!minimize)sessionLog("syslog","closed "+app.panel.id);
   app.panel.hidden = true;
   app.shortcut?.setAttribute("aria-expanded", "false");
   app.task.hidden = !minimize;
@@ -80,14 +82,14 @@ function toggleSize(app) {
   const full = app.panel.classList.toggle("is-maximized");
   const button = app.panel.querySelector("[data-maximize]");
   button.textContent = full ? "❐" : "□";
-  button.title = full ? "Przywróć rozmiar" : "Maksymalizuj";
+  button.title = full ? tr("Przywróć rozmiar","Restore size") : tr("Maksymalizuj","Maximize");
   button.setAttribute("aria-label", button.title);
   layout(app);
 }
 
 function bindGesture(app, handle, resize) {
   handle.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0 || event.target.closest("button") ||
+    if (matchMedia("(max-width: 600px)").matches || !event.isPrimary || event.button !== 0 || event.target.closest("button") ||
         app.panel.classList.contains("is-maximized")) return;
     event.preventDefault();
     app.panel.focus();
@@ -117,12 +119,13 @@ function bindGesture(app, handle, resize) {
 function openApp(id) {
   const app = windows.find(item => item.panel.id === id);
   if (!app) return false;
+  sessionLog("syslog", "opened " + id);
   show(app);
   app.panel.dispatchEvent(new Event("appopen"));
   return true;
 }
 
-// Każda sekcja .app-window z index.html dostaje wspólne kontrolki, wpis w menu i przycisk na pasku.
+// Każda sekcja .app-window z desktop.html dostaje wspólne kontrolki, wpis w menu i przycisk na pasku.
 for (const panel of document.querySelectorAll(".app-window")) {
   const bar = panel.querySelector(".title-bar");
   bar.prepend(systemIcon(appIcons[panel.id]));
@@ -169,16 +172,18 @@ for (const panel of document.querySelectorAll(".app-window")) {
   controls.querySelector("[data-minimize]").addEventListener("click", () => hide(app, true));
   controls.querySelector("[data-maximize]").addEventListener("click", () => toggleSize(app));
   bar.addEventListener("dblclick", event => {
+    if(matchMedia("(max-width: 600px)").matches)return;
     if (!event.target.closest("button")) toggleSize(app);
   });
 }
 
-window.addEventListener("resize", () => windows.forEach(layout));
+for (const event of ["resize","resume"]) window.addEventListener(event, () => windows.forEach(layout));
 document.addEventListener("pointerdown", event => {
   if (!start.contains(event.target)) start.open = false;
 });
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
+  if (event.key !== "Escape" || document.querySelector("dialog:modal")) return;
+  if (document.body.classList.contains("overloaded") || event.target.closest?.(".incident")) return;
   if (start.open) {
     start.open = false;
     start.querySelector("summary").focus();

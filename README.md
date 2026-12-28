@@ -1,18 +1,25 @@
-# Cybersecurity Portfolio
+[sh4r.github.io](https://sh4r.github.io)
 
-**Live website: [sh4r.github.io](https://sh4r.github.io)**
+# sh4rOS 1.0.0 · Ursus
 
-A personal cybersecurity portfolio designed as an interactive Linux-inspired desktop environment.
-
-The project combines a traditional portfolio with a simulated operating system, allowing visitors to explore my skills, experience and projects.
+My cybersecurity portfolio runs as a simulated Linux desktop in your browser. Leave **guest** in the username field, keep the password blank and press Enter. Use HELP for login instructions.
 
 ## Current Features
 
+- Polish and English interface, with portfolio content in its original language
+- Local profiles, user switching, logout and automatic locking after three minutes of inactivity
+- Manual restart with a simulated boot sequence, shutdown and power on
+- Read-only system files, hidden files, local event logs and a restorable file in Trash
+- Factory reset for local sh4rOS data
+
 - Interactive Linux-inspired desktop
-- Draggable desktop icons with grid snapping
+- Desktop selection by click or drag, with grid snapping and automatic icon arrangement
+- Double-click a desktop icon to open it, or tap once on touchscreens
+- Right-click or long-press for desktop actions and file properties
+- Per-session notifications and local logs with service names and severity levels
 - Movable, resizable, minimizable and maximizable windows
 - Application menu and taskbar
-- Interactive terminal with Linux-inspired commands
+- Simulated terminal with `help`, `man`, file search, read-only `nano`, process monitoring and offline network commands
 - Virtual Linux file system
 - File explorer with directory navigation
 - TXT and Markdown file support
@@ -23,7 +30,6 @@ The project combines a traditional portfolio with a simulated operating system, 
   - Matrix
   - Amber
   - Cyberpunk
-  - hannah montana (preview)
 - Cyberpunk desktop mascot with multiple poses randomly changing.
 - Persistent theme settings and desktop icon positions
 
@@ -31,19 +37,11 @@ The project combines a traditional portfolio with a simulated operating system, 
 
 ## Roadmap
 
-### System Simulation
-- [ ] Extended Linux directory structure
-- [ ] Simulated system logs
-- [ ] System shutdown and startup
-- [ ] User logout and login
-- [ ] Multiple user profiles
-
 ### Easter Eggs
-- [ ] Simulated fork bomb
-- [ ] Fake ransomware simulation
-- [ ] Hidden Hannah Montana theme
+- [x] Visual fork bomb simulation
+- [x] Visual ransomware simulation
 - [ ] Hidden terminal commands
-- [ ] Commands that needs SUDO and programming simulated SUDO command.
+- [x] Simulated permissions, user switching with `su` and single-command elevation with `sudo`.
 
 All system simulations will run safely within the browser without affecting the visitor's operating system.
 
@@ -74,7 +72,7 @@ Portfolio content is stored in a Linux-inspired directory structure, while the d
 
 ## Browser security
 
-The policy in `index.html` blocks resources by default. Local scripts, styles, images and file requests are allowed. Cloudflare Turnstile can load scripts and frames from `challenges.cloudflare.com`. Inline scripts and dynamic code evaluation are blocked.
+The login page (`index.html`) hosts a separate `desktop.html` frame for each active session. Profiles, passwords and permissions are public simulations. Never place secrets in the virtual file system. Both pages block resources by default. On the desktop, local scripts, styles, images and file requests are allowed. Cloudflare Turnstile can load scripts and frames from `challenges.cloudflare.com`. Inline scripts and dynamic code evaluation are blocked.
 
 The contact form uses Fetch. Only its Formspree endpoint is allowed for external requests through Fetch. Native form submissions are disabled. When changing the endpoint, update both `connect-src` and the form's `action`. Keep `strict-origin-when-cross-origin` so Formspree can check the origin without receiving the page path or query string.
 

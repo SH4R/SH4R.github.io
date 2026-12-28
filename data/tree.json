@@ -73,17 +73,108 @@
       "directory": true
     }
   ],
-  "/bin": [],
-  "/boot": [],
-  "/dev": [],
-  "/etc": [],
+  "/bin": [
+    {
+      "name": "bash"
+    }
+  ],
+  "/boot": [
+    {
+      "name": "grub",
+      "directory": true
+    }
+  ],
+  "/boot/grub": [
+    {
+      "name": "grub.cfg"
+    }
+  ],
+  "/dev": [
+    {
+      "name": "null"
+    }
+  ],
+  "/etc": [
+    {
+      "name": "fstab"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "hostname"
+    },
+    {
+      "name": "hosts"
+    },
+    {
+      "name": "motd"
+    },
+    {
+      "name": "network",
+      "directory": true
+    },
+    {
+      "name": "os-release"
+    },
+    {
+      "name": "passwd"
+    },
+    {
+      "name": "resolv.conf"
+    },
+    {
+      "name": "shadow"
+    },
+    {
+      "name": "shells"
+    },
+    {
+      "name": "ssh",
+      "directory": true
+    },
+    {
+      "name": "sudoers.d",
+      "directory": true
+    }
+  ],
+  "/etc/network": [
+    {
+      "name": "interfaces"
+    }
+  ],
+  "/etc/ssh": [
+    {
+      "name": "sshd_config"
+    }
+  ],
+  "/etc/sudoers.d": [
+    {
+      "name": "sh4r"
+    }
+  ],
   "/home": [
     {
       "name": "guest",
       "directory": true
+    },
+    {
+      "name": "hannah",
+      "directory": true
+    },
+    {
+      "name": "sh4r",
+      "directory": true
     }
   ],
   "/home/guest": [
+    {
+      "name": ".local",
+      "directory": true
+    },
+    {
+      "name": ".profile"
+    },
     {
       "name": "Desktop",
       "directory": true
@@ -105,6 +196,25 @@
       "directory": true
     }
   ],
+  "/home/guest/.local": [
+    {
+      "name": "share",
+      "directory": true
+    }
+  ],
+  "/home/guest/.local/share": [
+    {
+      "name": "Trash",
+      "directory": true
+    }
+  ],
+  "/home/guest/.local/share/Trash": [
+    {
+      "name": "files",
+      "directory": true
+    }
+  ],
+  "/home/guest/.local/share/Trash/files": [],
   "/home/guest/Desktop": [
     {
       "name": "contact.desktop",
@@ -171,10 +281,17 @@
   ],
   "/home/guest/Documents": [
     {
+      "name": "privacy-policy.en.md"
+    },
+    {
       "name": "privacy-policy.md"
     }
   ],
-  "/home/guest/Downloads": [],
+  "/home/guest/Downloads": [
+    {
+      "name": "ctf-01.txt"
+    }
+  ],
   "/home/guest/Pictures": [],
   "/home/guest/projects": [
     {
@@ -182,12 +299,223 @@
       "source": "portfolio.md"
     }
   ],
+  "/home/hannah": [
+    {
+      "name": ".local",
+      "directory": true
+    },
+    {
+      "name": ".profile"
+    },
+    {
+      "name": "Desktop",
+      "directory": true
+    },
+    {
+      "name": "Documents",
+      "directory": true
+    },
+    {
+      "name": "Downloads",
+      "directory": true
+    },
+    {
+      "name": "Pictures",
+      "directory": true
+    },
+    {
+      "name": "projects",
+      "directory": true
+    }
+  ],
+  "/home/hannah/.local": [
+    {
+      "name": "share",
+      "directory": true
+    }
+  ],
+  "/home/hannah/.local/share": [
+    {
+      "name": "Trash",
+      "directory": true
+    }
+  ],
+  "/home/hannah/.local/share/Trash": [
+    {
+      "name": "files",
+      "directory": true
+    }
+  ],
+  "/home/hannah/.local/share/Trash/files": [],
+  "/home/hannah/Desktop": [
+    {
+      "name": "Studio.txt"
+    }
+  ],
+  "/home/hannah/Documents": [
+    {
+      "name": "profile.txt"
+    },
+    {
+      "name": "setlist.txt"
+    }
+  ],
+  "/home/hannah/Downloads": [
+    {
+      "name": "Backstage-Pass.desktop"
+    }
+  ],
+  "/home/hannah/Pictures": [],
+  "/home/hannah/projects": [],
+  "/home/sh4r": [
+    {
+      "name": ".local",
+      "directory": true
+    },
+    {
+      "name": ".profile"
+    },
+    {
+      "name": "Desktop",
+      "directory": true
+    },
+    {
+      "name": "Documents",
+      "directory": true
+    },
+    {
+      "name": "Downloads",
+      "directory": true
+    },
+    {
+      "name": "Pictures",
+      "directory": true
+    },
+    {
+      "name": "projects",
+      "directory": true
+    }
+  ],
+  "/home/sh4r/.local": [
+    {
+      "name": "share",
+      "directory": true
+    }
+  ],
+  "/home/sh4r/.local/share": [
+    {
+      "name": "Trash",
+      "directory": true
+    }
+  ],
+  "/home/sh4r/.local/share/Trash": [
+    {
+      "name": "files",
+      "directory": true
+    }
+  ],
+  "/home/sh4r/.local/share/Trash/files": [],
+  "/home/sh4r/Desktop": [
+    {
+      "name": "Operations.txt"
+    }
+  ],
+  "/home/sh4r/Documents": [
+    {
+      "name": "checklist.txt"
+    },
+    {
+      "name": "profile.txt"
+    }
+  ],
+  "/home/sh4r/Downloads": [],
+  "/home/sh4r/Pictures": [],
+  "/home/sh4r/projects": [],
   "/lib": [],
   "/media": [],
   "/mnt": [],
   "/opt": [],
-  "/proc": [],
-  "/root": [],
+  "/proc": [
+    {
+      "name": "cpuinfo"
+    },
+    {
+      "name": "loadavg"
+    },
+    {
+      "name": "meminfo"
+    },
+    {
+      "name": "uptime"
+    },
+    {
+      "name": "version"
+    }
+  ],
+  "/root": [
+    {
+      "name": ".local",
+      "directory": true
+    },
+    {
+      "name": ".profile"
+    },
+    {
+      "name": "Desktop",
+      "directory": true
+    },
+    {
+      "name": "Documents",
+      "directory": true
+    },
+    {
+      "name": "Downloads",
+      "directory": true
+    },
+    {
+      "name": "Pictures",
+      "directory": true
+    },
+    {
+      "name": "projects",
+      "directory": true
+    }
+  ],
+  "/root/.local": [
+    {
+      "name": "share",
+      "directory": true
+    }
+  ],
+  "/root/.local/share": [
+    {
+      "name": "Trash",
+      "directory": true
+    }
+  ],
+  "/root/.local/share/Trash": [
+    {
+      "name": "files",
+      "directory": true
+    }
+  ],
+  "/root/.local/share/Trash/files": [],
+  "/root/Desktop": [
+    {
+      "name": "System.txt"
+    }
+  ],
+  "/root/Documents": [
+    {
+      "name": "maintenance.txt"
+    },
+    {
+      "name": "profile.txt"
+    }
+  ],
+  "/root/Downloads": [],
+  "/root/Pictures": [],
+  "/root/projects": [],
   "/run": [],
   "/sbin": [],
   "/srv": [],
@@ -221,5 +549,20 @@
       "directory": true
     }
   ],
-  "/var/log": []
+  "/var/log": [
+    {
+      "name": "auth.log"
+    },
+    {
+      "name": "boot.log"
+    },
+    {
+      "name": "journal",
+      "directory": true
+    },
+    {
+      "name": "syslog"
+    }
+  ],
+  "/var/log/journal": []
 }

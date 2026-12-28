@@ -1,0 +1,3 @@
+Review /var/log/auth.log
+Check /var/log/syslog
+Compare account permissions

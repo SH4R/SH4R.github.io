@@ -35,7 +35,7 @@ const desktopGrid = (() => {
 
   function layoutShortcuts() {
     const icons = Array.from(desktopFiles.querySelectorAll(".shortcut"));
-    if (!icons.length) return;
+    if (!icons.length || !desktopFiles.clientWidth) return;
     const grid = gridMetrics();
     const available = [];
     for (let column = 0; column < grid.columns; column++) {
@@ -57,8 +57,40 @@ const desktopGrid = (() => {
     }
   }
 
+  function moveGroup(group, dx, dy) {
+    const grid = gridMetrics();
+    const cells = group.map(currentCell);
+    const columns = cells.map(cell => cell.column);
+    const rows = cells.map(cell => cell.row);
+    const x = clamp(Math.round(dx / grid.width), -Math.min(...columns), grid.columns - 1 - Math.max(...columns));
+    const y = clamp(Math.round(dy / grid.height), -Math.min(...rows), grid.rows - 1 - Math.max(...rows));
+    if (!x && !y) return;
+
+    // Follow overlapping moves backwards to find the vacant cell for each displaced icon.
+    const key = cell => cell.column + ":" + cell.row;
+    const origins = new Map();
+    const destinations = cells.map(cell => {
+      const target = { column: cell.column + x, row: cell.row + y };
+      origins.set(key(target), cell);
+      return target;
+    });
+    const icons = desktopFiles.querySelectorAll(".shortcut");
+    for (const item of icons) {
+      if (group.includes(item)) continue;
+      let cell = currentCell(item);
+      while (origins.has(key(cell))) cell = origins.get(key(cell));
+      setCell(item, cell);
+    }
+    group.forEach((item, index) => setCell(item, destinations[index]));
+    for (const item of icons) {
+      const position = currentCell(item);
+      positions.set(item, position);
+      try { localStorage.setItem(item.dataset.positionKey, JSON.stringify(position)); } catch {}
+    }
+  }
+
   function enableDragging(icon, name) {
-    const key = `portfolio.desktop:${location.pathname}:${name}`;
+    const key = `portfolio.desktop:${sessionPath}:${name}`;
     icon.dataset.positionKey = key;
     try {
       const saved = JSON.parse(localStorage.getItem(key));
@@ -70,13 +102,12 @@ const desktopGrid = (() => {
     let press = null;
     let dragged = false;
     icon.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") return;
       if (!event.isPrimary || event.button !== 0 || press) return;
-      const bounds = icon.getBoundingClientRect();
-      const surface = desktopFiles.getBoundingClientRect();
       press = {
         id: event.pointerId, startX: event.clientX, startY: event.clientY,
-        x: bounds.left - surface.left + desktopFiles.scrollLeft,
-        y: bounds.top - surface.top + desktopFiles.scrollTop,
+        group: icon.classList.contains("chosen")
+          ? Array.from(desktopFiles.querySelectorAll(".shortcut.chosen")) : [icon],
       };
       dragged = false;
       icon.setPointerCapture(event.pointerId);
@@ -87,36 +118,30 @@ const desktopGrid = (() => {
       const dy = event.clientY - press.startY;
       if (!dragged && Math.hypot(dx, dy) < 5) return;
       dragged = true;
-      icon.classList.add("is-dragging");
-      icon.style.transform = `translate(${dx}px, ${dy}px)`;
+      for (const item of press.group) {
+        item.classList.add("is-dragging");
+        item.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
     });
+    function finishDrag() {
+      for (const item of press.group) {
+        item.style.transform = "";
+        item.classList.remove("is-dragging");
+      }
+      press = null;
+    }
     icon.addEventListener("pointerup", event => {
       if (press?.id !== event.pointerId) return;
       if (dragged) {
-        const cell = nearestCell(press.x + event.clientX - press.startX,
-          press.y + event.clientY - press.startY, gridMetrics());
-        const icons = Array.from(desktopFiles.children);
-        const other = icons.find(item => {
-          const position = currentCell(item);
-          return position.column === cell.column && position.row === cell.row;
-        });
-        if (other && other !== icon) setCell(other, currentCell(icon));
-        setCell(icon, cell);
-        for (const item of icons) {
-          const position = currentCell(item);
-          positions.set(item, position);
-          try { localStorage.setItem(item.dataset.positionKey, JSON.stringify(position)); } catch {}
-        }
+        moveGroup(press.group, event.clientX - press.startX, event.clientY - press.startY);
+      } else {
+        for (const item of press.group) item.classList.toggle("chosen", item === icon);
       }
-      press = null;
-      icon.style.transform = "";
-      icon.classList.remove("is-dragging");
+      finishDrag();
     });
     icon.addEventListener("lostpointercapture", event => {
       if (press?.id !== event.pointerId) return;
-      press = null;
-      icon.style.transform = "";
-      icon.classList.remove("is-dragging");
+      finishDrag();
       layoutShortcuts();
     });
     icon.addEventListener("click", event => {
@@ -125,5 +150,13 @@ const desktopGrid = (() => {
   }
 
   new ResizeObserver(layoutShortcuts).observe(desktopFiles);
-  return { enableDragging, layoutShortcuts };
+  window.addEventListener("resume", layoutShortcuts);
+  function arrange(){
+    for(const icon of desktopFiles.querySelectorAll(".shortcut")){
+      positions.delete(icon);
+      try { localStorage.removeItem(icon.dataset.positionKey); } catch {}
+    }
+    layoutShortcuts();
+  }
+  return { enableDragging, layoutShortcuts, arrange };
 })();
