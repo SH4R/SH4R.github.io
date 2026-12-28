@@ -99,6 +99,13 @@
         }
         const text = await systemFiles.read(path);
         if (request !== revision) return;
+        if (path === systemFiles.privacy) {
+          const policy = renderMarkdown(text);
+          policy.className = "privacy-text";
+          content.replaceChildren(policy);
+          content.scrollTop = 0;
+          return;
+        }
         const pre = document.createElement("pre");
         pre.textContent = text;
         content.replaceChildren(pre);
@@ -141,6 +148,14 @@
       failed(about, error, readAbout);
     }
   }
+
+  const privacyEntry = createButton("Prywatność", () => {
+    openApp("explorer");
+    navigate(systemFiles.privacy, { name: systemFiles.privacy.split("/").pop() });
+  });
+  privacyEntry.prepend(systemIcon("file"));
+  privacyEntry.setAttribute("aria-controls", "explorer");
+  document.querySelector("#app-menu").append(privacyEntry);
 
   back.addEventListener("click", () => {
     current = history.pop();

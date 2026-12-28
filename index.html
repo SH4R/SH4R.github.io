@@ -12,6 +12,7 @@
   <script src="./js/core/ui.js" defer></script>
   <script src="./js/core/windows.js" defer></script>
   <script src="./js/core/filesystem.js" defer></script>
+  <script src="./js/core/markdown.js" defer></script>
   <script src="./js/core/desktop-grid.js" defer></script>
   <script src="./js/apps/projects.js" defer></script>
   <script src="./js/apps/explorer.js" defer></script>
@@ -59,10 +60,19 @@
         <button class="close" type="button" data-close aria-label="Zamknij kontakt">×</button>
       </header>
       <form id="contact-form" method="post" action="https://formspree.io/f/mwlbyplz" novalidate autocomplete="off" aria-label="Nowa wiadomość" aria-describedby="contact-info">
-        <p id="contact-info">Wiadomość trafi do Szymona Harciarka przez Formspree. Formularz chroni Cloudflare Turnstile.</p>
+        <div class="contact-privacy">
+          <p id="contact-info">Administratorem danych jest Szymon Harciarek. Przetwarzam dane, żeby odpowiedzieć na wiadomość i chronić formularz przed spamem (art. 6 ust. 1 lit. f RODO).</p>
+          <p><strong>Masz prawo do sprzeciwu</strong> z przyczyn związanych z Twoją szczególną sytuacją. Możesz też napisać bezpośrednio na <a href="mailto:sh4rcybersecurity@gmail.com">sh4rcybersecurity@gmail.com</a>.</p>
+          <details id="contact-policy">
+            <summary>Jak przetwarzam Twoje dane (RODO)</summary>
+            <div class="privacy-text" aria-live="polite">
+              <a href="./system/home/guest/Documents/privacy-policy.md" target="_blank" rel="noopener noreferrer">Otwórz politykę prywatności w pliku Markdown</a>
+            </div>
+          </details>
+        </div>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
         <div class="contact-pair">
-          <label>Imię i nazwisko<input name="name" minlength="2" maxlength="100" required></label>
+          <label>Imię i nazwisko (opcjonalnie)<input name="name" maxlength="100"></label>
           <label>Adres e-mail<input name="email" type="email" maxlength="254" required></label>
         </div>
         <label>Firma (opcjonalnie)<input name="company" maxlength="100"></label>
@@ -72,10 +82,15 @@
           <span id="contact-count">0 / 3000</span>
           <textarea id="contact-text" name="message" rows="5" minlength="10" maxlength="3000" aria-describedby="contact-count" required></textarea>
         </div>
+        <label id="contact-acknowledgement">
+          <input type="checkbox">
+          Potwierdzam zapoznanie się z informacją o przetwarzaniu danych (opcjonalnie).
+        </label>
         <div id="contact-verification">
+          <span id="contact-verification-info">Aby wysłać wiadomość przez Formspree, uruchom weryfikację Cloudflare Turnstile. Cloudflare otrzyma m.in. Twój adres IP i informacje o przeglądarce.</span>
           <div id="contact-turnstile" data-sitekey="0x4AAAAAAHFbfUl-tPxjXuAX"></div>
           <span id="contact-check" role="status"></span>
-          <button type="button" id="contact-retry" hidden>Ponów weryfikację</button>
+          <button type="button" id="contact-verify" aria-describedby="contact-verification-info">Uruchom weryfikację</button>
         </div>
         <div id="contact-status" role="status" aria-atomic="true"></div>
         <div class="contact-actions">

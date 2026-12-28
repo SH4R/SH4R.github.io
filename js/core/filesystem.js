@@ -38,7 +38,8 @@ const systemFiles = (() => {
     return response.text();
   }
 
-  return { home, desktop, about: desktop + "/O mnie.txt", list, parent, join, url, read };
+  const privacy = home + "/Documents/privacy-policy.md";
+  return { home, desktop, about: desktop + "/O mnie.txt", privacy, list, parent, join, url, read };
 })();
 
 const projectFiles = {

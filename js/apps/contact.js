@@ -6,24 +6,38 @@
   const count = document.querySelector("#contact-count");
   const dialog = document.querySelector("#contact-confirm");
   const panel = document.querySelector("#contact");
+  const policy = document.querySelector("#contact-policy");
   const status = document.querySelector("#contact-status");
-  const fields = [...form.querySelectorAll("input:not([hidden]), textarea")];
+  const fields = [...form.querySelectorAll("input[name]:not([hidden]), textarea")];
   const send = form.querySelector('button[type="submit"]');
   const clear = document.querySelector("#contact-clear");
   const widget = document.querySelector("#contact-turnstile");
   const check = document.querySelector("#contact-check");
-  const retry = document.querySelector("#contact-retry");
+  const verify = document.querySelector("#contact-verify");
   let widgetId;
   let token = "";
   let sending = false;
   let nextSend = 0;
   const requiredHints = {
-    name: "Podaj imię i nazwisko.",
     email: "Podaj adres e-mail do odpowiedzi.",
     subject: "Wpisz temat wiadomości.",
     message: "Wpisz treść wiadomości.",
   };
   let checked = false;
+
+  // Ta sama treść jest dostępna w eksploratorze i terminalu, bez ładowania Turnstile.
+  policy.addEventListener("toggle", async () => {
+    const body = policy.querySelector(".privacy-text");
+    if (!policy.open || body.hasAttribute("aria-busy") || body.querySelector("article")) return;
+    body.setAttribute("aria-busy", "true");
+    try {
+      body.replaceChildren(renderMarkdown(await systemFiles.read(systemFiles.privacy)));
+    } catch {
+      // W razie błędu pozostaw bezpośredni odnośnik do dokumentu.
+    } finally {
+      body.removeAttribute("aria-busy");
+    }
+  });
 
   function fieldError(field) {
     const value = field.value.trim();
@@ -67,7 +81,8 @@
   function verificationFailed() {
     token = "";
     check.textContent = "Weryfikacja nie powiodła się. Sprawdź połączenie i ustawienia blokowania skryptów.";
-    retry.hidden = false;
+    verify.textContent = "Ponów weryfikację";
+    verify.hidden = false;
     updateButton();
     return true;
   }
@@ -83,7 +98,7 @@
         callback(value) {
           token = value;
           check.textContent = "";
-          retry.hidden = true;
+          verify.hidden = true;
           updateButton();
         },
         "expired-callback"() {
@@ -101,7 +116,7 @@
 
   function startVerification() {
     token = "";
-    retry.hidden = true;
+    verify.hidden = true;
     check.textContent = "Weryfikacja Cloudflare…";
     updateButton();
     if (widgetId !== undefined) {
@@ -122,8 +137,17 @@
     document.head.append(script);
   }
 
-  panel.addEventListener("appopen", startVerification, { once: true });
-  retry.addEventListener("click", startVerification);
+  verify.addEventListener("click", startVerification);
+
+  function finishVerification() {
+    token = "";
+    if (widgetId !== undefined) window.turnstile.remove(widgetId);
+    widgetId = undefined;
+    check.textContent = "";
+    verify.textContent = "Uruchom weryfikację";
+    verify.hidden = false;
+    updateButton();
+  }
 
   function report(text, error = false) {
     status.classList.toggle("has-errors", error);
@@ -166,7 +190,11 @@
       return;
     }
     const data = new FormData(form);
-    for (const field of fields) data.set(field.name, field.value.trim());
+    for (const field of fields) {
+      const value = field.value.trim();
+      if (value) data.set(field.name, value);
+      else data.delete(field.name);
+    }
     data.set("cf-turnstile-response", token);
     sending = true;
     clear.disabled = true;
@@ -206,7 +234,7 @@
       for (const field of fields) field.readOnly = false;
       form.removeAttribute("aria-busy");
       // Token Turnstile jest jednorazowy, również po utracie odpowiedzi.
-      startVerification();
+      finishVerification();
     }
   });
 
