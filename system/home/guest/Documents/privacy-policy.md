@@ -26,7 +26,7 @@ Nie wykorzystuję danych z formularza do marketingu. Filtry antyspamowe mogą za
 
 ## Gdy korzystasz z formularza
 
-**Podanie danych jest dobrowolne.** Formularz wymaga adresu e-mail do odpowiedzi, tematu i treści wiadomości. Bez nich nie wyślesz zgłoszenia przez formularz. Podanie imienia i nazwiska oraz nazwy firmy jest opcjonalne. Możesz wysłać wiadomość bez zaznaczania pola potwierdzającego zapoznanie się z informacją. Stan tego pola nie jest częścią zgłoszenia. Nie podawaj haseł, danych o zdrowiu ani innych informacji zbędnych do odpowiedzi.
+**Podanie danych jest dobrowolne.** Formularz wymaga adresu e-mail do odpowiedzi, tematu i treści wiadomości. Bez nich nie wyślesz zgłoszenia przez formularz. Podanie imienia i nazwiska oraz nazwy firmy jest opcjonalne. Nie podawaj haseł, danych o zdrowiu ani innych informacji zbędnych do odpowiedzi.
 
 **Przed wysłaniem.** Otwarcie okna Kontakt nie uruchamia weryfikacji. Po jej uruchomieniu Cloudflare Turnstile sprawdza m.in. adres IP, informacje o przeglądarce, cechy połączenia TLS, identyfikator widżetu i adres witryny. Dzieje się to także wtedy, gdy później zrezygnujesz z wysyłki. Bez pomyślnej weryfikacji formularz nie wyśle wiadomości.
 
