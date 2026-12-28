@@ -48,9 +48,9 @@ The project combines a traditional portfolio with a simulated operating system, 
 All system simulations will run safely within the browser without affecting the visitor's operating system.
 
 ### Security and Testing
-- [ ] Cross-site scripting (XSS) prevention
-- [ ] User input validation
-- [ ] Safe TXT and Markdown rendering
+- [x] Content Security Policy and Referrer Policy
+- [x] Client-side contact form validation and explicit submission fields
+- [x] Render TXT and Markdown as DOM nodes without interpreting raw HTML
 - [ ] Contact form security testing
 - [ ] Code review and security audit
 - [ ] Cross-browser and mobile compatibility testing
@@ -71,6 +71,14 @@ All system simulations will run safely within the browser without affecting the 
 The project is a static web application designed to run on GitHub Pages without a dedicated backend.
 
 Portfolio content is stored in a Linux-inspired directory structure, while the desktop environment and its applications are implemented using JavaScript.
+
+## Browser security
+
+The policy in `index.html` blocks resources by default. Local scripts, styles, images and file requests are allowed. Cloudflare Turnstile can load scripts and frames from `challenges.cloudflare.com`. Inline scripts and dynamic code evaluation are blocked.
+
+The contact form uses Fetch. Only its Formspree endpoint is allowed for external requests through Fetch. Native form submissions are disabled. When changing the endpoint, update both `connect-src` and the form's `action`. Keep `strict-origin-when-cross-origin` so Formspree can check the origin without receiving the page path or query string.
+
+The HTML policy cannot set `frame-ancestors`. Preventing other sites from framing the portfolio requires an HTTP response header.
 
 ## Project Status
 

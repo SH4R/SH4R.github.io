@@ -4,7 +4,7 @@
 function appendInline(parent, text) {
   const tokens = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^\s)]+\))/g;
   for (const part of text.split(tokens)) {
-    const link = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[\w.+-]+@[\w.-]+)\)$/.exec(part);
+    const link = /^\[([^\]]+)\]\((https:\/\/[^\s)]+|mailto:[\w.+-]+@[\w.-]+)\)$/.exec(part);
     if (link) {
       const a = document.createElement("a");
       a.textContent = link[1];

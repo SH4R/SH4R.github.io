@@ -8,7 +8,8 @@
   const panel = document.querySelector("#contact");
   const policy = document.querySelector("#contact-policy");
   const status = document.querySelector("#contact-status");
-  const fields = [...form.querySelectorAll("input[name]:not([hidden]), textarea")];
+  const fields = ["name", "email", "company", "subject", "message"]
+    .map(name => form.elements.namedItem(name));
   const send = form.querySelector('button[type="submit"]');
   const clear = document.querySelector("#contact-clear");
   const widget = document.querySelector("#contact-turnstile");
@@ -189,11 +190,12 @@
       invalid[0].scrollIntoView({ block: "center" });
       return;
     }
-    const data = new FormData(form);
+    // Wysyłamy tylko pola kontaktowe, pole antyspamowe i jednorazowy token.
+    const data = new FormData();
+    data.set("_gotcha", form.elements.namedItem("_gotcha").value);
     for (const field of fields) {
       const value = field.value.trim();
       if (value) data.set(field.name, value);
-      else data.delete(field.name);
     }
     data.set("cf-turnstile-response", token);
     sending = true;
@@ -205,8 +207,9 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch(form.getAttribute("action"), {
         method: "POST",
+        credentials: "omit",
         headers: { Accept: "application/json" },
         body: data,
         signal: controller.signal,
