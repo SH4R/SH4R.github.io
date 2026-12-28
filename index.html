@@ -7,6 +7,7 @@
   <title>Szymon Harciarek — Cybersecurity Portfolio</title>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/themes.css">
+  <link rel="stylesheet" href="./assets/css/contact.css">
   <!-- Kolejność defer zapewnia aplikacjom dostęp do okien, plików i siatki po odczytaniu HTML. -->
   <script src="./js/core/ui.js" defer></script>
   <script src="./js/core/windows.js" defer></script>
@@ -16,6 +17,7 @@
   <script src="./js/apps/explorer.js" defer></script>
   <script src="./js/apps/terminal.js" defer></script>
   <script src="./js/apps/settings.js" defer></script>
+  <script src="./js/apps/contact.js" defer></script>
 </head>
 <body>
   <header class="system-bar">
@@ -50,6 +52,45 @@
         <button class="close" type="button" data-close aria-label="Zamknij okno O mnie">×</button>
       </header>
       <div class="document" id="about-content" aria-live="polite"></div>
+    </section>
+    <section class="app-window" id="contact" data-name="Kontakt" aria-labelledby="contact-title" hidden>
+      <header class="title-bar">
+        <span id="contact-title">Kontakt</span>
+        <button class="close" type="button" data-close aria-label="Zamknij kontakt">×</button>
+      </header>
+      <form id="contact-form" method="post" action="https://formspree.io/f/mwlbyplz" novalidate autocomplete="off" aria-label="Nowa wiadomość" aria-describedby="contact-info">
+        <p id="contact-info">Wiadomość trafi do Szymona Harciarka przez Formspree. Formularz chroni Cloudflare Turnstile.</p>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <div class="contact-pair">
+          <label>Imię i nazwisko<input name="name" minlength="2" maxlength="100" required></label>
+          <label>Adres e-mail<input name="email" type="email" maxlength="254" required></label>
+        </div>
+        <label>Firma (opcjonalnie)<input name="company" maxlength="100"></label>
+        <label>Temat<input name="subject" minlength="3" maxlength="150" required></label>
+        <div class="contact-message">
+          <label for="contact-text">Wiadomość</label>
+          <span id="contact-count">0 / 3000</span>
+          <textarea id="contact-text" name="message" rows="5" minlength="10" maxlength="3000" aria-describedby="contact-count" required></textarea>
+        </div>
+        <div id="contact-verification">
+          <div id="contact-turnstile" data-sitekey="0x4AAAAAAHFbfUl-tPxjXuAX"></div>
+          <span id="contact-check" role="status"></span>
+          <button type="button" id="contact-retry" hidden>Ponów weryfikację</button>
+        </div>
+        <div id="contact-status" role="status" aria-atomic="true"></div>
+        <div class="contact-actions">
+          <button type="button" id="contact-clear" aria-haspopup="dialog">Wyczyść</button>
+          <button type="submit" disabled>Wyślij</button>
+        </div>
+      </form>
+      <dialog id="contact-confirm" aria-labelledby="clear-title" aria-describedby="clear-description">
+        <h2 id="clear-title">Wyczyścić formularz?</h2>
+        <p id="clear-description">Usuniesz treść wszystkich pól. Tej operacji nie można cofnąć.</p>
+        <form method="dialog" class="contact-actions">
+          <button value="cancel" autofocus>Anuluj</button>
+          <button value="clear">Wyczyść</button>
+        </form>
+      </dialog>
     </section>
     <section class="app-window" id="projects" data-name="Projekty" aria-labelledby="projects-title" hidden>
       <header class="title-bar">

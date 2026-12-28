@@ -27,11 +27,9 @@ The project combines a traditional portfolio with a simulated operating system, 
 - Cyberpunk desktop mascot with multiple poses randomly changing.
 - Persistent theme settings and desktop icon positions
 
-## Roadmap
+- Contact form with client-side validation, Cloudflare Turnstile and a honeypot
 
-### Contact
-- [ ] Contact form using Formspree
-- [ ] Form validation and spam protection
+## Roadmap
 
 ### System Simulation
 - [ ] Extended Linux directory structure
@@ -65,12 +63,8 @@ All system simulations will run safely within the browser without affecting the 
 - Markdown
 - Node.js (development utilities)
 - GitHub Pages
-- Formspree
-
-## Planned Integrations:
-- Formspree API — external contact form processing
-- Fetch API — asynchronous form submission
-- CAPTCHA — automated spam protection
+- Formspree and the Fetch API for asynchronous contact form submissions
+- Cloudflare Turnstile for spam protection
 
 ## Architecture
 

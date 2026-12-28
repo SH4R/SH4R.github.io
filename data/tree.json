@@ -107,6 +107,11 @@
   ],
   "/home/guest/Desktop": [
     {
+      "name": "contact.desktop",
+      "app": "contact",
+      "label": "Kontakt"
+    },
+    {
       "name": "Doświadczenie i certyfikaty.txt"
     },
     {

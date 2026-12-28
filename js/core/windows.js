@@ -145,7 +145,8 @@ for (const panel of document.querySelectorAll(".app-window")) {
   const isTerminal = panel.id === "terminal";
   const isExplorer = panel.id === "explorer";
   const width = Math.min(desktop.clientWidth, isTerminal || isExplorer ? 580 : 540);
-  const height = isExplorer || panel.id === "settings" ? 380 : isTerminal ? 310 : 280;
+  const height = panel.id === "contact" ? 680 :
+    isExplorer || panel.id === "settings" ? 380 : isTerminal ? 310 : 280;
   const freeWidth = desktop.clientWidth - width;
   const app = { panel, task, box: {
     x: isTerminal ? freeWidth * .93 : isExplorer ? Math.min(115, freeWidth * .2) : freeWidth / 2,

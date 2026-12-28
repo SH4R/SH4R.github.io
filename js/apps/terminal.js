@@ -45,6 +45,7 @@
         ["cat <plik>", "odczyt pliku"],
         ["projects", "przejdź do projektów i pokaż listę"],
         ["about", "o autorze"],
+        ["contact", "otwórz formularz kontaktowy"],
         ["whoami", "bieżący użytkownik"],
         ["history", "historia poleceń"],
         ["date", "data i czas"],
@@ -76,6 +77,7 @@
       await systemFiles.list(path);
       cwd = path;
     },
+    contact: () => { openApp("contact"); },
     projects: async () => {
       const names = await list(projects);
       cwd = projects;
