@@ -32,7 +32,10 @@
   }
 
   function launch(directory, entry) {
-    // Skrót .desktop wskazuje aplikację. Zwykłe pliki i katalogi obsługuje wspólny widok eksploratora.
+    if (entry.href?.startsWith("https://")) {
+      window.open(entry.href, "_blank", "noopener,noreferrer");
+      return;
+    }
     const path = systemFiles.join(directory, entry.name);
     if (path === systemFiles.about) return openApp("about");
     if (entry.app && openApp(entry.app)) return;
@@ -45,7 +48,8 @@
     const label = isAbout ? "O mnie" : entry.label ?? entry.name;
     const element = createButton(onDesktop ? label : entry.name, () => launch(directory, entry));
     const folderIcon = directory === systemFiles.home ? homeIcons.get(entry.name) : null;
-    const icon = systemIcon(entry.directory ? folderIcon ?? "folder" : appIcons[entry.app] ?? "file");
+    const fileIcon = entry.href?.startsWith("https://github.com/") ? "github" : appIcons[entry.app] ?? "file";
+    const icon = systemIcon(entry.directory ? folderIcon ?? "folder" : fileIcon);
     element.prepend(icon);
     element.className = onDesktop ? "shortcut" : "explorer-entry";
     if (onDesktop) {
@@ -62,6 +66,7 @@
         element.setAttribute("aria-expanded", String(!app.panel.hidden));
       }
     }
+    if (entry.href) element.title = label + " (otwiera się w nowej karcie)";
     return element;
   }
 

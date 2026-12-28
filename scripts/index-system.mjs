@@ -27,12 +27,13 @@ async function buildIndex() {
       } else if (child.isFile()) {
         const alias = mappings.find(([, filename]) => filename === child.name);
         const entry = alias ? { name: alias[0], source: child.name } : { name: child.name };
-        // Name i URL skrótu stają się etykietą ikony i identyfikatorem okna.
+        // Skrót może wskazywać okno aplikacji lub zewnętrzną stronę HTTPS.
         if (child.name.endsWith(".desktop")) {
           const text = await readFile(join(root, childPath), "utf8");
-          const app = /^URL=#([a-z][a-z0-9-]*)\s*$/m.exec(text);
-          if (app) {
-            entry.app = app[1];
+          const url = /^URL=(.+)$/m.exec(text)?.[1].trim();
+          if (url?.match(/^#[a-z][a-z0-9-]*$/)) entry.app = url.slice(1);
+          if (url?.startsWith("https://")) entry.href = new URL(url).href;
+          if (entry.app || entry.href) {
             entry.label = /^Name=(.+)$/m.exec(text)?.[1].trim() || child.name;
           }
         }
