@@ -1,0 +1,15 @@
+REQ-88 / ARGUS · 16 XI 2026
+Liczba unikalnych profili: 8 204 117
+Zakres próbki: jeden tydzień. Identyfikatory osób usunąłem.
+
+Profil 031
+07:35 · wejście na teren szkoły
+14:10 · przystanek przy placu
+14:18 · przejazd linią 6
+Klasyfikacja: uczestnictwo w zgromadzeniu. Pewność 81%.
+
+Sprawdziłem rozkład jazdy. Przystanek przeniesiono na plac na czas remontu. W tym samym tygodniu odbywały się tam demonstracje. Profil otrzymał dodatkowe punkty za pięć kolejnych wizyt. W sobotę wynik spadł.
+
+W schemacie widzę pola „trajektoria”, „kontakty”, „ryzyko protestu” i „wynik predykcji”. Brakuje miejsca na sprostowanie. W rubryce „decyzja” widnieje numer sprawy.
+
+Kancelaria zarządu przechowuje zgodę na uruchomienie projektu. Potrzebuję podpisu i numeru zlecenia. Z samej próbki nie ustalę, kto wydał polecenie ani ile osób dotknęły decyzje.

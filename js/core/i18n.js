@@ -1,7 +1,8 @@
 "use strict";
 
 const uiLabel = (() => {
-  const pairs = `Aplikacje|Applications
+  const pairs = `Zamknij akta|Close case
+Aplikacje|Applications
 Menu aplikacji|Application menu
 Pasek zadań|Taskbar
 Czas lokalny|Local time
@@ -19,6 +20,7 @@ Zamknij okno O mnie|Close About me
 Kontakt|Contact
 Zamknij kontakt|Close contact
 Nowa wiadomość|New message
+Blokada ekranu zachowuje szkic. Na wspólnym urządzeniu wyczyść formularz lub wyloguj się po zakończeniu pracy.|Locking the screen keeps your draft. On a shared device, clear the form or log out when you finish.
 Skorzystaj z formularza lub napisz bezpośrednio na|Use the form or email me directly at
 Imię i nazwisko (opcjonalnie)|Full name (optional)
 Adres e-mail|Email address
@@ -111,7 +113,7 @@ Nie udało się potwierdzić wysyłki. Sprawdź połączenie z internetem.|Could
 
 (() => {
   // Translate only interface nodes. Leave files, terminal output and form values alone.
-  const excluded="#notification-list,#desktop-toast,#file-properties pre,#about-content,#project-content article,#project-content pre,.project-file,.privacy-text article,#explorer-content pre,.explorer-entry,#shell-log > div:not(.shell-hint),#contact-turnstile";
+  const excluded="#case-body,#portfolio-card,#notification-list,#desktop-toast,#file-properties pre,#about-content,#project-content article,#project-content pre,.project-file,.privacy-text article,#explorer-content pre,.explorer-entry,#shell-log > div:not(.shell-hint),#contact-turnstile";
   function translate(node){
     if(node.nodeType===Node.TEXT_NODE){
       if(node.data.trim() && !node.parentElement?.closest(excluded)){

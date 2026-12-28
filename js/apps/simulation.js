@@ -88,7 +88,7 @@ const simulation = (() => {
 
   let incident;
   function showBackstage(animate){
-    if(incident){incident.querySelector("input").focus();return}
+    if(incident){incident.focusStep();return}
     const dialog=document.createElement("dialog");
     incident=dialog;
     dialog.className="os-modal incident";
@@ -108,7 +108,14 @@ const simulation = (() => {
     const hint=document.createElement("small");
     hint.id="backstage-hint";
     answer.setAttribute("aria-describedby",hint.id);
-    const submit=createButton("",unlock);
+    const submit=createButton("",checkPromise);
+    const confirmation=document.createElement("section");
+    const reply=document.createElement("p");
+    reply.id="backstage-reply";
+    const release=createButton("",unlock);
+    release.setAttribute("aria-describedby",reply.id);
+    confirmation.append(reply,release);
+    confirmation.hidden=true;
     let decrypting=false;
     function labels(){
       note.textContent=tr("Jedyny okup, jaki przyjmę za odblokowanie plików, to zaproszenie na rozmowę rekrutacyjną :)","The only ransom I’ll accept for these files is a job interview :)");
@@ -117,8 +124,11 @@ const simulation = (() => {
       meter.ariaLabel=decrypting ? tr("Odszyfrowywanie","Decrypting") : tr("Szyfrowanie","Encrypting");
       if(decrypting)title.textContent="BACKSTAGE PASS  /  "+meter.ariaLabel+"…";
       submit.textContent=tr("Wyślij","Send");
+      reply.textContent=tr("Jak obiecujesz to Ci wierzę","If you promise, I believe you.");
+      release.textContent=tr("Odblokuj","Unlock");
     }
-    function unlock(){
+    function checkPromise(){
+      if(request.hidden)return;
       if(answer.value!=="obiecuje"){
         hint.textContent=tr("Spróbuj jeszcze raz. Wpisz dokładnie „obiecuje”.","Try again. Type exactly “obiecuje”.");
         answer.setAttribute("aria-invalid","true");
@@ -126,9 +136,16 @@ const simulation = (() => {
         answer.select();
         return;
       }
-      if(decrypting)return;
-      decrypting=true;
+      answer.value="";
       request.hidden=true;
+      confirmation.hidden=false;
+      release.focus({preventScroll:true});
+    }
+    function unlock(){
+      if(confirmation.hidden || decrypting)return;
+      decrypting=true;
+      confirmation.hidden=true;
+      document.body.classList.remove("backstage-reveal");
       labels();
       observer.disconnect();
       const remaining=Array.from(document.querySelectorAll("[data-mask]"))
@@ -149,8 +166,9 @@ const simulation = (() => {
       },Math.min(95,1500/meter.max));
     }
     answer.onkeydown=e=>{
-      if(e.key==="Enter" && !e.isComposing){e.preventDefault();unlock()}
+      if(e.key==="Enter" && !e.isComposing){e.preventDefault();checkPromise()}
     };
+    release.onkeydown=e=>{if(e.key==="Enter" && e.repeat)e.preventDefault()};
     answer.oninput=()=>answer.removeAttribute("aria-invalid");
     hint.setAttribute("role","status");
     labels();
@@ -160,7 +178,11 @@ const simulation = (() => {
     const request=document.createElement("section");
     request.append(note,question,row,hint);
     request.hidden=true;
-    dialog.append(title,meter,request);
+    dialog.append(title,meter,request,confirmation);
+    dialog.focusStep=()=>{
+      if(!confirmation.hidden)release.focus({preventScroll:true});
+      else if(!request.hidden)answer.focus({preventScroll:true});
+    };
     document.body.append(dialog);
 
     // In-memory visual aliases only. Never change names, content or user storage.
@@ -195,7 +217,7 @@ const simulation = (() => {
       const view=surface(tr("Błąd odczytu","Read error"));
       errorDialog=view.dialog;
       view.body.textContent=tr("Nie można odczytać tego elementu. Odblokuj pliki w oknie Backstage Pass.","Cannot read this item. Unlock your files in Backstage Pass.");
-      errorDialog.addEventListener("close",()=>answer.focus(),{once:true});
+      errorDialog.addEventListener("close",dialog.focusStep,{once:true});
     }
     document.addEventListener("click",deny,true);
     desktopUI.dismiss();
@@ -215,6 +237,7 @@ const simulation = (() => {
       observer.observe(area,{childList:true,subtree:true});
     }
     function showQuestion(){
+      document.body.classList.add("backstage-reveal");
       meter.hidden=true;
       request.hidden=false;
       if(!errorDialog?.open && !window.frameElement.hidden)answer.focus({preventScroll:true});
@@ -241,7 +264,7 @@ const simulation = (() => {
       observer.disconnect();
       document.removeEventListener("click",deny,true);
       window.removeEventListener("localechange",labels);
-      document.body.classList.remove("backstage-active");
+      document.body.classList.remove("backstage-active","backstage-reveal");
       document.querySelectorAll("[data-mask]").forEach(unmask);
       dialog.remove();
       incident=null;

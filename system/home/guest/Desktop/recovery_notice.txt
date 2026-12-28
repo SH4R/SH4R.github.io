@@ -1,0 +1,9 @@
+SYSTEM RECOVERY NOTICE   /   ACHERON SYSTEMS
+Incident ID: 0xDEAD
+System integrity: COMPROMISED
+Administrator status: SUSPENDED
+Investigation status: CLOSED
+
+Sektor 07 został pomyślnie przywrócony z kopii.
+W indeksie kosza pozostał jeden nieistotny fragment raportu. Należy go niezwłocznie usunąć.
+Kopia pracuje offline. Konta w tej kopii są niezależne od kont produkcyjnych.

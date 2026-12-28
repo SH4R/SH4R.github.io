@@ -1,0 +1,77 @@
+2026-11-17T07:00:49Z srv-archive-01 chronyd[618]: System clock offset -15 ms source=10.7.1.10
+2026-11-17T07:05:01Z srv-backup-02 storage[511]: volume=data used_pct=67 health=OK
+2026-11-17T07:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T07:16:14Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T08:00:49Z srv-archive-01 chronyd[618]: System clock offset -2 ms source=10.7.1.10
+2026-11-17T08:05:01Z srv-backup-02 storage[511]: volume=data used_pct=68 health=OK
+2026-11-17T08:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T08:16:15Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T09:00:49Z srv-archive-01 chronyd[618]: System clock offset 11 ms source=10.7.1.10
+2026-11-17T09:05:01Z srv-backup-02 storage[511]: volume=data used_pct=69 health=OK
+2026-11-17T09:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T09:16:16Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T10:00:49Z srv-archive-01 chronyd[618]: System clock offset -7 ms source=10.7.1.10
+2026-11-17T10:05:01Z srv-backup-02 storage[511]: volume=data used_pct=70 health=OK
+2026-11-17T10:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T10:16:17Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T11:00:49Z srv-archive-01 chronyd[618]: System clock offset 6 ms source=10.7.1.10
+2026-11-17T11:05:01Z srv-backup-02 storage[511]: volume=data used_pct=67 health=OK
+2026-11-17T11:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T11:16:18Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T12:00:49Z srv-archive-01 chronyd[618]: System clock offset -12 ms source=10.7.1.10
+2026-11-17T12:05:01Z srv-backup-02 storage[511]: volume=data used_pct=68 health=OK
+2026-11-17T12:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T12:16:19Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T13:00:49Z srv-archive-01 chronyd[618]: System clock offset 1 ms source=10.7.1.10
+2026-11-17T13:05:01Z srv-backup-02 storage[511]: volume=data used_pct=69 health=OK
+2026-11-17T13:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T13:16:20Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T14:00:49Z srv-archive-01 chronyd[618]: System clock offset 14 ms source=10.7.1.10
+2026-11-17T14:05:01Z srv-backup-02 storage[511]: volume=data used_pct=70 health=OK
+2026-11-17T14:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T14:16:14Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T15:00:49Z srv-archive-01 chronyd[618]: System clock offset -4 ms source=10.7.1.10
+2026-11-17T15:05:01Z srv-backup-02 storage[511]: volume=data used_pct=67 health=OK
+2026-11-17T15:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T15:16:15Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T16:00:49Z srv-archive-01 chronyd[618]: System clock offset 9 ms source=10.7.1.10
+2026-11-17T16:05:01Z srv-backup-02 storage[511]: volume=data used_pct=68 health=OK
+2026-11-17T16:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T16:16:16Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T17:00:49Z srv-archive-01 chronyd[618]: System clock offset -9 ms source=10.7.1.10
+2026-11-17T17:05:01Z srv-backup-02 storage[511]: volume=data used_pct=69 health=OK
+2026-11-17T17:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T17:16:17Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T18:00:49Z srv-archive-01 chronyd[618]: System clock offset 4 ms source=10.7.1.10
+2026-11-17T18:05:01Z srv-backup-02 storage[511]: volume=data used_pct=70 health=OK
+2026-11-17T18:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T18:16:18Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T19:00:49Z srv-archive-01 chronyd[618]: System clock offset -14 ms source=10.7.1.10
+2026-11-17T19:05:01Z srv-backup-02 storage[511]: volume=data used_pct=67 health=OK
+2026-11-17T19:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T19:16:19Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T20:00:49Z srv-archive-01 chronyd[618]: System clock offset -1 ms source=10.7.1.10
+2026-11-17T20:05:01Z srv-backup-02 storage[511]: volume=data used_pct=68 health=OK
+2026-11-17T20:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T20:16:20Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T20:48:11Z srv-files-01 systemd[1]: Stopping file indexer...
+2026-11-17T20:49:29Z srv-files-01 systemd[1]: Started file indexer.
+2026-11-17T20:49:42Z srv-files-01 monitor[79]: index latency recovered
+2026-11-17T21:00:49Z srv-archive-01 chronyd[618]: System clock offset 12 ms source=10.7.1.10
+2026-11-17T21:05:01Z srv-backup-02 storage[511]: volume=data used_pct=69 health=OK
+2026-11-17T21:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T21:16:14Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.
+2026-11-17T21:35:10Z srv-backup-02 backup[603]: job=nightly started target=192.0.2.8
+2026-11-17T21:38:40Z srv-archive-01 configd[702]: policy=EX-44 PasswordAuthentication=yes scope=10.8.0.44/32 expires=22:00Z
+2026-11-17T21:38:42Z srv-archive-01 sshd[849]: Received SIGHUP, restarting.
+2026-11-17T21:39:22Z srv-backup-02 backup[603]: job=nightly receipt=CH-71 status=OK
+2026-11-17T21:44:32Z srv-archive-01 systemd[1]: Stopped Security Auditing Service.
+2026-11-17T21:51:00Z ws-exec-44 endpoint[872]: process=Backstage-Pass build=BP-7 target=archive-share
+2026-11-17T21:51:07Z srv-archive-01 archive[881]: status=SEALED file=evidence.archive.enc
+2026-11-17T22:00:00Z srv-archive-01 configd[702]: policy=EX-44 expired PasswordAuthentication=no
+2026-11-17T22:00:01Z srv-archive-01 sshd[849]: Received SIGHUP, restarting.
+2026-11-17T22:00:49Z srv-archive-01 chronyd[618]: System clock offset -6 ms source=10.7.1.10
+2026-11-17T22:05:01Z srv-backup-02 storage[511]: volume=data used_pct=70 health=OK
+2026-11-17T22:15:33Z srv-archive-01 systemd[1]: Started Security Auditing Service.
+2026-11-17T22:16:01Z srv-reports-01 systemd[1]: Started reporting rollup service.
+2026-11-17T22:16:15Z srv-reports-01 systemd[1]: reporting-rollup.service: Deactivated successfully.

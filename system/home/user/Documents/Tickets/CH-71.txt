@@ -1,0 +1,3 @@
+CH-71 / Storage · zatwierdzone 16 XI · właściciel B. Lis
+Okno 21:30–21:45 UTC. B02 przesyła blok 2 GiB przez TLS do magazynu wewnętrznego 192.0.2.8. Po ostatnim odtworzeniu przywrócono pełny blok zamiast różnicowego.
+17 XI · 21:39:22 · Odebrano 2 147 483 648 bajtów. Numer pokwitowania CH-71. Status CLOSED.

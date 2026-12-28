@@ -1,4 +1,4 @@
-# sh4rOS simulation
+# ir-ws-17 · isolated analysis workstation only
 Port 22
 PermitRootLogin no
 PasswordAuthentication no

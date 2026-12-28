@@ -5,11 +5,18 @@ function filesFor(user) {
   const guest = "/home/guest";
   const home = user === "root" ? "/root" : "/home/" + user;
   const trash = home + "/.local/share/Trash/files";
-  const file = "ctf-01.txt";
-  const restored = () => os.get("restored") === "1";
+  // Keep the original key for profiles that have already recovered the report.
+  const recoveryKeys = new Map([["ctf-01.txt","restored"],["sh4r_note.txt","restored:sh4r_note.txt"]]);
+  const inTrash = name => recoveryKeys.has(name) && os.get(recoveryKeys.get(name))!=="1";
+  const trashItems = () => [...recoveryKeys.keys()].filter(inTrash);
+  function restore(name){
+    if(user!=="guest" || !inTrash(name))return;
+    os.set(recoveryKeys.get(name),"1");
+    sessionLog("syslog","trash: restored "+name+" to Downloads");
+  }
   const privacyForLanguage = () => guest + "/Documents/privacy-policy" + (os.lang==="en"?".en":"") + ".md";
   const isPolicy = path => ["privacy-policy.md","privacy-policy.en.md"].some(name => path===guest+"/Documents/"+name);
-  const groups = user==="sh4r" ? [user,"adm","sudo"] : [user];
+  const groups = user==="sh4r" ? [user,"adm","sudo"] : user==="user" ? [user,"adm"] : [user];
   function stat(path,directory=false){
     const owner=path.match(/^\/home\/([^/]+)/)?.[1] || "root";
     const privateHome=path.startsWith("/home/") || /^\/root(?:\/|$)/.test(path);
@@ -19,7 +26,8 @@ function filesFor(user) {
     if(path==="/bin/bash")mode="rwxr-xr-x";
     if(path==="/etc/shadow"){group="shadow";mode="rw-r-----"}
     if(path.startsWith("/etc/sudoers.d/"))mode="r--r-----";
-    if(path==="/var/log/auth.log" || path.startsWith("/var/log/journal")){
+    const restrictedLog=path.startsWith("/var/log/") && casePaths.includes(path) && path!=="/var/log/syslog";
+    if(restrictedLog || path.startsWith("/var/log/incident") || path.startsWith("/var/log/journal")){
       group="adm";
       mode=directory?"rwxr-x---":"rw-r-----";
     }
@@ -28,8 +36,13 @@ function filesFor(user) {
     const allowed=user==="root" || (mode[offset]==="r" && (!directory || mode[offset+2]==="x"));
     return {owner,group,mode:(directory?"d":"-")+mode,allowed};
   }
+  function sealed(path){
+    return (path==="/root/.classified" || path.startsWith("/root/.classified/")) && os.get("case:archive")!=="1";
+  }
   function access(path,directory=false) {
     if (!path.startsWith("/") || path.split("/").some(part=>part===".." || part===".")) throw Error("Invalid path");
+    if(user==="root" && sealed(path))
+      throw Error(tr("Archiwum zamknięte · Decryption Utility","Sealed archive · Decryption Utility"));
     if (stat(path,directory).allowed) return;
     // Log known virtual paths only. Never copy arbitrary command input into storage.
     const scope = path.match(/^\/(?:home\/(?:guest|hannah|sh4r)|root|etc\/(?:shadow|sudoers\.d)|var\/log\/(?:auth\.log|journal))(?=\/|$)/)?.[0];
@@ -65,8 +78,9 @@ function filesFor(user) {
     if (path===desktop) {
       entries = [...entries, {name:"Trash.desktop", label:tr("Kosz","Trash"), trash:true}];
     }
-    if (path===guest+"/.local/share/Trash/files" && !restored()) entries=[...entries,{name:file}];
-    if (path===guest+"/Downloads" && !restored()) entries=entries.filter(item=>item.name!==file);
+    if(user!=="guest" && path===desktop)entries=entries.filter(item=>item.name!=="recovery_notice.txt");
+    if(path===guest+"/.local/share/Trash/files")entries=[...entries,...trashItems().map(name=>({name}))];
+    if(path===guest+"/Downloads")entries=entries.filter(item=>!inTrash(item.name));
     return entries;
   }
 
@@ -79,7 +93,7 @@ function filesFor(user) {
       .split("/").map(encodeURIComponent).join("/");
   }
 
-  async function read(path) {
+  async function read(path,{archiveOnly=false}={}) {
     access(path);
     if (isPolicy(path)) {
       const response=await fetch("./system"+path);
@@ -92,16 +106,22 @@ function filesFor(user) {
     if (!entry) throw new Error(tr("Nie znaleziono pliku: ","File not found: ") + path);
     if (parent(path).endsWith("/.local/share/Trash/files")) throw Error(tr("Najpierw przywróć plik.","Restore the file first."));
     if (path==="/proc/uptime") return ((Date.now()-os.started)/1000).toFixed(2)+" 0.00";
-    if (parent(path)==="/var/log" && Object.hasOwn(os.logs,entry.name)) return os.logs[entry.name].join("\n");
+    const live=parent(path)==="/var/log" && Object.hasOwn(os.logs,entry.name) ? os.logs[entry.name].join("\n") : null;
+    if(live!==null && (!casePaths.includes(path) || !groups.includes("adm") && user!=="root"))return live;
 
     if(entry.trash) return "[Desktop Entry]\nType=Link\nURL=trash:///";
-    const response = await fetch(url(path, entry));
-    if (!response.ok) throw new Error(tr("Nie udało się odczytać pliku: ","Could not read file: ") + path);
-    return response.text();
+    let text=entry.text;
+    if(typeof text!=="string"){
+      const response = await fetch(url(path, entry));
+      if (!response.ok) throw new Error(tr("Nie udało się odczytać pliku: ","Could not read file: ") + path);
+      text=(await response.text()).replace(/\r\n/g,"\n");
+    }
+    if(casePaths.includes(path))os.set("case:seen:"+path,"1");
+    return live===null || archiveOnly ? text : text.trimEnd()+"\n\n--- "+tr("Bieżąca sesja","Live session")+" / ir-ws-17 ---\n"+live;
   }
 
 
-  return { stat, groups, home, desktop, about: desktop + "/O mnie.txt", privacyForLanguage, isPolicy, trash, restored, list, parent, join, url, read };
+  return { sealed, stat, groups, home, desktop, about: desktop + "/O mnie.txt", privacyForLanguage, isPolicy, trash, inTrash, trashItems, restore, list, parent, join, url, read };
 }
 const systemFiles = filesFor(user);
 

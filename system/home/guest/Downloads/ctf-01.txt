@@ -1,0 +1,11 @@
+ACHERON / 0xDEAD / fragment 2 z 8
+Decyzja o zamknięciu sprawy: 17 XI 2026, 22:24 UTC. Podpis: Victor Hale.
+
+Dostęp do kopii roboczej dla analityka
+Login: user
+Kod stanowiska: IR-17
+
+Hasło odzyskiwania składa się z kodu stanowiska, znaku „-” i numeru plomby na kopercie wydanej kurierowi. Bez spacji. Zachowaj wielkość liter.
+
+IR-06 / 18 XI · 14:08 UTC
+Dołączyłem wyciąg z rejestru sektora 07 do ukrytego katalogu odzyskiwania w katalogu domowym gościa. Ten fragment usuwam przed przekazaniem kopii.

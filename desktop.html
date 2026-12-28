@@ -27,6 +27,9 @@
   <script src="./js/core/session.js" defer></script>
   <script src="./js/core/ui.js" defer></script>
   <script src="./js/core/windows.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/incident.css">
+  <script src="./js/core/case-data.js" defer></script>
+  <script src="./js/core/incident-logs.js" defer></script>
   <script src="./js/core/filesystem.js" defer></script>
   <script src="./js/core/markdown.js" defer></script>
   <script src="./js/core/desktop-grid.js" defer></script>
@@ -38,6 +41,8 @@
   <script src="./js/apps/terminal.js" defer></script>
   <script src="./js/apps/settings.js" defer></script>
   <script src="./js/apps/contact.js" defer></script>
+  <script src="./js/core/epilogues.js" defer></script>
+  <script src="./js/apps/incident.js" defer></script>
 </head>
 <body>
   <header class="system-bar">
@@ -48,6 +53,7 @@
         <nav id="app-menu" aria-label="Menu aplikacji"></nav>
       </div>
     </details>
+    <button id="portfolio-open" hidden>Portfolio</button>
     <nav id="tasks" aria-label="Pasek zadań"></nav>
     <button id="notifications" type="button" aria-expanded="false" aria-controls="notification-list"><svg aria-hidden="true"><use href="./assets/icons.svg#bell"/></svg></button>
     <button id="lang-switch" type="button"></button><button type="button" id="session-power"><svg aria-hidden="true"><use href="./assets/icons.svg#power"/></svg></button>
@@ -56,6 +62,10 @@
   <main class="desktop" aria-label="Pulpit portfolio">
     <nav class="desktop-files" aria-label="Pliki na pulpicie"></nav>
     <img id="capri" alt="" draggable="false" hidden>
+    <section class="app-window" id="incident" data-name="Incident 0xDEAD" aria-labelledby="case-title" hidden>
+      <header class="title-bar"><span id="case-title">Incident 0xDEAD</span><button type="button" class="close" data-close aria-label="Zamknij akta">×</button></header>
+      <div id="case-body"><nav id="case-nav"></nav><div id="case-view"></div></div>
+    </section>
     <section class="app-window" id="settings" data-name="Ustawienia" aria-labelledby="settings-title" hidden>
       <header class="title-bar">
         <span id="settings-title">Ustawienia</span>
@@ -80,7 +90,7 @@
         <span id="contact-title">Kontakt</span>
         <button class="close" type="button" data-close aria-label="Zamknij kontakt">×</button>
       </header>
-      <form id="contact-form" method="post" action="https://formspree.io/f/mwlbyplz" novalidate autocomplete="off" aria-label="Nowa wiadomość" aria-describedby="contact-info">
+      <form id="contact-form" method="post" action="https://formspree.io/f/mwlbyplz" novalidate autocomplete="off" aria-label="Nowa wiadomość" aria-describedby="contact-info contact-draft">
         <p class="contact-direct">Skorzystaj z formularza lub napisz bezpośrednio na <a href="mailto:sh4rcybersecurity@gmail.com">sh4rcybersecurity@gmail.com</a>.</p>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
         <div class="contact-pair">
@@ -101,6 +111,7 @@
           <button type="button" id="contact-verify" aria-describedby="contact-verification-info">Uruchom weryfikację</button>
         </div>
         <div class="contact-privacy">
+          <p id="contact-draft">Blokada ekranu zachowuje szkic. Na wspólnym urządzeniu wyczyść formularz lub wyloguj się po zakończeniu pracy.</p>
           <p id="contact-info">Administratorem danych jest Szymon Harciarek. Przetwarzam dane, żeby odpowiedzieć na wiadomość i chronić formularz przed spamem (art. 6 ust. 1 lit. f RODO).</p>
           <details id="contact-policy">
             <summary>Jak przetwarzam Twoje dane (RODO)</summary>
@@ -181,6 +192,7 @@
   <aside id="notification-list" class="flyout" hidden></aside>
   <div id="desktop-toast" role="status" hidden></div>
   <dialog id="file-properties" class="os-modal" aria-labelledby="properties-title"><strong id="properties-title"></strong><pre></pre><button type="button"></button></dialog>
+  <dialog id="portfolio-card" aria-label="Portfolio"></dialog>
   <template id="window-tools">
     <div class="window-tools">
       <button type="button" data-minimize title="Minimalizuj" aria-label="Minimalizuj">−</button>

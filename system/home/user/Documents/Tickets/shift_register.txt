@@ -1,0 +1,13 @@
+17 XI / wyciąg z kolejki wsparcia
+
+HD-392 · 15:02–15:07 · SD-03
+Księgowość, fin07, 10.7.3.27. Po zmianie hasła klient raportowy nadal używał poprzedniej wartości. Potwierdzono tożsamość telefonicznie na numer wewnętrzny. Po aktualizacji profilu uzyskano dostęp.
+
+SEC-118 · 20:40–21:00 · dyżurna SEC-12
+SEC-18 zastępuje patrol piętra 9. Przez pomyłkę przyłożył kartę do drzwi laboratorium. Ochrona potwierdziła odmowę i późniejsze przejście przez właściwy czytnik.
+
+CH-69 · 20:45–20:55 · Operations
+Aktualizacja indeksowania na srv-files-01. Przewidziana przerwa poniżej dwóch minut. Alarm opóźnienia zamknął się po ponownym starcie.
+
+EX-44 · wyjątkowa polityka uwierzytelnienia na AR01
+Odwołanie do CHG-2026-1174. Brak protokołu standardowej akceptacji CAB. Wniosek przekazano poza kolejką helpdesku.

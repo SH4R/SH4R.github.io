@@ -1,0 +1,10 @@
+ACHERON / Przekazanie materiału · 18 XI 2026 · IR-06 → IR-17
+Obraz roboczy W-402 · sektor 07 · stanowisko ir-ws-17 · lokalna nazwa kopii sh4ros
+
+Zacznij od zatwierdzonego raportu w /var/log/incident. Ustal, na czym autor oparł identyfikację urządzenia. Sprawdź też pocztę i katalog Documents na koncie user. Podręcznik w aplikacji zawiera kopię dokumentacji zmiany.
+
+Zdarzenia pochodzą z 17 XI 2026. Czas UTC, również w zapisach SSH bez roku i strefy. Z oznacza UTC. Zegary źródeł zsynchronizowano z tym samym serwerem czasu. MINI SIEM porządkuje wyciągi według czasu zdarzenia. Wiersze po separatorze sesji w auth.log i syslog należą do stanowiska analityka.
+
+To zbiór eksportów z wielu urządzeń. System /etc opisuje wyłącznie izolowane stanowisko IR. Zmiany w produkcji odtwarzaj z dokumentacji i zapisów usług. Nie uruchamiaj próbek.
+
+IR-17 to oznaczenie stanowiska. Raport przypisany do tej kolejki nosi ten sam numer. Sprawa 0xDEAD dotyczy jednej kopii roboczej. Wpisz rozbieżności do notesu przed podjęciem decyzji.

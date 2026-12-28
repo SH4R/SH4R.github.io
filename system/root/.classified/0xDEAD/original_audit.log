@@ -1,0 +1,25 @@
+2026-11-17T07:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T08:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T09:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T10:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T11:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T12:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T13:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T14:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T15:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T16:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T16:24:09Z log-mirror-01 source=files principal=sh4r path=/home/sh4r event=directory_read src=10.7.44.18
+2026-11-17T17:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T18:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T19:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T19:42:00Z log-mirror-01 source=changes request=CHG-2026-1174 approved_by=VH-01 assigned=OP-44
+2026-11-17T20:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T21:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0
+2026-11-17T21:37:03Z log-mirror-01 source=console device=K44 operator=NULL cert=OP-44
+2026-11-17T21:40:52Z log-mirror-01 source=pam-vault operator=NULL credential=sh4r action=checkout approved_by=VH-01
+2026-11-17T21:41:09Z log-mirror-01 source=bastion device=K44 operator=NULL tunnel_ip=10.8.0.44 dst=10.7.2.11 principal=sh4r
+2026-11-17T21:44:32Z log-mirror-01 source=watchdog host=srv-archive-01 auditd=inactive
+2026-11-17T21:46:08Z log-mirror-01 source=proxy device=K44 operator=NULL principal=sh4r action=export bytes_out=882900992 dst=203.0.113.81
+2026-11-17T21:51:00Z log-mirror-01 source=edr device=K44 operator=NULL build=BP-7 action=access_lock target=evidence.archive.enc
+2026-11-17T21:57:10Z log-mirror-01 source=dms doc=IR-17 revision=2 editor=VH-01
+2026-11-17T22:19:58Z log-mirror-01 collector=relay sources=6 queue=0 dropped=0

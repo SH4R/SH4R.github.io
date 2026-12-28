@@ -50,6 +50,18 @@
 .incident strong{font:700 .95rem monospace;letter-spacing:.04em}
 .incident p{line-height:1.45}
 .incident button{margin:0;background:#502139;color:white;border-color:#a14460}
+html body.backstage-active .desktop{
+  background:#1b1b1b url("../wallpapers/ransomware/ransomware-git-800x400.webp") center / auto 100% no-repeat;
+}
+.backstage-active #capri{display:none}
+/* Reveal the wallpaper between the two animations without closing any windows. */
+.backstage-reveal .desktop .app-window{visibility:hidden}
+.incident #backstage-reply{font-size:1.12rem;font-weight:600}
+.incident #backstage-reply + button{width:100%;max-width:none;padding:.65rem;background:#84243d}
+@media(orientation:portrait){
+  html body.backstage-active .desktop{background-position:center top;background-size:auto 62%}
+  .os-modal.incident{bottom:1rem}
+}
 .backstage-active [data-mask]{font-size:0!important}
 .backstage-active [data-mask]::after{
   content:attr(data-mask);font:600 .76rem/1.3 monospace;
@@ -132,3 +144,8 @@
   .shell{overflow-wrap:anywhere}
   #contact-form label,.contact-pair{min-width:0}
 }
+
+.trash-row{display:flex;gap:.7rem;align-items:center;padding:.7rem .25rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.trash-row span{flex:1;min-width:8rem;overflow-wrap:anywhere}
+.trash-row .file-icon{width:1.55rem;height:1.55rem}
+.trash-row button{border:1px solid var(--border);border-radius:.35rem;background:var(--panel);color:var(--accent);padding:.55rem .8rem}

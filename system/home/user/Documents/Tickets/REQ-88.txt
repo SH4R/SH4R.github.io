@@ -1,0 +1,6 @@
+REQ-88 / Capacity Planning
+Wnioskodawca: kancelaria zarządu
+Opis: zwiększenie przestrzeni dla zbioru „profilaktyka”. Wymagany eksport powiązań w cyklu tygodniowym.
+12 XI · 08:23 · SH-17 prosi o uzupełnienie właściciela i podstawy przetwarzania.
+17 XI · 16:26 · Kolejkę zmieniono z Storage na Executive Office.
+17 XI · 19:39 · Ograniczono widoczność. Trzy załączniki wyłączono z obiegu.

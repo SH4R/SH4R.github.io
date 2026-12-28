@@ -1,0 +1,13 @@
+ACHERON SYSTEMS / SEKTOR 07
+Wyciąg z rejestru wejść i wyjść · 18 XI 2026 · UTC
+Dyżurna ochrony: Julia Nowak (SEC-12)
+
+13:04  WEJŚCIE  IR-06    Analityk poprzedniej zmiany. Przekazanie materiałów do depozytu.
+13:16  WEJŚCIE  K-27     Kurier wewnętrzny. Odbiór przesyłek z kancelarii.
+13:21  WYJŚCIE  K-27     Pokwitowano odbiór dwóch przesyłek.
+13:24  WYJŚCIE  IR-06    Zwrot przepustki do laboratorium.
+13:32  WEJŚCIE  K-27     Powrót po pominiętą kopertę dla stanowiska IR-17.
+13:36  WYJŚCIE  K-27     Wydano kopertę IR-17. Plomba nr 402, nienaruszona.
+13:42  WEJŚCIE  SEC-18   Zmiana obsady posterunku.
+
+Adnotacja SEC-12: kurier odbierał przesyłki przy okienku kancelarii. Wejście do laboratorium wyłącznie dla personelu IR.

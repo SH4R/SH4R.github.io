@@ -70,7 +70,7 @@
     const label = isAbout ? tr("O mnie","About me") : uiLabel(entry.app==="settings" ? "Ustawienia" : entry.label ?? entry.name);
     const element = createButton(onDesktop ? label : entry.name, () => launch(directory, entry));
     const folderIcon = directory === systemFiles.home ? homeIcons.get(entry.name) : null;
-    const fileIcon = entry.trash ? (user==="guest" && !systemFiles.restored() ? "bin-full" : "bin") : entry.href?.startsWith("https://github.com/") ? "github" : appIcons[entry.app] ?? "file";
+    const fileIcon = entry.trash ? (user==="guest" && systemFiles.trashItems().length>0 ? "bin-full" : "bin") : entry.href?.startsWith("https://github.com/") ? "github" : appIcons[entry.app] ?? "file";
     const icon = systemIcon(entry.directory ? folderIcon ?? "folder" : fileIcon);
     const path=systemFiles.join(directory,entry.name);
     const {owner,group,mode}=systemFiles.stat(path,entry.directory);
@@ -123,7 +123,17 @@
     try {
       if (file) {
         status.textContent = file.name;
-        if (!/\.(txt|md|desktop|json|log|conf|csv|ini|ya?ml|xml|sh)$/i.test(file.source ?? file.name) && file.name.slice(1).includes(".")) {
+        if(path==="/home/user/Documents/Infrastructure/network_topology.svg"){
+          await systemFiles.read(path);
+          if(request!==revision)return;
+          const map=document.createElement("img");
+          map.src="./system"+path;
+          map.alt=tr("Mapa sieci ACHERON. Opis połączeń w network_segments.md.","ACHERON network map. See network_segments.md for connection details.");
+          map.style.width="100%";
+          content.replaceChildren(map);
+          return;
+        }
+        if (!/\.(txt|md|eml|enc|sha256|desktop|json|log|conf|csv|ini|ya?ml|xml|sh)$/i.test(file.source ?? file.name) && file.name.slice(1).includes(".")) {
           const link = document.createElement("a");
           link.href = systemFiles.url(path, file);
           link.download = file.source ?? file.name;
@@ -148,18 +158,26 @@
         if (request !== revision) return;
         status.textContent = "Liczba elementów: " + entries.length;
         content.classList.toggle("file-grid", entries.length > 0);
-        if (user==="guest" && path===systemFiles.trash && entries.some(e=>e.name==="ctf-01.txt")) {
+        if (user==="guest" && path===systemFiles.trash && entries.length) {
           content.classList.remove("file-grid");
-          const info=document.createElement("p");
-          info.textContent="ctf-01.txt · 0 B · "+systemFiles.home+"/Downloads";
-          const restore=createButton(tr("Przywróć","Restore"),()=>{
-            os.set("restored","1");
-            sessionLog("syslog","trash: restored ctf-01.txt to Downloads");
-            desktopUI.notify("Przywrócono ctf-01.txt do Downloads.","Restored ctf-01.txt to Downloads.");
-            renderDesktop();
-            navigate(systemFiles.home+"/Downloads");
+          const rows=entries.map(entry=>{
+            if(!systemFiles.inTrash(entry.name))return fileButton(path,entry,false);
+            const row=document.createElement("div");
+            row.className="trash-row";
+            const info=document.createElement("span");
+            info.textContent=entry.name+" · "+systemFiles.home+"/Downloads";
+            const restore=createButton(tr("Przywróć","Restore"),()=>{
+              systemFiles.restore(entry.name);
+              desktopUI.notify("Przywrócono "+entry.name+" do Downloads.","Restored "+entry.name+" to Downloads.");
+              renderDesktop();
+              if(systemFiles.trashItems().length)render();
+              else navigate(systemFiles.home+"/Downloads");
+            });
+            restore.setAttribute("aria-label",restore.textContent+" "+entry.name);
+            row.append(systemIcon("file"),info,restore);
+            return row;
           });
-          content.replaceChildren(info,restore);
+          content.replaceChildren(...rows);
           return;
         }
         content.replaceChildren(...entries.map(entry => fileButton(path, entry, false)));

@@ -1,0 +1,16 @@
+asset,hostname,address,zone,location,owner
+A17,ws-admin-17,192.0.2.17,ADMIN,F07-R702,SH-17
+K44,ws-exec-44,10.7.44.18,EXEC,F09-R913,Executive Office
+AR01,srv-archive-01,10.7.2.11,SERVERS,DC-01,Storage
+B02,srv-backup-02,10.7.2.2,SERVERS,DC-01,Storage
+FS01,srv-files-01,10.7.2.12,SERVERS,DC-01,Operations
+RPT01,srv-reports-01,10.7.1.21,SERVICES,DC-01,Reporting
+WEB01,intranet-01,10.7.1.20,SERVICES,DC-01,Operations
+ID01,idp-01,10.7.1.11,SERVICES,DC-01,IAM
+TIME01,ntp-01,10.7.1.10,SERVICES,DC-01,Operations
+GW01,vpn-gw-01,10.8.0.1,VPN,DC-01,Network
+FW01,fw-edge-01,10.7.0.1,EDGE,DC-01,Network
+ACS07,acs-sector-07,10.7.6.7,SECURITY,F07,Security
+LOG01,log-mirror-01,10.7.6.11,SECURITY,DC-02,IR
+DMS01,dms-01,10.7.1.22,SERVICES,DC-01,Executive Office
+IR17,ir-ws-17,offline,LAB,F07-LAB,IR

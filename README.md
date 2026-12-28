@@ -4,6 +4,16 @@
 
 My cybersecurity portfolio runs as a simulated Linux desktop in your browser. Leave **guest** in the username field, keep the password blank and press Enter. Use HELP for login instructions.
 
+## Two ways to explore
+
+Choose **Portfolio** on the guest taskbar to read about my experience, skills and projects. No game progress is required.
+
+**Incident 0xDEAD** is an optional forensic mystery. Start with the recovery notice on the guest desktop. Explore the file system, correlate archived events and submit an evidence-based report. The incident workspace is also available through the `incident` command. Its tools use the desktop profile, even when a terminal session switches users. Story documents are in Polish.
+
+The Shift Handbook includes a network diagram, asset records, procedures and service tickets. Mini SIEM combines raw SSH, VPN, access, firewall, system and revision records in a searchable UTC timeline. Track the leased IP between sources, review secondary alerts and support your findings with citations and confidence ratings. The root desktop offers report practice after the ending.
+
+Progress and notes are shared by all simulated profiles in this browser. Never enter real passwords or sensitive information in the game. Factory reset clears local sh4rOS data. Archive recovery is fictional. Hash Utility uses SHA-256 over UTF-8 text with LF line endings and requires HTTPS or localhost.
+
 ## Current Features
 
 - Polish and English interface, with portfolio content in its original language
@@ -76,7 +86,17 @@ The login page (`index.html`) hosts a separate `desktop.html` frame for each act
 
 The contact form uses Fetch. Only its Formspree endpoint is allowed for external requests through Fetch. Native form submissions are disabled. When changing the endpoint, update both `connect-src` and the form's `action`. Keep `strict-origin-when-cross-origin` so Formspree can check the origin without receiving the page path or query string.
 
-The HTML policy cannot set `frame-ancestors`. Preventing other sites from framing the portfolio requires an HTTP response header.
+On sh4r.github.io, the login page displays a link when embedded in a frame. Enforcing a framing policy requires the `frame-ancestors` HTTP response header. The desktop needs same-origin framing.
+
+## Updating the fictional case
+
+- Edit the scenario in `scripts/build-incident.mjs`. Run `node scripts/build-incident.mjs` to regenerate the archived log exports, the revision history and the evidence manifest. This overwrites generated records. Keep hand-written narrative files separate.
+- Run `node scripts/index-system.mjs` after adding or renaming virtual files. Commit the generated files with the site. Neither utility runs in the browser.
+- When replacing the evidence set, update the verification version in `js/apps/incident.js` so old checks do not count for changed documents.
+
+## Publishing
+
+Treat every file in `system/` as public, including hidden directories. Keep real credentials, private notes and raw incident exports outside this repository. The indexer reads the working directory, including untracked files. Review both `data/tree.json` and the staged files before publishing. Keep `0xDEAD-author.md` local. The fictional credentials and puzzle answers are visible in the site source.
 
 ## Project Status
 

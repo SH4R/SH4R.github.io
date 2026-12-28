@@ -25,6 +25,7 @@ let active = null;
 let layer = 0;
 
 function activate(app) {
+  if (active === app) return;
   active?.panel.classList.remove("is-active");
   active?.task.setAttribute("aria-pressed", "false");
   active = app;
@@ -147,8 +148,8 @@ for (const panel of document.querySelectorAll(".app-window")) {
 
   const isTerminal = panel.id === "terminal";
   const isExplorer = panel.id === "explorer";
-  const width = Math.min(desktop.clientWidth, isTerminal || isExplorer ? 580 : 540);
-  const height = panel.id === "contact" ? 680 :
+  const width = Math.min(desktop.clientWidth, panel.id==="incident" ? 850 : isTerminal || isExplorer ? 580 : 540);
+  const height = panel.id==="incident" ? 570 : panel.id === "contact" ? 680 :
     isExplorer || panel.id === "settings" ? 380 : isTerminal ? 310 : 280;
   const freeWidth = desktop.clientWidth - width;
   const app = { panel, task, box: {
@@ -156,6 +157,7 @@ for (const panel of document.querySelectorAll(".app-window")) {
     y: (desktop.clientHeight - height) * (isTerminal ? .26 : .16),
     width, height,
   }};
+  if(panel.id==="incident")app.box.y=Math.max(0,(desktop.clientHeight-height)/2);
   windows.push(app);
   const grip = document.createElement("div");
   grip.className = "size-grip";
@@ -183,7 +185,7 @@ document.addEventListener("pointerdown", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || document.querySelector("dialog:modal")) return;
-  if (document.body.classList.contains("overloaded") || event.target.closest?.(".incident")) return;
+  if (document.body.matches(".overloaded,.backstage-active") || event.target.closest?.(".incident")) return;
   if (start.open) {
     start.open = false;
     start.querySelector("summary").focus();

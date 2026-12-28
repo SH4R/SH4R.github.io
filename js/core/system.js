@@ -1,7 +1,7 @@
 "use strict";
 // Fictional accounts only. Nothing in this public site is a security boundary.
 const machine = (() => {
-  const users = { guest:"", sh4r:"sh4r", root:"root", hannah:"montana" };
+  const users = { guest:"", user:"IR-17-402", sh4r:"sh4r", root:"root", hannah:"montana" };
   const prefix = "sh4ros:" + new URL(".",location.href).pathname + ":";
   const memory = new Map();
   function get(key) {
@@ -25,6 +25,7 @@ const machine = (() => {
     notifyDesktops();
   }
   window.addEventListener("storage",event=>{
+    if(event.key?.startsWith(prefix+"case:")){memory.delete(event.key.slice(prefix.length));return}
     if(event.key!==null && event.key!==prefix+puzzleKey)return;
     memory.delete(puzzleKey);
     notifyDesktops();
@@ -34,7 +35,10 @@ const machine = (() => {
   const logs = {};
   for (const channel of channels) {
     try { logs[channel] = JSON.parse(get(channel)); } catch {}
-    if (!Array.isArray(logs[channel])) logs[channel] = [];
+    logs[channel] = Array.isArray(logs[channel])
+      ? logs[channel].slice(-150).filter(line=>typeof line==="string")
+          .map(line=>line.replace(/[\x00-\x1f\x7f]/g," ").slice(0,400))
+      : [];
   }
   function log(channel,event,user="system") {
     const name = Object.hasOwn(users,user) ? user : user==="system" ? user : "unknown";
@@ -65,7 +69,8 @@ const machine = (() => {
       }
     } catch {}
   }
-  const lang = get("language") || (navigator.language.startsWith("pl")?"pl":"en");
+  const savedLanguage=get("language");
+  const lang = ["pl","en"].includes(savedLanguage) ? savedLanguage : (navigator.language.startsWith("pl")?"pl":"en");
   if (!logs.syslog.length) log("syslog","[exercise] sshd: refused connection from 192.0.2.17");
   if (!logs["auth.log"].length) log("auth.log","[exercise] sshd: failed login from 192.0.2.17");
   return {users,get,set,reset,log,logs,lang,started:Date.now(),sessions,setBackstage,backstageActive};

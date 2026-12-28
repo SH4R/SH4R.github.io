@@ -1,0 +1,7 @@
+0xDEAD-author.md
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx

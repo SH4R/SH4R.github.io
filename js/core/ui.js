@@ -1,7 +1,7 @@
 "use strict";
 
 // Identyfikator aplikacji wskazuje symbol w arkuszu ikon wspólnym dla pulpitu, menu i okien.
-const appIcons = { about: "file", contact: "mail", projects: "projects", explorer: "folder", terminal: "terminal", settings: "settings" };
+const appIcons = { incident:"case", about: "file", contact: "mail", projects: "projects", explorer: "folder", terminal: "terminal", settings: "settings" };
 
 function systemIcon(name) {
   const ns = "http://www.w3.org/2000/svg";

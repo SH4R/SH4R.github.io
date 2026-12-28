@@ -1,0 +1,70 @@
+Nov 17 07:03:58 srv-reports-01 sshd[2300]: Accepted publickey for r.kowal from 10.8.0.101 port 49009 ssh2
+Nov 17 07:03:59 srv-reports-01 sshd[2300]: pam_unix(sshd:session): session opened for user r.kowal by (uid=0)
+Nov 17 07:29:22 srv-files-01 sshd[2317]: Accepted publickey for m.cho from 10.8.0.102 port 49010 ssh2
+Nov 17 07:29:23 srv-files-01 sshd[2317]: pam_unix(sshd:session): session opened for user m.cho by (uid=0)
+Nov 17 07:54:46 srv-reports-01 sshd[2334]: Accepted publickey for k.wrona from 10.8.0.103 port 49011 ssh2
+Nov 17 07:54:47 srv-reports-01 sshd[2334]: pam_unix(sshd:session): session opened for user k.wrona by (uid=0)
+Nov 17 08:02:36 srv-archive-01 sshd[12098]: Accepted publickey for sh4r from 10.8.0.17 port 50423 ssh2
+Nov 17 08:02:37 srv-archive-01 sshd[12098]: pam_unix(sshd:session): session opened for user sh4r by (uid=0)
+Nov 17 08:18:35 srv-files-01 sshd[2351]: Accepted publickey for d.lis from 10.8.0.104 port 49012 ssh2
+Nov 17 08:18:36 srv-files-01 sshd[2351]: pam_unix(sshd:session): session opened for user d.lis by (uid=0)
+Nov 17 08:43:59 srv-reports-01 sshd[2368]: Accepted publickey for a.sowa from 10.8.0.105 port 49013 ssh2
+Nov 17 08:44:00 srv-reports-01 sshd[2368]: pam_unix(sshd:session): session opened for user a.sowa by (uid=0)
+Nov 17 09:09:23 srv-files-01 sshd[2385]: Accepted publickey for t.klein from 10.8.0.106 port 49014 ssh2
+Nov 17 09:09:24 srv-files-01 sshd[2385]: pam_unix(sshd:session): session opened for user t.klein by (uid=0)
+Nov 17 09:33:12 srv-reports-01 sshd[2402]: Accepted publickey for n.ziel from 10.8.0.107 port 49015 ssh2
+Nov 17 09:33:13 srv-reports-01 sshd[2402]: pam_unix(sshd:session): session opened for user n.ziel by (uid=0)
+Nov 17 09:58:36 srv-files-01 sshd[2419]: Accepted publickey for v.maier from 10.8.0.108 port 49016 ssh2
+Nov 17 09:58:37 srv-files-01 sshd[2419]: pam_unix(sshd:session): session opened for user v.maier by (uid=0)
+Nov 17 10:22:25 srv-reports-01 sshd[2436]: Accepted publickey for p.reed from 10.8.0.109 port 49017 ssh2
+Nov 17 10:22:26 srv-reports-01 sshd[2436]: pam_unix(sshd:session): session opened for user p.reed by (uid=0)
+Nov 17 10:47:49 srv-files-01 sshd[2453]: Accepted publickey for s.jung from 10.8.0.110 port 49018 ssh2
+Nov 17 10:47:50 srv-files-01 sshd[2453]: pam_unix(sshd:session): session opened for user s.jung by (uid=0)
+Nov 17 11:13:13 srv-reports-01 sshd[2470]: Accepted publickey for e.bell from 10.8.0.111 port 49019 ssh2
+Nov 17 11:13:14 srv-reports-01 sshd[2470]: pam_unix(sshd:session): session opened for user e.bell by (uid=0)
+Nov 17 11:37:02 srv-files-01 sshd[2487]: Accepted publickey for j.ali from 10.8.0.112 port 49020 ssh2
+Nov 17 11:37:03 srv-files-01 sshd[2487]: pam_unix(sshd:session): session opened for user j.ali by (uid=0)
+Nov 17 12:02:26 srv-reports-01 sshd[2504]: Accepted publickey for i.meyer from 10.8.0.113 port 49021 ssh2
+Nov 17 12:02:27 srv-reports-01 sshd[2504]: pam_unix(sshd:session): session opened for user i.meyer by (uid=0)
+Nov 17 12:26:15 srv-files-01 sshd[2521]: Accepted publickey for z.lin from 10.8.0.114 port 49022 ssh2
+Nov 17 12:26:16 srv-files-01 sshd[2521]: pam_unix(sshd:session): session opened for user z.lin by (uid=0)
+Nov 17 12:51:39 srv-reports-01 sshd[2538]: Accepted publickey for t.adams from 10.8.0.115 port 49023 ssh2
+Nov 17 12:51:40 srv-reports-01 sshd[2538]: pam_unix(sshd:session): session opened for user t.adams by (uid=0)
+Nov 17 13:17:03 srv-files-01 sshd[2555]: Accepted publickey for a.lee from 10.8.0.116 port 49024 ssh2
+Nov 17 13:17:04 srv-files-01 sshd[2555]: pam_unix(sshd:session): session opened for user a.lee by (uid=0)
+Nov 17 13:40:52 srv-reports-01 sshd[2572]: Accepted publickey for f.silva from 10.8.0.117 port 49025 ssh2
+Nov 17 13:40:53 srv-reports-01 sshd[2572]: pam_unix(sshd:session): session opened for user f.silva by (uid=0)
+Nov 17 14:06:16 srv-files-01 sshd[2589]: Accepted publickey for m.wilk from 10.8.0.118 port 49026 ssh2
+Nov 17 14:06:17 srv-files-01 sshd[2589]: pam_unix(sshd:session): session opened for user m.wilk by (uid=0)
+Nov 17 15:02:04 srv-reports-01 sshd[9031]: Failed password for fin07 from 10.7.3.27 port 53009 ssh2
+Nov 17 15:02:13 srv-reports-01 sshd[9031]: Failed password for fin07 from 10.7.3.27 port 53009 ssh2
+Nov 17 15:02:29 srv-reports-01 sshd[9031]: Failed password for fin07 from 10.7.3.27 port 53009 ssh2
+Nov 17 15:03:19 srv-reports-01 sshd[2300]: pam_unix(sshd:session): session closed for user r.kowal
+Nov 17 15:06:17 srv-reports-01 sshd[9043]: Accepted password for fin07 from 10.7.3.27 port 53021 ssh2
+Nov 17 15:07:03 srv-reports-01 sshd[9043]: pam_unix(sshd:session): session closed for user fin07
+Nov 17 15:29:06 srv-files-01 sshd[2317]: pam_unix(sshd:session): session closed for user m.cho
+Nov 17 15:54:53 srv-reports-01 sshd[2334]: pam_unix(sshd:session): session closed for user k.wrona
+Nov 17 16:19:05 srv-files-01 sshd[2351]: pam_unix(sshd:session): session closed for user d.lis
+Nov 17 16:44:52 srv-reports-01 sshd[2368]: pam_unix(sshd:session): session closed for user a.sowa
+Nov 17 17:10:39 srv-files-01 sshd[2385]: pam_unix(sshd:session): session closed for user t.klein
+Nov 17 17:34:51 srv-reports-01 sshd[2402]: pam_unix(sshd:session): session closed for user n.ziel
+Nov 17 18:00:38 srv-files-01 sshd[2419]: pam_unix(sshd:session): session closed for user v.maier
+Nov 17 18:24:50 srv-reports-01 sshd[2436]: pam_unix(sshd:session): session closed for user p.reed
+Nov 17 18:50:37 srv-files-01 sshd[2453]: pam_unix(sshd:session): session closed for user s.jung
+Nov 17 19:16:24 srv-reports-01 sshd[2470]: pam_unix(sshd:session): session closed for user e.bell
+Nov 17 19:40:36 srv-files-01 sshd[2487]: pam_unix(sshd:session): session closed for user j.ali
+Nov 17 20:06:23 srv-reports-01 sshd[2504]: pam_unix(sshd:session): session closed for user i.meyer
+Nov 17 20:14:52 srv-archive-01 sshd[12098]: pam_unix(sshd:session): session closed for user sh4r
+Nov 17 20:30:35 srv-files-01 sshd[2521]: pam_unix(sshd:session): session closed for user z.lin
+Nov 17 20:56:22 srv-reports-01 sshd[2538]: pam_unix(sshd:session): session closed for user t.adams
+Nov 17 21:22:09 srv-files-01 sshd[2555]: pam_unix(sshd:session): session closed for user a.lee
+Nov 17 21:41:02 srv-archive-01 sshd[18421]: Failed password for sh4r from 10.8.0.44 port 51842 ssh2
+Nov 17 21:41:05 srv-archive-01 sshd[18421]: Failed password for sh4r from 10.8.0.44 port 51842 ssh2
+Nov 17 21:41:09 srv-archive-01 sshd[18421]: Accepted password for sh4r from 10.8.0.44 port 51842 ssh2
+Nov 17 21:41:09 srv-archive-01 sshd[18421]: pam_unix(sshd:session): session opened for user sh4r(uid=1001) by (uid=0)
+Nov 17 21:42:11 srv-archive-01 sudo[18511]: pam_unix(sudo:session): session opened for user root(uid=0) by sh4r(uid=1001)
+Nov 17 21:46:21 srv-reports-01 sshd[2572]: pam_unix(sshd:session): session closed for user f.silva
+Nov 17 21:52:50 srv-archive-01 sudo[18511]: pam_unix(sudo:session): session closed for user root
+Nov 17 21:52:54 srv-archive-01 sshd[18421]: pam_unix(sshd:session): session closed for user sh4r
+Nov 17 22:10:00 idp-01 iam[524]: account suspended user=sh4r ticket=IR-17
+Nov 17 22:12:08 srv-files-01 sshd[2589]: pam_unix(sshd:session): session closed for user m.wilk

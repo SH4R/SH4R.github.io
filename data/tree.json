@@ -165,6 +165,10 @@
     {
       "name": "sh4r",
       "directory": true
+    },
+    {
+      "name": "user",
+      "directory": true
     }
   ],
   "/home/guest": [
@@ -173,7 +177,12 @@
       "directory": true
     },
     {
-      "name": ".profile"
+      "name": ".profile",
+      "text": "export SHELL=/bin/bash\n"
+    },
+    {
+      "name": ".recovery",
+      "directory": true
     },
     {
       "name": "Desktop",
@@ -215,6 +224,11 @@
     }
   ],
   "/home/guest/.local/share/Trash/files": [],
+  "/home/guest/.recovery": [
+    {
+      "name": "courier.txt"
+    }
+  ],
   "/home/guest/Desktop": [
     {
       "name": "contact.desktop",
@@ -239,12 +253,20 @@
       "label": "GitHub Repository"
     },
     {
+      "name": "Incident.desktop",
+      "app": "incident",
+      "label": "Incident 0xDEAD"
+    },
+    {
       "name": "O mnie.txt"
     },
     {
       "name": "projects.desktop",
       "app": "projects",
       "label": "Projekty"
+    },
+    {
+      "name": "recovery_notice.txt"
     },
     {
       "name": "settings.desktop",
@@ -290,6 +312,9 @@
   "/home/guest/Downloads": [
     {
       "name": "ctf-01.txt"
+    },
+    {
+      "name": "sh4r_note.txt"
     }
   ],
   "/home/guest/Pictures": [],
@@ -305,7 +330,8 @@
       "directory": true
     },
     {
-      "name": ".profile"
+      "name": ".profile",
+      "text": "export SHELL=/bin/bash\n"
     },
     {
       "name": "Desktop",
@@ -354,6 +380,9 @@
   ],
   "/home/hannah/Documents": [
     {
+      "name": "crew_pass.txt"
+    },
+    {
       "name": "profile.txt"
     },
     {
@@ -369,11 +398,24 @@
   "/home/hannah/projects": [],
   "/home/sh4r": [
     {
+      "name": ".backup",
+      "directory": true
+    },
+    {
+      "name": ".bash_history",
+      "text": "cat Documents/investigation.md\nls -la .backup\ncat .backup/Backstage-Pass.conf\nls -la .evidence\n"
+    },
+    {
+      "name": ".evidence",
+      "directory": true
+    },
+    {
       "name": ".local",
       "directory": true
     },
     {
-      "name": ".profile"
+      "name": ".profile",
+      "text": "export SHELL=/bin/bash\n"
     },
     {
       "name": "Desktop",
@@ -394,6 +436,19 @@
     {
       "name": "projects",
       "directory": true
+    }
+  ],
+  "/home/sh4r/.backup": [
+    {
+      "name": "Backstage-Pass.conf"
+    },
+    {
+      "name": "Backstage-Pass.txt"
+    }
+  ],
+  "/home/sh4r/.evidence": [
+    {
+      "name": "evidence.archive.enc"
     }
   ],
   "/home/sh4r/.local": [
@@ -422,7 +477,19 @@
   ],
   "/home/sh4r/Documents": [
     {
+      "name": "argus_observations.txt"
+    },
+    {
       "name": "checklist.txt"
+    },
+    {
+      "name": "investigation.md"
+    },
+    {
+      "name": "obsidian.eml"
+    },
+    {
+      "name": "personal_notes.md"
     },
     {
       "name": "profile.txt"
@@ -431,34 +498,10 @@
   "/home/sh4r/Downloads": [],
   "/home/sh4r/Pictures": [],
   "/home/sh4r/projects": [],
-  "/lib": [],
-  "/media": [],
-  "/mnt": [],
-  "/opt": [],
-  "/proc": [
-    {
-      "name": "cpuinfo"
-    },
-    {
-      "name": "loadavg"
-    },
-    {
-      "name": "meminfo"
-    },
-    {
-      "name": "uptime"
-    },
-    {
-      "name": "version"
-    }
-  ],
-  "/root": [
+  "/home/user": [
     {
       "name": ".local",
       "directory": true
-    },
-    {
-      "name": ".profile"
     },
     {
       "name": "Desktop",
@@ -479,6 +522,213 @@
     {
       "name": "projects",
       "directory": true
+    }
+  ],
+  "/home/user/.local": [
+    {
+      "name": "share",
+      "directory": true
+    }
+  ],
+  "/home/user/.local/share": [
+    {
+      "name": "Trash",
+      "directory": true
+    }
+  ],
+  "/home/user/.local/share/Trash": [
+    {
+      "name": "files",
+      "directory": true
+    }
+  ],
+  "/home/user/.local/share/Trash/files": [],
+  "/home/user/Desktop": [
+    {
+      "name": "Intake.txt"
+    }
+  ],
+  "/home/user/Documents": [
+    {
+      "name": "baseline.csv"
+    },
+    {
+      "name": "Communications",
+      "directory": true
+    },
+    {
+      "name": "dispatch.eml"
+    },
+    {
+      "name": "Infrastructure",
+      "directory": true
+    },
+    {
+      "name": "Procedures",
+      "directory": true
+    },
+    {
+      "name": "Tickets",
+      "directory": true
+    }
+  ],
+  "/home/user/Documents/Communications": [
+    {
+      "name": "shift_handover.eml"
+    }
+  ],
+  "/home/user/Documents/Infrastructure": [
+    {
+      "name": "asset_inventory.csv"
+    },
+    {
+      "name": "logging_architecture.md"
+    },
+    {
+      "name": "network_segments.md"
+    },
+    {
+      "name": "network_topology.svg"
+    }
+  ],
+  "/home/user/Documents/Procedures": [
+    {
+      "name": "data_retention.md"
+    },
+    {
+      "name": "escalation_matrix.md"
+    },
+    {
+      "name": "evidence_handling.md"
+    },
+    {
+      "name": "incident_response.md"
+    }
+  ],
+  "/home/user/Documents/Tickets": [
+    {
+      "name": "CH-71.txt"
+    },
+    {
+      "name": "CH-72.txt"
+    },
+    {
+      "name": "REQ-88.txt"
+    },
+    {
+      "name": "shift_register.txt"
+    }
+  ],
+  "/home/user/Downloads": [],
+  "/home/user/Pictures": [],
+  "/home/user/projects": [],
+  "/lib": [],
+  "/media": [],
+  "/mnt": [],
+  "/opt": [
+    {
+      "name": "0xDEAD",
+      "directory": true
+    }
+  ],
+  "/opt/0xDEAD": [
+    {
+      "name": "README.en.md"
+    },
+    {
+      "name": "README.md"
+    }
+  ],
+  "/proc": [
+    {
+      "name": "cpuinfo"
+    },
+    {
+      "name": "loadavg"
+    },
+    {
+      "name": "meminfo"
+    },
+    {
+      "name": "uptime"
+    },
+    {
+      "name": "version"
+    }
+  ],
+  "/root": [
+    {
+      "name": ".classified",
+      "directory": true
+    },
+    {
+      "name": ".local",
+      "directory": true
+    },
+    {
+      "name": ".profile",
+      "text": "export SHELL=/bin/bash\n"
+    },
+    {
+      "name": "Desktop",
+      "directory": true
+    },
+    {
+      "name": "Documents",
+      "directory": true
+    },
+    {
+      "name": "Downloads",
+      "directory": true
+    },
+    {
+      "name": "final_report.md"
+    },
+    {
+      "name": "Pictures",
+      "directory": true
+    },
+    {
+      "name": "projects",
+      "directory": true
+    },
+    {
+      "name": "settlement.eml"
+    }
+  ],
+  "/root/.classified": [
+    {
+      "name": "0xDEAD",
+      "directory": true
+    },
+    {
+      "name": "ARGUS",
+      "directory": true
+    }
+  ],
+  "/root/.classified/0xDEAD": [
+    {
+      "name": "evidence_hashes.sha256"
+    },
+    {
+      "name": "identities.csv"
+    },
+    {
+      "name": "operation_order.txt"
+    },
+    {
+      "name": "original_audit.log"
+    }
+  ],
+  "/root/.classified/ARGUS": [
+    {
+      "name": "executive_approval.txt"
+    },
+    {
+      "name": "project_manifest.md"
+    },
+    {
+      "name": "surveillance_database.enc"
     }
   ],
   "/root/.local": [
@@ -551,10 +801,20 @@
   ],
   "/var/log": [
     {
+      "name": "access.log"
+    },
+    {
       "name": "auth.log"
     },
     {
       "name": "boot.log"
+    },
+    {
+      "name": "firewall.log"
+    },
+    {
+      "name": "incident",
+      "directory": true
     },
     {
       "name": "journal",
@@ -562,6 +822,20 @@
     },
     {
       "name": "syslog"
+    },
+    {
+      "name": "vpn.log"
+    }
+  ],
+  "/var/log/incident": [
+    {
+      "name": "0xDEAD_report.md"
+    },
+    {
+      "name": "maintenance.txt"
+    },
+    {
+      "name": "revisions.csv"
     }
   ],
   "/var/log/journal": []

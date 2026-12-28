@@ -9,8 +9,9 @@
   const log=document.querySelector("#shell-log");
   const history=[], stack=[];
   let actor=user, cwd=systemFiles.home, position=0, draft="";
-  const accounts={root:0,guest:1000,sh4r:1001,hannah:1002};
+  const accounts={root:0,guest:1000,sh4r:1001,hannah:1002,user:1003};
   const manual={
+    incident:["","otwórz akta 0xDEAD","open the 0xDEAD case"],
     help:["","lista poleceń","list commands"],
     man:["COMMAND","opis polecenia","command reference"],
     ls:["[-la] [PATH]","pliki i uprawnienia","files and permissions"],
@@ -128,6 +129,7 @@
     if(!Object.hasOwn(manual,cmd))usage();
     if(!manual[cmd][0] && args.length)usage();
     switch(cmd){
+      case "incident":openApp("incident");return;
       case "help":return Object.keys(manual).map(describe).join("\n")+"\n\n"+tr("↑ ↓ historia · Tab uzupełnia · wszystko jest symulacją","↑ ↓ history · Tab completes · all commands are simulated");
       case "man":return describe(arg);
       case "pwd":return cwd;
@@ -200,6 +202,7 @@
           throw Error(tr("Odmowa dostępu.","Access denied."));
         }
         auth("su opened target="+target);
+        os.set("case:account:"+target,"1");
         stack.push({actor,cwd});
         actor=target;
         cwd=filesFor(actor).home;
@@ -346,5 +349,5 @@
     updatePrompt();
   });
   updatePrompt();
-  if(!matchMedia("(max-width: 600px)").matches)openApp("terminal");
+  if(user!=="guest" && !matchMedia("(max-width: 600px)").matches)openApp("terminal");
 })();

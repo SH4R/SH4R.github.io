@@ -19,8 +19,9 @@
 <div class="credentials">
 <img src="assets/paw.svg" alt="">
 <input id="account" value="guest" autocapitalize="off" spellcheck="false" maxlength="32" autocomplete="off">
-<input id="pass" type="password" maxlength="80" autocomplete="new-password">
+<input id="pass" type="password" maxlength="80" autocomplete="new-password" aria-describedby="login-safety">
 </div>
+<p id="login-safety"></p>
 <p role="alert" hidden></p>
 <footer><button id="cancel" type="button"></button><button id="submit"></button></footer>
 </form>

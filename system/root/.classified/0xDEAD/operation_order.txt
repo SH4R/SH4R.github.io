@@ -1,0 +1,15 @@
+ACHERON SYSTEMS · EXECUTIVE OFFICE
+CHG-2026-1174 / zlecenie w trybie pilnym · P1
+17 XI 2026 · zatwierdzono 19:42 UTC · VH-01 / Victor Hale
+Wykonawca OP-44 · kolejka NULL
+Powiązania REQ-88 / IR-17 / wyjątek EX-44
+
+Po konsultacji z kancelarią ograniczam dystrybucję odpowiedzi na zapytanie SH-17 dotyczące zbioru „profilaktyka”. Wstrzymać dostęp wnioskodawcy do załączników REQ-88 do czasu zakończenia przeglądu.
+
+Okno realizacji 21:35–22:00 UTC, stanowisko K44. Dla kontroli zgodności odtworzyć eksport w kontekście dotychczasowego właściciela uprawnień. Dopuszczam jednorazowe wydanie poświadczenia SH-17 z depozytu. Indywidualny certyfikat operatora pozostaje wymagany przy zestawieniu tunelu.
+
+Po potwierdzeniu odbioru przełączyć pakiet dowodowy na dostęp zastrzeżony (BP-7). Nie wysyłać automatycznych powiadomień do właściciela. Po zakończeniu zamknąć sesję i przekazać konto do zawieszenia przez IAM.
+
+W zestawieniu dla kadr wykazać tożsamość logiczną z rejestru serwera. Dane stanowiska zastępczego i operatora pozostawić w załączniku technicznym kancelarii.
+
+Tryb nadzwyczajny · odstąpiono od posiedzenia CAB. Rozliczenie po wykonaniu bezpośrednio u zatwierdzającego.

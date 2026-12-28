@@ -1,5 +1,16 @@
 "use strict";
 (() => {
+  // Keep the public login out of embedded pages. Local editor previews use frames.
+  if(window.self!==window.top && location.hostname==="sh4r.github.io"){
+    const link=document.createElement("a");
+    link.href="./index.html";
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="sh4rOS ↗";
+    link.style.color="white";
+    document.body.replaceChildren(link);
+    return;
+  }
   const m=window.machine, $=s=>document.querySelector(s);
   const t=(pl,en)=>m.lang==="pl"?pl:en;
   const login=$("#login"), account=$("#account"), pass=$("#pass"), error=$("[role=alert]");
@@ -17,6 +28,7 @@
     on.ariaLabel=t("Włącz","Power on");
     account.ariaLabel=t("Użytkownik","Username");
     pass.placeholder=pass.ariaLabel=t("Hasło","Password");
+    $("#login-safety").textContent=t("To symulacja. Nie wpisuj prawdziwego hasła.","This is a simulation. Never enter a real password.");
     $("#submit").textContent=locked?t("Odblokuj","Unlock"):t("Zaloguj","Log In");
     $("#cancel").textContent=t("Anuluj","Cancel");
     $("aside").textContent=t("Pełna funkcjonalność na komputerze.","For the full experience use a computer.");
@@ -47,7 +59,7 @@
   const cancel=()=>[t("Anuluj","Cancel")];
   $("#help").onclick=()=>modal("sh4rOS · Ursus",locked?
     t("Odblokuj bieżącą sesję lub wybierz Przełącz użytkownika w menu zasilania.","Unlock the current session or select Switch user from the power menu."):
-    t("Portfolio Szymona Harciarka\n\nZostaw login guest i puste hasło. Kliknij Zaloguj lub naciśnij Enter.\n\nTo symulacja. Nie wpisuj prawdziwych haseł. Pełna funkcjonalność na komputerze.","Szymon Harciarek’s portfolio\n\nKeep guest as the username and leave the password blank. Click Log In or press Enter.\n\nThis is a simulation. Do not enter real passwords. For the full experience use a computer."),[["OK"]]);
+    t("Portfolio Szymona Harciarka\n\nZostaw login guest i puste hasło. Kliknij Zaloguj lub naciśnij Enter. Przycisk Portfolio na pasku otwiera doświadczenie, umiejętności i projekty. Gra 0xDEAD jest opcjonalna.\n\nTo symulacja. Nie wpisuj prawdziwych haseł. Pełna funkcjonalność na komputerze.","Szymon Harciarek’s portfolio\n\nKeep guest as the username and leave the password blank. Click Log In or press Enter. Choose Portfolio on the taskbar for experience, skills and projects. The 0xDEAD game is optional.\n\nThis is a simulation. Do not enter real passwords. For the full experience use a computer."),[["OK"]]);
   function gate(user=null){
     if(current){
       if(!user)auth("session suspended",current);
@@ -79,6 +91,7 @@
     auth(locked?"session unlocked":m.sessions.has(name)?"session resumed":"login successful",name);
     locked=null;
     current=name;
+    m.set("case:account:"+name,"1");
     login.hidden=true;
     idle=Date.now();
     let frame=m.sessions.get(name);

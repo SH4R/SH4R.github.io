@@ -1,0 +1,14 @@
+BP-7 / Karta oględzin · materiał nieaktywny
+Kopia uzupełniona przez IR-06 · 18 XI 2026 · 11:35 UTC
+
+Pochodzenie
+Hannah z zespołu obsługi wydarzeń zgłosiła plik znaleziony na komputerze do prób dźwiękowych. Ikona powtarza motyw identyfikatora ekipy. Paczkę dołączono do obrazu jako osobny materiał z działu wydarzeń. Obecność pliku w Downloads nie potwierdza jego uruchomienia.
+
+Ślad wykonania z 17 XI
+Agent stacji ws-exec-44 zarejestrował build BP-7 o 21:51 UTC. Siedem sekund później udział archiwum zmienił stan. Zachowano wyciąg EDR w DC-02. Zbieżność nazwy kompilacji to trop. Brakuje sumy oryginalnego programu z konsoli, więc nie potwierdzam identyczności obu plików.
+
+Odtworzenie
+Obok opisu pozostała konfiguracja z prób. Sprawdź nazwę archiwum i wartość recovery_token. Do odczytu depozytu wykorzystaj Decryption Utility na kopii roboczej. Nie uruchamiaj próbki.
+
+Zakres materiału
+Prywatny profil pracownicy pozostawiono poza zakresem zlecenia. Do ustalenia przebiegu operacji wystarczą zapis agenta, opis i konfiguracja.
