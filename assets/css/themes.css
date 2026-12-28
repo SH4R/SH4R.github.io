@@ -1,0 +1,140 @@
+/* Te same palety zasilają pulpit, aplikacje i próbki tapet w ustawieniach. */
+[data-theme] {
+  color-scheme: dark;
+  --term-text: var(--text);
+  --term-muted: var(--muted);
+  --term-path: var(--accent);
+  --term-error: #ff9398;
+  --icon-tint: brightness(1);
+}
+
+[data-theme="kali"] {
+  --wallpaper: url("../wallpapers/default/kali-linux-wallpaper-v7.png");
+  --deep: #0c243f;
+  --panel: #232731;
+  --surface: #292e39;
+  --canvas: #1c2028;
+  --text: #e6ecf5;
+  --muted: #aab6c8;
+  --accent: #85baff;
+  --border: #424a59;
+  --selected: #294973;
+  --term-bg: #171b23;
+  --term-text: #d7dce5;
+  --term-input: #efd392;
+  --term-user: #85d99b;
+  --term-path: #81b4ff;
+  --term-error: #ff8f91;
+  --term-muted: #a6b1c2;
+}
+
+[data-theme="matrix"] {
+  --wallpaper: url("../wallpapers/matrix/matrix.avif");
+  --deep: #020904;
+  --panel: #0a1a10;
+  --surface: #10251a;
+  --canvas: #07140c;
+  --text: #c4f7cf;
+  --muted: #91ba9b;
+  --accent: #6aff8b;
+  --border: #365b40;
+  --selected: #195532;
+  --term-bg: #030b06;
+  --term-user: #55ff85;
+  --term-input: #c5ff87;
+  --term-path: #80e9c4;
+  --icon-tint: hue-rotate(256deg) saturate(.9);
+}
+
+[data-theme="amber"] {
+  --wallpaper: url("../wallpapers/amber/yellow-orange-anime-scenery-zukqvn7cl3j47aho.webp");
+  --deep: #24170a;
+  --panel: #302215;
+  --surface: #3a2a19;
+  --canvas: #231a12;
+  --text: #fff0cf;
+  --muted: #d4b895;
+  --accent: #ffbf65;
+  --border: #77593b;
+  --selected: #69451d;
+  --term-bg: #1c140b;
+  --term-user: #ffc65e;
+  --term-input: #ffdf9e;
+  --term-path: #ffad76;
+  --icon-tint: hue-rotate(174deg);
+}
+
+[data-theme="cyberpunk"] {
+  --wallpaper: url("../wallpapers/cyberpunk/cyberpunk.jpg");
+  --deep: #0b0c1a;
+  --panel: #171629;
+  --surface: #242036;
+  --canvas: #141221;
+  --text: #f5efff;
+  --muted: #c5b6d6;
+  --accent: #fff056;
+  --border: #62607a;
+  --selected: #51416a;
+  --term-bg: #100e1d;
+  --term-user: #ff75b5;
+  --term-input: #fff056;
+  --term-path: #65f6ed;
+  --icon-tint: hue-rotate(317deg) saturate(1.25);
+}
+
+[data-theme="hannah-montana"] {
+  --wallpaper: url("../wallpapers/hannah montana/hannah-tux.webp");
+  --deep: #351a43;
+  --panel: #42234c;
+  --surface: #56305d;
+  --canvas: #331b40;
+  --text: #fff2fb;
+  --muted: #e7c1df;
+  --accent: #ffcef1;
+  --border: #996f9f;
+  --selected: #774277;
+  --term-bg: #26152f;
+  --term-user: #ffa9de;
+  --term-input: #ffe6aa;
+  --term-path: #d1b4ff;
+  --icon-tint: hue-rotate(78deg) saturate(.85);
+}
+
+.settings-body { min-height: 0; overflow: auto; padding: 1rem; }
+#theme-picker { margin: 0; padding: 0; border: 0; min-width: 0; }
+#theme-picker legend { padding: 0; margin-bottom: .75rem; font-size: 1rem; font-weight: 600; }
+.theme-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .6rem; }
+.theme-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: baseline;
+  padding: .3rem;
+  gap: .35rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--canvas);
+}
+.theme-card:has(input:checked) { border-color: var(--accent); background: var(--selected); }
+.theme-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-card input { grid-column: 1; grid-row: 2; margin: .15rem 0 .25rem .25rem; accent-color: var(--accent); }
+.theme-preview { grid-column: 1 / -1; grid-row: 1; height: 3.65rem; border-radius: .15rem; background: var(--deep) var(--wallpaper) center / cover; border-bottom: 3px solid var(--accent); }
+/* Pełne pokrycie pulpitu jak w pozostałych motywach. Kadrowanie zaczyna się przy Tuksie. */
+html[data-theme="hannah-montana"] .desktop,
+.theme-preview[data-theme="hannah-montana"] {
+  background-position: right top;
+}
+@media (orientation: portrait) {
+  html[data-theme="hannah-montana"] .desktop {
+    background-image: var(--wallpaper), linear-gradient(110deg, #37094d, #762580 58%, #ad58ae);
+    background-position: center;
+    background-size: contain, cover;
+  }
+}
+.theme-caption { font-size: .82rem; padding-bottom: .15rem; }
+.theme-caption small { display: block; color: var(--muted); }
+
+/* Dolna krawędź pulpitu jest górną krawędzią paska. Okna pozostają przed postacią. */
+#capri { position: absolute; z-index: 0; bottom: 0; right: 3%; width: clamp(7rem, 19vw, 17rem); pointer-events: none; user-select: none; }
+#capri[data-pose="seated"] { right: 0; }

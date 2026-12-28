@@ -7,6 +7,7 @@ const root = fileURLToPath(new URL("../system/", import.meta.url));
 const target = new URL("../data/tree.json", import.meta.url);
 const aliases = new URL("../data/filesystem.json", import.meta.url);
 
+// Skrypt działa w Node podczas edycji treści. Do publikacji trafia gotowe drzewo katalogów.
 async function buildIndex() {
   const tree = {};
   const names = JSON.parse(await readFile(aliases, "utf8"));
@@ -26,6 +27,7 @@ async function buildIndex() {
       } else if (child.isFile()) {
         const alias = mappings.find(([, filename]) => filename === child.name);
         const entry = alias ? { name: alias[0], source: child.name } : { name: child.name };
+        // Name i URL skrótu stają się etykietą ikony i identyfikatorem okna.
         if (child.name.endsWith(".desktop")) {
           const text = await readFile(join(root, childPath), "utf8");
           const app = /^URL=#([a-z][a-z0-9-]*)\s*$/m.exec(text);
@@ -49,6 +51,7 @@ async function buildIndex() {
 
 await buildIndex();
 if (process.argv.includes("--watch")) {
+  // Edytor potrafi zgłosić kilka zmian naraz. Kolejka zapobiega równoczesnym zapisom indeksu.
   let pending = Promise.resolve();
   let timer;
   const schedule = () => {

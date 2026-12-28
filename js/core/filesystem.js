@@ -6,6 +6,7 @@ const systemFiles = (() => {
   let index;
 
   async function list(path) {
+    // Pulpit, eksplorator i terminal współdzielą odczyt indeksu. Po błędzie pobieranie można ponowić.
     index ??= fetch("./data/tree.json").then(response => {
       if (!response.ok) throw new Error("Nie udało się odczytać drzewa katalogów.");
       return response.json();
@@ -22,6 +23,7 @@ const systemFiles = (() => {
   const join = (directory, name) => (directory === "/" ? "" : directory) + "/" + name;
 
   function url(path, entry) {
+    // Ścieżka w terminalu jest wirtualna. Na serwerze plik leży w system/ i może mieć nazwę source.
     return "./system" + join(parent(path), entry.source ?? entry.name)
       .split("/").map(encodeURIComponent).join("/");
   }
@@ -40,6 +42,7 @@ const systemFiles = (() => {
 })();
 
 const projectFiles = {
+  // Aplikacja Projekty ma własną listę publikowanych opisów i ich nazw wyświetlanych.
   directory: "/home/guest/projects/",
 
   async list() {

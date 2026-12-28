@@ -15,6 +15,7 @@
   let draft = "";
 
   function resolve(path) {
+    // Ścieżki bez początkowego ukośnika liczymy od bieżącego katalogu tej sesji.
     const expanded = path.replace(/^~(?=\/|$)/, home);
     const parts = (expanded.startsWith("/") ? expanded : cwd + "/" + expanded).split("/");
     const result = [];
@@ -34,6 +35,7 @@
     return systemFiles.read(resolve(arg));
   }
 
+  // Polecenia są funkcjami strony. Zwracają tekst lub węzły DOM do historii terminala.
   const commands = {
     help: () => {
       const entries = [
@@ -119,6 +121,7 @@
     event.preventDefault();
     const line = input.value.trim();
     if (!line || input.readOnly) return;
+    // Kopia zachowuje katalog z chwili wydania polecenia, również po późniejszym cd.
     const pastPrompt = styled("", "shell-prompt");
     pastPrompt.append(...Array.from(prompt.childNodes, node => node.cloneNode(true)));
     print(pastPrompt, " ", styled(line, "term-command"));

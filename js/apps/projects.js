@@ -8,14 +8,6 @@
   let files = new Map();
   let revision = 0;
 
-  function button(label, action) {
-    const element = document.createElement("button");
-    element.type = "button";
-    element.textContent = label;
-    element.addEventListener("click", action);
-    return element;
-  }
-
   function renderDirectory(selected) {
     revision++;
     path.textContent = directory;
@@ -23,7 +15,7 @@
     content.replaceChildren();
     if (!files.size) content.textContent = "Ten folder jest pusty.";
     for (const name of files.keys()) {
-      const entry = button(name, () => openFile(name));
+      const entry = createButton(name, () => openFile(name));
       entry.className = "project-file";
       content.append(entry);
       if (name === selected) entry.focus();
@@ -39,11 +31,12 @@
       content.textContent = location.protocol === "file:"
         ? "Otwórz stronę przez localhost lub GitHub Pages, aby wczytać katalog. "
         : "Nie udało się odczytać katalogu projektów. ";
-      content.append(button("Spróbuj ponownie", loadDirectory));
+      content.append(createButton("Spróbuj ponownie", loadDirectory));
     }
   }
 
   async function openFile(name) {
+    // Powrót do katalogu unieważnia odczyt, nawet jeśli odpowiedź z plikiem dopiero nadejdzie.
     const request = ++revision;
     const source = files.get(name);
     path.textContent = directory + name;
@@ -62,11 +55,11 @@
     } catch {
       if (request !== revision) return;
       content.textContent = "Nie udało się odczytać pliku. ";
-      content.append(button("Spróbuj ponownie", () => openFile(name)));
+      content.append(createButton("Spróbuj ponownie", () => openFile(name)));
     }
   }
 
-  // Build DOM nodes so project text, including HTML examples, stays inert.
+  // Składamy dokument z węzłów DOM. Fragmenty HTML z opisu projektu pozostają zwykłym tekstem.
   function appendInline(parent, text) {
     const tokens = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g;
     for (const part of text.split(tokens)) {

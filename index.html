@@ -5,27 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d2d">
   <title>Szymon Harciarek — Cybersecurity Portfolio</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./main.js" defer></script>
-  <script src="./filesystem.js" defer></script>
-  <script src="./projects.js" defer></script>
-  <script src="./explorer.js" defer></script>
-  <script src="./terminal.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/themes.css">
+  <!-- Kolejność defer zapewnia aplikacjom dostęp do okien, plików i siatki po odczytaniu HTML. -->
+  <script src="./js/core/ui.js" defer></script>
+  <script src="./js/core/windows.js" defer></script>
+  <script src="./js/core/filesystem.js" defer></script>
+  <script src="./js/core/desktop-grid.js" defer></script>
+  <script src="./js/apps/projects.js" defer></script>
+  <script src="./js/apps/explorer.js" defer></script>
+  <script src="./js/apps/terminal.js" defer></script>
+  <script src="./js/apps/settings.js" defer></script>
 </head>
 <body>
   <header class="system-bar">
     <details class="start">
-      <summary><svg aria-hidden="true"><use href="./icons.svg#launcher"/></svg> Aplikacje</summary>
+      <summary><svg aria-hidden="true"><use href="./assets/icons.svg#launcher"/></svg> Aplikacje</summary>
       <div class="launcher-menu">
-        <div class="launcher-user"><svg aria-hidden="true"><use href="./icons.svg#launcher"/></svg>guest@portfolio</div>
+        <div class="launcher-user"><svg aria-hidden="true"><use href="./assets/icons.svg#launcher"/></svg>guest@portfolio</div>
         <nav id="app-menu" aria-label="Menu aplikacji"></nav>
       </div>
     </details>
     <nav id="tasks" aria-label="Pasek zadań"></nav>
-    <div class="panel-clock"><svg aria-hidden="true"><use href="./icons.svg#clock"/></svg><time id="clock" aria-label="Czas lokalny"></time></div>
+    <div class="panel-clock"><svg aria-hidden="true"><use href="./assets/icons.svg#clock"/></svg><time id="clock" aria-label="Czas lokalny"></time></div>
   </header>
   <main class="desktop" aria-label="Pulpit portfolio">
     <nav class="desktop-files" aria-label="Pliki na pulpicie"></nav>
+    <img id="capri" alt="" draggable="false" hidden>
+    <section class="app-window" id="settings" data-name="Ustawienia" aria-labelledby="settings-title" hidden>
+      <header class="title-bar">
+        <span id="settings-title">Ustawienia wyglądu</span>
+        <button class="close" type="button" data-close aria-label="Zamknij ustawienia">×</button>
+      </header>
+      <div class="settings-body">
+        <fieldset id="theme-picker">
+          <legend>Motyw pulpitu</legend>
+          <div class="theme-options"></div>
+        </fieldset>
+      </div>
+    </section>
     <section class="app-window" id="about" data-name="O mnie" aria-labelledby="about-title" hidden>
       <header class="title-bar">
         <span id="about-title">O mnie.txt</span>
@@ -53,18 +71,18 @@
       </header>
       <div class="explorer-toolbar">
         <nav aria-label="Nawigacja po katalogach">
-          <button type="button" id="explorer-back" title="Wstecz" aria-label="Wstecz"><svg aria-hidden="true"><use href="./icons.svg#back"/></svg></button>
-          <button type="button" id="explorer-up" title="Katalog wyżej" aria-label="Katalog wyżej"><svg aria-hidden="true"><use href="./icons.svg#up"/></svg></button>
-          <button type="button" id="explorer-home" title="Katalog domowy" aria-label="Katalog domowy"><svg aria-hidden="true"><use href="./icons.svg#home"/></svg></button>
+          <button type="button" id="explorer-back" title="Wstecz" aria-label="Wstecz"><svg aria-hidden="true"><use href="./assets/icons.svg#back"/></svg></button>
+          <button type="button" id="explorer-up" title="Katalog wyżej" aria-label="Katalog wyżej"><svg aria-hidden="true"><use href="./assets/icons.svg#up"/></svg></button>
+          <button type="button" id="explorer-home" title="Katalog domowy" aria-label="Katalog domowy"><svg aria-hidden="true"><use href="./assets/icons.svg#home"/></svg></button>
         </nav>
         <code id="explorer-path"></code>
       </div>
       <div class="explorer-body">
         <nav class="places" aria-label="Miejsca">
           <span>Miejsca</span>
-          <button type="button" data-place="home"><svg aria-hidden="true"><use href="./icons.svg#home"/></svg>Dom</button>
-          <button type="button" data-place="desktop"><svg aria-hidden="true"><use href="./icons.svg#monitor"/></svg>Pulpit</button>
-          <button type="button" data-place="root"><svg aria-hidden="true"><use href="./icons.svg#drive"/></svg>System plików</button>
+          <button type="button" data-place="home"><svg aria-hidden="true"><use href="./assets/icons.svg#home"/></svg>Dom</button>
+          <button type="button" data-place="desktop"><svg aria-hidden="true"><use href="./assets/icons.svg#monitor"/></svg>Pulpit</button>
+          <button type="button" data-place="root"><svg aria-hidden="true"><use href="./assets/icons.svg#drive"/></svg>System plików</button>
         </nav>
         <div id="explorer-content" aria-live="polite"></div>
       </div>
@@ -75,9 +93,9 @@
         <span id="terminal-title">Terminal · guest@portfolio</span>
         <button class="close" type="button" data-close aria-label="Zamknij terminal">×</button>
       </header>
-      <div class="terminal-tabs"><span><svg aria-hidden="true"><use href="./icons.svg#terminal"/></svg>guest@portfolio</span></div>
+      <div class="terminal-tabs"><span><svg aria-hidden="true"><use href="./assets/icons.svg#terminal"/></svg>guest@portfolio</span></div>
       <div class="shell">
-        <div id="shell-log" role="log"><div class="shell-welcome"><svg aria-hidden="true"><use href="./icons.svg#terminal"/></svg><div><strong>Szymon Harciarek</strong><br>Cybersecurity Portfolio</div></div><div>Wpisz <kbd>help</kbd>, aby zobaczyć polecenia.</div></div>
+        <div id="shell-log" role="log"><div class="shell-welcome"><svg aria-hidden="true"><use href="./assets/icons.svg#terminal"/></svg><div><strong>Szymon Harciarek</strong><br>Cybersecurity Portfolio</div></div><div>Wpisz <kbd>help</kbd>, aby zobaczyć polecenia.</div></div>
         <form id="shell-form">
           <label for="shell-input" class="shell-prompt"><span class="prompt-host">guest@portfolio</span>:<span class="term-path">~</span>$</label>
           <input id="shell-input" aria-label="Polecenie terminala" autocomplete="off" autocapitalize="off" spellcheck="false">

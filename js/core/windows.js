@@ -20,21 +20,9 @@ const tasks = document.querySelector("#tasks");
 const start = document.querySelector(".start");
 const menu = document.querySelector("#app-menu");
 const windows = [];
+// Aktywne okno, jego pozycja w stosie i przycisk na pasku muszą zmieniać się razem.
 let active = null;
 let layer = 0;
-
-const appIcons = { about: "file", projects: "projects", explorer: "folder", terminal: "terminal", settings: "settings" };
-
-function systemIcon(name) {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  const use = document.createElementNS(ns, "use");
-  use.setAttribute("href", "./icons.svg#" + name);
-  svg.setAttribute("aria-hidden", "true");
-  svg.classList.add("file-icon");
-  svg.append(use);
-  return svg;
-}
 
 function activate(app) {
   active?.panel.classList.remove("is-active");
@@ -45,11 +33,8 @@ function activate(app) {
   app.panel.style.zIndex = ++layer;
 }
 
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
 function layout(app) {
+  // box przechowuje rozmiar zwykłego okna, żeby po maksymalizacji można było go przywrócić.
   const box = app.box;
   const width = desktop.clientWidth;
   const height = desktop.clientHeight;
@@ -137,6 +122,7 @@ function openApp(id) {
   return true;
 }
 
+// Każda sekcja .app-window z index.html dostaje wspólne kontrolki, wpis w menu i przycisk na pasku.
 for (const panel of document.querySelectorAll(".app-window")) {
   const bar = panel.querySelector(".title-bar");
   bar.prepend(systemIcon(appIcons[panel.id]));
@@ -159,7 +145,7 @@ for (const panel of document.querySelectorAll(".app-window")) {
   const isTerminal = panel.id === "terminal";
   const isExplorer = panel.id === "explorer";
   const width = Math.min(desktop.clientWidth, isTerminal || isExplorer ? 580 : 540);
-  const height = isExplorer ? 380 : isTerminal ? 310 : 280;
+  const height = isExplorer || panel.id === "settings" ? 380 : isTerminal ? 310 : 280;
   const freeWidth = desktop.clientWidth - width;
   const app = { panel, task, box: {
     x: isTerminal ? freeWidth * .93 : isExplorer ? Math.min(115, freeWidth * .2) : freeWidth / 2,
