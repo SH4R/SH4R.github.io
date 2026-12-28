@@ -1,0 +1,9 @@
+SYSTEM RECOVERY NOTICE   /   ACHERON SYSTEMS
+Incident ID: 0xDEAD
+System integrity: COMPROMISED
+Administrator status: SUSPENDED
+Investigation status: CLOSED
+
+Sector 07 has been restored from backup.
+The Trash index still lists one insignificant report fragment. Remove it immediately.
+This image runs offline. Its accounts are independent of production accounts.

@@ -100,7 +100,7 @@
   const missingRecords=()=>[...new Set([...supportingFiles,...questions.flatMap(q=>q.slice(5))])].filter(name=>!seen(file(name)));
 
   // A hint panel belongs to its current view. It never advances the investigation.
-  function addHints(pane,index){
+  function addHints(pane,index,hint){
     if(get("ending") && !practice && (index===0 || index===9))return;
     const topics={
       guest:[
@@ -191,6 +191,7 @@
     let level=1;
     function show(n){
       level=n;
+      box.dataset.level=n;
       text.textContent=n+"/3 · "+tr(...topics[topic.value][n]);
       if(topic.value==="report" && n>=2){
         if(n===3){
@@ -212,8 +213,33 @@
     heading.before(bar);
     bar.append(heading,toggle);
     bar.after(box);
+    if(hint && Object.hasOwn(topics,hint.topic)){
+      box.hidden=false;
+      toggle.setAttribute("aria-expanded","true");
+      topic.value=hint.topic;
+      show(hint.level);
+    }
   }
-  function open(index){
+  // Only restore transient controls when redrawing the same tool. Never replay actions.
+  function refreshTool(){
+    if(panel.hidden)return;
+    const hint=view.querySelector("#case-hints:not([hidden])");
+    const state={
+      hint:hint && {topic:hint.querySelector("select").value,level:Number(hint.dataset.level)},
+      expanded:new Set(Array.from(view.querySelectorAll("details[open]"),el=>el.dataset.record)),
+      drafts:new Map(Array.from(view.querySelectorAll("[data-draft]"),el=>[el.dataset.draft,el.value])),
+      decision:view.querySelector("article")?.dataset.decision
+    };
+    open(tab,state);
+  }
+  function restore(control,key,state){
+    control.dataset.draft=key;
+    if(state.drafts?.has(key)){
+      const value=state.drafts.get(key);
+      if(!control.options || Array.from(control.options).some(option=>option.value===value))control.value=value;
+    }
+  }
+  function open(index,state={}){
     if(!get("started"))index=0;
     tab=index;
     nav.replaceChildren();
@@ -227,27 +253,28 @@
     const pane=node("article");
     view.replaceChildren(pane);
     view.scrollTop=0;
-    pane.append(node("small","ACHERON SYSTEMS   /   IR-17   /   "+user+"@sh4ros"),node("h2",tools[index]));
-    addHints(pane,index);
-    if(index===0)return dossier(pane);
-    if(index===10)return handbook(pane);
-    if(index===9)return report(pane);
-    if(index===7)return decrypt(pane);
+    pane.append(node("small","ACHERON SYSTEMS   /   IR-17   /   "+user+"@sh4ros"),node("h2",nav.children[index].textContent));
+    addHints(pane,index,state.hint);
+    if(index===0)return dossier(pane,state);
+    if(index===10)return handbook(pane,state);
+    if(index===9)return report(pane,state);
+    if(index===7)return decrypt(pane,state);
     if(index===8)return verify(pane);
-    if(index===2 || index===3)return correlate(pane,index===3);
-    reader(pane,index);
+    if(index===2 || index===3)return correlate(pane,index===3,state);
+    reader(pane,index,state);
   }
-  function dossier(pane){
+  function dossier(pane,state){
     if(get("ending"))return epilogue(pane,get("ending"));
     const card=node("div",undefined,"case-cover");
-    card.append(node("small","INCIDENT   /   CLOSED   /   17 NOV 2026"),node("h1","0xDEAD"),
-      node("strong","The evidence is real. The conclusion is not."));
+    card.append(node("small",tr("INCYDENT   /   ZAMKNIĘTY   /   17 XI 2026","INCIDENT   /   CLOSED   /   17 NOV 2026")),node("h1","0xDEAD"),
+      node("strong",tr("Dowody są prawdziwe. Wniosek jest fałszywy.","The evidence is real. The conclusion is not.")));
     const brief=node("details",undefined,"case-intro");
     const briefing=node("div",tr("Wczytywanie…","Loading…"));
-    brief.open=!get("started");
+    brief.dataset.record="brief";
+    brief.open=state.expanded?.has("brief") ?? !get("started");
     brief.append(node("summary",tr("README · Polecenie służbowe IR-17","README · Work order IR-17")),briefing);
     pane.append(card,brief);
-    const path=tr("/opt/0xDEAD/README.md","/opt/0xDEAD/README.en.md");
+    const path="/opt/0xDEAD/README.md";
     systemFiles.read(path).then(text=>briefing.replaceChildren(renderMarkdown(text)))
       .catch(error=>briefing.textContent=error.message);
     if(!get("started")){
@@ -262,6 +289,8 @@
     if(!evidence.length)pane.append(node("p",tr("Odczytane dokumenty sprawy trafiają tutaj automatycznie. Uprawnienia narzędzi zależą od konta na pulpicie.","Case files are registered when read. Tools use the desktop account’s permissions.")));
     for(const path of evidence){
       const row=node("details");
+      row.dataset.record=path;
+      row.open=state.expanded?.has(path) ?? false;
       row.append(node("summary",(verified(path)?"✓ ":"")+base(path)));
       const text=node("pre",path);
       row.append(text);
@@ -286,12 +315,14 @@
     if(recovered())pane.append(node("p",tr("Archiwum odzyskane · /root/.classified","Archive recovered · /root/.classified")));
   }
 
-  function reader(pane,index){
+  function reader(pane,index,state){
     const paths=casePaths.filter(p=>available(p) && (index===1?(p.endsWith(".log")||base(p)==="syslog"):index===4?p.endsWith(".eml"):seen(p)||p.endsWith("0xDEAD_report.md")));
     if(!paths.length)return pane.append(node("p",tr("Brak dostępnych materiałów na tym koncie.","No records available for this account.")));
     const picker=select(paths.map(p=>[p,p]),tools[index]);
     const filter=field(tr("Filtruj tekst","Filter text"));
     const output=node("pre");
+    restore(picker,"file",state);
+    restore(filter,"filter",state);
     pane.append(picker);
     if(index===1)pane.append(filter);
     pane.append(output);
@@ -326,7 +357,7 @@
     load();
   }
 
-  function handbook(pane){
+  function handbook(pane,state){
     if(user!=="user" && !root){
       pane.append(node("p",tr("Dokumentacja zmiany jest dostępna na profilach user i root.","Use the user or root desktop for the shift handbook.")));
       return;
@@ -343,20 +374,23 @@
         if(path!==picker.value)return;
         if(path.endsWith("/network_topology.svg")){
           const img=node("img");
-          img.src="./system"+path;
+          img.src=caseAsset(path) ?? "./system"+path;
           img.alt=tr("Mapa sieci. Opis połączeń w network_segments.md.","Network map. See network_segments.md for details.");
           body.replaceChildren(img);
         }else body.replaceChildren(path.endsWith(".md")?renderMarkdown(text):node("pre",text));
       }catch(e){if(path===picker.value)body.textContent=e.message}
     }
     picker.value=file("Intake.txt");
+    restore(picker,"document",state);
     picker.onchange=load;
     pane.append(picker,body);
     load();
   }
 
-  function triage(pane){
+  function triage(pane,state){
     const box=node("details");
+    box.dataset.record="triage";
+    box.open=state.expanded?.has("triage") ?? false;
     box.append(node("summary",tr("Triage · sprawdź poboczne alerty (opcjonalne)","Triage · review secondary alerts (optional)")),
       node("p",tr("Dopasuj wpis w kolejce lub pozostaw zdarzenie do eskalacji. Zajrzyj do Tickets w Podręczniku zmiany.","Match a ticket or escalate the event. See Tickets in the Shift Handbook.")));
     const options=[["","—"],...["HD-392","SEC-118","CH-69","CH-71","CH-72"].map(id=>[id,id]),["IR",tr("Eskaluj do IR","Escalate to IR")]];
@@ -384,7 +418,7 @@
     pane.append(box);
   }
 
-  function logBrowser(pane,names,rows,skipped){
+  function logBrowser(pane,names,rows,skipped,state){
     const filter=field(tr("Szukaj, np. sh4r 21:41","Search, e.g. sh4r 21:41"));
     const source=select([["",tr("Wszystkie źródła","All sources")],...names.map(n=>[n,n])],tr("Źródło","Source"));
     const mode=select([["normal",tr("Widok SIEM","SIEM view")],["raw",tr("Surowe wpisy","Raw events")]],tr("Widok","View"));
@@ -393,6 +427,9 @@
     count.setAttribute("role","status");
     const output=node("pre",undefined,"log-results");
     output.tabIndex=0;
+    restore(source,"source",state);
+    restore(mode,"mode",state);
+    restore(filter,"filter",state);
     function draw(){
       const tokens=filter.value.trim().toLowerCase().split(/\s+/);
       const matches=rows.filter(row=>(!source.value || source.value===row.name) && tokens.every(term=>row.search.includes(term)));
@@ -413,7 +450,7 @@
 
   // Older saves confirmed times alone. Keep the times, but require citations before signing.
   const timelineConfirmed=()=>get("timeline")==="cited";
-  async function correlate(pane,network){
+  async function correlate(pane,network,state){
     if(!analyst)return pane.append(node("p",tr("Wymagana grupa adm.","Group adm required.")));
     const names=network?["vpn.log","firewall.log"]:["vpn.log","firewall.log","access.log","auth.log","syslog","revisions.csv"];
     pane.append(node("p","17 NOV 2026 · UTC"));
@@ -427,9 +464,9 @@
       }
     }));
     const rows=imports.flatMap(item=>item.rows).sort((a,b)=>a.clock.localeCompare(b.clock));
-    logBrowser(pane,names,rows,imports.reduce((n,item)=>n+item.skipped,0));
+    logBrowser(pane,names,rows,imports.reduce((n,item)=>n+item.skipped,0),state);
     if(network)return;
-    triage(pane);
+    triage(pane,state);
     const events=[
       ["Eksport","Export","21:46",["firewall.log"]],
       ["Wyjście karty SH-17","SH-17 badge exit","20:15",["access.log"]],
@@ -461,6 +498,7 @@
       input.ariaLabel=label+" · "+tr("Godzina UTC","UTC time");
       input.maxLength=5;
       input.value=get("time:"+i)||"";
+      restore(input,"time:"+i,state);
       const source=select(options,label+" · "+tr("Źródło","Source"));
       source.value=get("source:"+i)||"";
       function changed(){
@@ -493,12 +531,13 @@
     pane.append(button(tr("Sprawdź uzupełnienie","Check additional findings"),()=>check(inputs.slice(8),extraMsg)));
   }
 
-  function decrypt(pane){
+  function decrypt(pane,state){
     if(recovered())return pane.append(node("p",tr("Odzyskano /root/.classified · profil root","Recovered /root/.classified · root profile")));
     const archive=file("evidence.archive.enc");
     if(!seen(archive) || !available(archive))return pane.append(node("p",tr("Nie otwarto archiwum na dostępnym profilu.","No accessible archive has been opened.")));
     const token=field(tr("Token odzyskiwania","Recovery token"));
     pane.append(node("pre",archive+"\nBP-7  /  SEALED"),token);
+    restore(token,"token",state);
     const msg=result(pane);
     pane.append(button(tr("Odzyskaj archiwum","Recover archive"),async()=>{
       try{
@@ -522,18 +561,25 @@
     if(!root || !recovered())return pane.append(node("p",tr("Brak dostępu do depozytu.","Evidence vault unavailable.")));
     pane.append(node("p",tr("SHA-256 · UTF-8 / LF. Zgodność z wykazem depozytariusza nie przesądza o prawdziwości treści.","SHA-256 · UTF-8 / LF. A matching copy does not prove the claims in a document.")));
     try{
-      const ledger=await systemFiles.read(file("evidence_hashes.sha256"));
+      // Both editions represent the same record. Check both before sharing its verified flag.
+      const ledgers=await Promise.all(["pl","en"].map(async language=>{
+        const text=await systemFiles.read(file("evidence_hashes.sha256"),{language});
+        return {language,entries:new Set(text.split("\n"))};
+      }));
       for(const path of vault){
         const row=node("section");
         const output=node("pre",verified(path)?"✓ "+base(path):path);
         row.append(button(tr("Sprawdź ","Verify ")+base(path),async()=>{
           try{
-            const bytes=new TextEncoder().encode(await systemFiles.read(path));
-            const digest=await crypto.subtle.digest("SHA-256",bytes);
-            const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
-            const ok=ledger.split("\n").includes(hex+"  "+path);
-            set("verified:"+path,ok?"W402-v2":"0");
-            output.textContent=(ok?"✓ MATCH":"× MISMATCH")+"\n"+hex;
+            const checks=await Promise.all(ledgers.map(async ({language,entries})=>{
+              const bytes=new TextEncoder().encode(await systemFiles.read(path,{language}));
+              const digest=await crypto.subtle.digest("SHA-256",bytes);
+              const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
+              return {language,hex,ok:entries.has(hex+"  "+path)};
+            }));
+            set("verified:"+path,checks.every(check=>check.ok)?"W402-v2":"0");
+            output.textContent=checks.map(({language,hex,ok})=>language.toUpperCase()+" "+
+              (ok?tr("✓ ZGODNY","✓ MATCH"):tr("× NIEZGODNY","× MISMATCH"))+"  "+hex).join("\n");
           }catch(e){output.textContent=e.message}
         }),output);
         pane.append(row);
@@ -561,10 +607,10 @@
     ["Właściciel konta świadomie pomagał operatorowi.","The account owner knowingly assisted the operator.","unknown"]
   ];
   const levels=()=>[["fact",tr("Potwierdzone","Confirmed")],["likely",tr("Wysoka pewność","High confidence")],["unknown",tr("Brak podstaw","Insufficient evidence")]];
-  function report(pane){
+  function report(pane,state){
     if(get("ending") && !practice)return epilogue(pane,get("ending"));
     if(!root || !recovered())return pane.append(node("p",tr("Podpis raportu wymaga profilu root oraz otwartego archiwum.","Signing requires the root desktop and an open archive.")));
-    if(get("signed") && !practice)return verdict(pane);
+    if(get("signed") && !practice)return verdict(pane,state);
     if(practice){
       pane.append(node("strong",tr("Ćwiczenie · odpowiedzi pozostają w tej sesji. Zapisany finał pozostanie bez zmian.","Practice · answers stay in this session. Your ending is preserved.")),
         button(tr("Wróć do zakończenia","Return to ending"),()=>{practice=false;open(9)}));
@@ -657,21 +703,30 @@
     "Take control of ARGUS"
   ]
 ];
-  function verdict(pane){
-    pane.append(node("h3","The Verdict"),node("p",tr("Raport podpisany. Decyzja zostanie zapisana lokalnie. Żadne dane nie zostaną wysłane.","Report signed. Your decision stays local. No data will be sent.")));
+  function verdict(pane,state){
+    pane.append(node("h3",tr("Decyzja","The Verdict")),node("p",tr("Raport podpisany. Decyzja zostanie zapisana lokalnie. Żadne dane nie zostaną wysłane.","Report signed. Your decision stays local. No data will be sent.")));
     function choice([id,pl,en]){
-      pane.append(button(tr(pl,en),()=>{
+      const confirmChoice=()=>{
+        pane.dataset.decision=id;
         view.scrollTop=0;
         pane.replaceChildren(node("h2",tr(pl,en)),button(tr("Potwierdź decyzję","Confirm decision"),()=>{
           set("ending",id);open(9);
         }),button(tr("Wróć","Back"),()=>open(9)));
-      }));
+      };
+      pane.append(button(tr(pl,en),confirmChoice));
+      if(state.decision===id)confirmChoice();
+    }
+    if(state.decision){
+      const selected=endings.find(([id])=>id===state.decision);
+      if(selected)return choice(selected);
     }
     endings.slice(0,4).forEach(choice);
     if(seen(file("surveillance_database.enc"))){
       const code=field("Custodian override");
+      restore(code,"override",state);
       pane.append(code);
-      code.oninput=()=>{if(code.value==="JANUS-9"){code.remove();choice(endings[4])}};
+      code.oninput=()=>{if(code.value==="JANUS-9"){code.hidden=true;choice(endings[4])}};
+      code.oninput();
     }
   }
   function epilogue(pane,id){
@@ -692,6 +747,7 @@
     }
   }
   panel.addEventListener("appopen",()=>open(tab));
-  for(const name of ["localechange","resume"])window.addEventListener(name,()=>{if(!panel.hidden)open(tab)});
+  window.addEventListener("localechange",refreshTool);
+  window.addEventListener("resume",refreshTool);
 })();
 

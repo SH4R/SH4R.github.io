@@ -70,6 +70,7 @@ function filesFor(user) {
       throw new Error(tr("Nie znaleziono katalogu: ","Directory not found: ") + path);
     }
     let entries = tree[path] ?? [];
+    if(path==="/opt/0xDEAD")entries=entries.filter(item=>item.name!=="README.en.md");
     if (base!==path) {
       const byName=new Map((tree[base] ?? []).map(item=>[item.name,{...item,sourceDir:base}]));
       for(const item of entries) byName.set(item.name,item);
@@ -87,13 +88,15 @@ function filesFor(user) {
   const parent = path => path.slice(0, path.lastIndexOf("/")) || "/";
   const join = (directory, name) => (directory === "/" ? "" : directory) + "/" + name;
 
-  function url(path, entry) {
+  function url(path, entry, language=os.lang) {
+    const translation=caseAsset(path,language);
+    if(translation)return translation;
     // Ścieżka w terminalu jest wirtualna. Na serwerze plik leży w system/ i może mieć nazwę source.
     return "./system" + join(entry.sourceDir ?? parent(path), entry.source ?? entry.name)
       .split("/").map(encodeURIComponent).join("/");
   }
 
-  async function read(path,{archiveOnly=false}={}) {
+  async function read(path,{archiveOnly=false,language=os.lang}={}) {
     access(path);
     if (isPolicy(path)) {
       const response=await fetch("./system"+path);
@@ -112,7 +115,7 @@ function filesFor(user) {
     if(entry.trash) return "[Desktop Entry]\nType=Link\nURL=trash:///";
     let text=entry.text;
     if(typeof text!=="string"){
-      const response = await fetch(url(path, entry));
+      const response = await fetch(url(path, entry, language));
       if (!response.ok) throw new Error(tr("Nie udało się odczytać pliku: ","Could not read file: ") + path);
       text=(await response.text()).replace(/\r\n/g,"\n");
     }

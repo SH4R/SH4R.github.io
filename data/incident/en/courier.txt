@@ -1,0 +1,13 @@
+ACHERON SYSTEMS / SECTOR 07
+Entry and exit register · 18 Nov 2026 · UTC
+Officer on duty: Julia Nowak (SEC-12)
+
+13:04  ENTRY  IR-06    Previous shift analyst. Deposited case materials.
+13:16  ENTRY  K-27     Internal courier. Collecting items from the records office.
+13:21  EXIT   K-27     Signed for two items.
+13:24  EXIT   IR-06    Returned laboratory access pass.
+13:32  ENTRY  K-27     Returned for an envelope left behind for workstation IR-17.
+13:36  EXIT   K-27     Issued envelope IR-17. Seal no. 402 intact.
+13:42  ENTRY  SEC-18   Guard shift change.
+
+SEC-12 note: The courier collected the items at the records counter. Only IR staff may enter the laboratory.

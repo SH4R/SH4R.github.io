@@ -1,0 +1,15 @@
+ACHERON SYSTEMS · EXECUTIVE OFFICE
+CHG-2026-1174 / emergency change · P1
+17 Nov 2026 · approved 19:42 UTC · VH-01 / Victor Hale
+Assigned to OP-44 · queue NULL
+References REQ-88 / IR-17 / exception EX-44
+
+Following consultation with the Executive Office, I am restricting circulation of the response to SH-17’s inquiry about the “Prevention” dataset. Suspend the requester’s access to the REQ-88 attachments pending review.
+
+Execution window 21:35–22:00 UTC, workstation K44. For compliance verification, reproduce the export under the existing owner’s access context. I authorize a one-time checkout of the SH-17 credential from the vault. The operator’s individual certificate is still required to establish the tunnel.
+
+Once receipt is confirmed, restrict access to the evidence package using BP-7. Suppress automatic notifications to the owner. Close the session when finished and refer the account to IAM for suspension.
+
+The HR summary should list the logical identity recorded by the server. Keep the substitute workstation and operator details in the Executive Office technical appendix.
+
+Emergency procedure · CAB meeting waived. Report completion directly to the approver.

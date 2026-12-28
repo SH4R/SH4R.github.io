@@ -1,0 +1,13 @@
+17 Nov / support queue extract
+
+HD-392 · 15:02–15:07 · SD-03
+Finance, fin07, 10.7.3.27. The reporting client kept using the old password after a password change. Confirmed identity by calling the employee’s extension. Access restored after updating the profile.
+
+SEC-118 · 20:40–21:00 · duty officer SEC-12
+SEC-18 was covering the ninth-floor patrol and used the lab reader by mistake. Security confirmed the denial and subsequent entry through the correct door.
+
+CH-69 · 20:45–20:55 · Operations
+Indexing update on srv-files-01. Expected downtime under two minutes. The latency alert cleared after the restart.
+
+EX-44 · temporary authentication policy on AR01
+Reference CHG-2026-1174. No standard CAB approval on file. The request went outside the helpdesk queue.

@@ -127,7 +127,7 @@
           await systemFiles.read(path);
           if(request!==revision)return;
           const map=document.createElement("img");
-          map.src="./system"+path;
+          map.src=systemFiles.url(path,file);
           map.alt=tr("Mapa sieci ACHERON. Opis połączeń w network_segments.md.","ACHERON network map. See network_segments.md for connection details.");
           map.style.width="100%";
           content.replaceChildren(map);

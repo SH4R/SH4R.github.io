@@ -1,0 +1,15 @@
+REQ-88 / ARGUS · 16 Nov 2026
+Unique profiles: 8,204,117
+Sample period: one week. I removed personal identifiers.
+
+Profile 031
+07:35 · entered school grounds
+14:10 · bus stop by the square
+14:18 · boarded route 6
+Classification: attendance at a public gathering. Confidence 81%.
+
+I checked the timetable. The bus stop had moved to the square during roadworks. There were demonstrations that same week. The profile picked up extra points for visiting five days in a row. The score dropped on Saturday.
+
+The schema has fields for trajectory, contacts, protest risk and prediction score. There’s nowhere to enter a correction. The decision field contains a case number.
+
+The Executive Office holds the project approval. I need a signature and a request number. This sample alone can’t tell me who gave the order or how many people the decisions affected.

@@ -1,0 +1,14 @@
+BP-7 / Examination record · inert material
+Updated by IR-06 · 18 Nov 2026 · 11:35 UTC
+
+Origin
+Hannah from the events crew reported a file on the soundcheck computer. Its icon matches the crew badge design. The package was added to the image as a separate submission from Events. Finding a file in Downloads does not establish that it was executed.
+
+Execution record for 17 Nov
+The agent on ws-exec-44 recorded build BP-7 at 21:51 UTC. Seven seconds later the archive share changed state. An EDR extract was preserved in DC-02. The matching build name is a lead. Without a hash of the original program on the console, I cannot confirm that the files were identical.
+
+Recovery
+A configuration file from rehearsals was left beside the description. Check the archive name and the recovery_token value. Use Decryption Utility on the working copy to read the vault. Do not run the sample.
+
+Scope
+The employee’s personal profile falls outside this assignment. The agent record, description and configuration are sufficient to reconstruct the operation.

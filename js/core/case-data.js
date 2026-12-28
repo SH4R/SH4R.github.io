@@ -46,3 +46,16 @@ const casePaths = [
   "/root/final_report.md",
   "/root/.classified/0xDEAD/evidence_hashes.sha256"
 ];
+
+// The virtual paths identify evidence, permissions and progress in both languages.
+const translatedCaseFiles = new Set([
+  ...casePaths.filter(path=>/\.(md|txt|eml|conf|enc|svg|sha256)$/i.test(path)),
+  "/home/sh4r/Desktop/Operations.txt",
+  "/home/hannah/Documents/crew_pass.txt"
+]);
+function caseAsset(path,language=os.lang){
+  if(language!=="en")return null;
+  if(path==="/opt/0xDEAD/README.md")return "./system/opt/0xDEAD/README.en.md";
+  if(!translatedCaseFiles.has(path))return null;
+  return "./data/incident/en/"+encodeURIComponent(path.split("/").pop());
+}

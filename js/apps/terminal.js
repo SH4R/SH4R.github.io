@@ -177,12 +177,17 @@
         }
         if(!args.length)usage();
         const file=path(args.join(" "));
+        const format=text=>{
+          if(cmd==="cat")return text;
+          const lines=text.replace(/\r?\n$/,"").split(/\r?\n/);
+          if(cmd==="grep")return lines.filter(l=>insensitive?l.toLowerCase().includes(needle.toLowerCase()):l.includes(needle)).join("\n");
+          return (cmd==="head"?lines.slice(0,n):n?lines.slice(-n):[]).join("\n");
+        };
+        const language=os.lang;
         const text=await files.read(file);
         if(cmd==="nano")return simulation.nano(file,text);
-        if(cmd==="cat")return text;
-        const lines=text.replace(/\r?\n$/,"").split(/\r?\n/);
-        if(cmd==="grep")return lines.filter(l=>insensitive?l.toLowerCase().includes(needle.toLowerCase()):l.includes(needle)).join("\n");
-        return (cmd==="head"?lines.slice(0,n):n?lines.slice(-n):[]).join("\n");
+        if(caseAsset(file,"en"))return {file,files,format,text,language};
+        return format(text);
       }
       case "find":{
         const i=args.indexOf("-name");
@@ -267,11 +272,37 @@
     span.textContent=text;
     return span;
   }
+  // Refresh only previously displayed case documents, without executing shell commands.
+  const documents=new WeakMap();
+  async function translateDocument(line,doc,cache){
+    const language=os.lang;
+    if(doc.language===language)return;
+    try{
+      if(!cache.has(doc.file))cache.set(doc.file,doc.files.read(doc.file,{language}));
+      const text=await cache.get(doc.file);
+      if(!line.isConnected || language!==os.lang)return;
+      line.textContent=doc.format(text);
+      doc.language=language;
+    }catch(error){
+      if(language===os.lang){
+        line.textContent=error.message;
+        doc.language=null;
+      }
+    }
+  }
+  window.addEventListener("localechange",()=>{
+    const cache=new Map();
+    for(const line of log.children){
+      const doc=documents.get(line);
+      if(doc)translateDocument(line,doc,cache);
+    }
+  });
   function print(...parts){
     const line=document.createElement("div");
     line.append(...parts);
     log.append(line);
     while(log.childElementCount>300)log.firstElementChild.remove();
+    return line;
   }
   function updatePrompt(){
     const home=filesFor(actor).home;
@@ -295,6 +326,11 @@
     try{
       const result=await execute(split(line));
       if(typeof result==="string")print(result);
+      else if(result?.format){
+        const line=print(result.format(result.text));
+        documents.set(line,result);
+        translateDocument(line,result,new Map());
+      }
     }catch(error){
       print(styled(error.message,"term-error"));
     }finally{

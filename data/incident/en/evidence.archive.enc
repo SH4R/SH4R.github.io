@@ -1,0 +1,7 @@
+ACHERON SEALED CONTAINER
+ID=IR-17 / BP-7
+Evidence copy W-402 · reassembled by IR-06 · 18 Nov 2026 11:38 UTC
+Includes independent DC-02 export, retrieved 06:12 UTC
+Payload: /root/.classified
+Recovery: Decryption Utility
+After archive recovery, the rescue image uses the standard Linux superuser account. The password matches the username.

@@ -1,0 +1,11 @@
+ACHERON / 0xDEAD / fragment 2 of 8
+Case closed on 17 Nov 2026 at 22:24 UTC. Signed by Victor Hale.
+
+Analyst access to the working copy
+Username: user
+Workstation ID: IR-17
+
+For the recovery password, join the workstation ID and the seal number on the envelope issued to the courier with a single hyphen (-). No spaces. Case matters.
+
+IR-06 / 18 Nov · 14:08 UTC
+I placed an extract from the Sector 07 register in a hidden recovery directory in the guest account’s home folder. I’m deleting this fragment before I hand over the image.

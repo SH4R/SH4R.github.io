@@ -1,0 +1,10 @@
+ACHERON / Evidence handover · 18 Nov 2026 · IR-06 → IR-17
+Working image W-402 · Sector 07 · workstation ir-ws-17 · local image hostname sh4ros
+
+Start with the approved report in /var/log/incident. Work out how the author identified the device. Check the user account’s mail and Documents folder too. The Shift Handbook in the incident workspace contains a copy of the shift documentation.
+
+The records cover 17 Nov 2026. All timestamps use UTC, including SSH entries that omit the year and time zone. Z stands for UTC. All sources used the same time server. Mini SIEM sorts the extracts by event time. Entries below the live session divider in auth.log and syslog come from the analyst’s workstation.
+
+These exports came from several devices. The files in /etc describe the isolated IR workstation only. Use documentation and service logs to reconstruct changes in production. Do not run any samples.
+
+IR-17 identifies the workstation. The report assigned to this queue carries the same number. Case 0xDEAD concerns a single working copy. Record discrepancies in your case notes before you decide what to do.

@@ -137,11 +137,15 @@ for(const [path,events] of sources){
 }
 
 // This is the game's reference copy, regenerated only during authoring.
-const manifest=[];
-for(const name of ["ARGUS/project_manifest.md","ARGUS/surveillance_database.enc","ARGUS/executive_approval.txt",
-                   "0xDEAD/operation_order.txt","0xDEAD/original_audit.log","0xDEAD/identities.csv"]){
-  const path=vault+name;
-  const content=(await readFile(new URL(path,root),"utf8")).replace(/\r\n/g,"\n");
-  manifest.push(createHash("sha256").update(content).digest("hex")+"  /"+path);
+const translations="../data/incident/en/";
+for(const language of ["pl","en"]){
+  const manifest=[];
+  for(const name of ["ARGUS/project_manifest.md","ARGUS/surveillance_database.enc","ARGUS/executive_approval.txt",
+                     "0xDEAD/operation_order.txt","0xDEAD/original_audit.log","0xDEAD/identities.csv"]){
+    const path=vault+name;
+    const source=language==="en" && !/\.(log|csv)$/.test(name) ? translations+name.split("/").pop() : path;
+    const content=(await readFile(new URL(source,root),"utf8")).replace(/\r\n/g,"\n");
+    manifest.push(createHash("sha256").update(content).digest("hex")+"  /"+path);
+  }
+  await save((language==="en"?translations:vault+"0xDEAD/")+"evidence_hashes.sha256",manifest);
 }
-await save(vault+"0xDEAD/evidence_hashes.sha256",manifest);

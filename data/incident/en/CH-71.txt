@@ -1,0 +1,3 @@
+CH-71 / Storage · approved 16 Nov · owner B. Lis
+Window 21:30–21:45 UTC. B02 transfers a 2 GiB block over TLS to internal storage at 192.0.2.8. After the last restore the job switched from differential to full-block transfers.
+17 Nov · 21:39:22 · Received 2,147,483,648 bytes. Receipt CH-71. Status CLOSED.

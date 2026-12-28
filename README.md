@@ -8,7 +8,7 @@ My cybersecurity portfolio runs as a simulated Linux desktop in your browser. Le
 
 Choose **Portfolio** on the guest taskbar to read about my experience, skills and projects. No game progress is required.
 
-**Incident 0xDEAD** is an optional forensic mystery. Start with the recovery notice on the guest desktop. Explore the file system, correlate archived events and submit an evidence-based report. The incident workspace is also available through the `incident` command. Its tools use the desktop profile, even when a terminal session switches users. Story documents are in Polish.
+**Incident 0xDEAD** is an optional forensic mystery. Start with the recovery notice on the guest desktop. Explore the file system, correlate archived events and submit an evidence-based report. The incident workspace is also available through the `incident` command. Its tools use the desktop profile, even when a terminal session switches users. Switch between Polish and English on the taskbar at any point in the investigation. Both languages share progress, virtual paths and raw log data.
 
 The Shift Handbook includes a network diagram, asset records, procedures and service tickets. Mini SIEM combines raw SSH, VPN, access, firewall, system and revision records in a searchable UTC timeline. Track the leased IP between sources, review secondary alerts and support your findings with citations and confidence ratings. The root desktop offers report practice after the ending.
 
@@ -90,7 +90,7 @@ On sh4r.github.io, the login page displays a link when embedded in a frame. Enfo
 
 ## Updating the fictional case
 
-- Edit the scenario in `scripts/build-incident.mjs`. Run `node scripts/build-incident.mjs` to regenerate the archived log exports, the revision history and the evidence manifest. This overwrites generated records. Keep hand-written narrative files separate.
+- Edit the scenario in `scripts/build-incident.mjs`. Run `node scripts/build-incident.mjs` to regenerate the archived log exports, the revision history and both evidence manifests. This overwrites generated records. Keep Polish story documents in `system/` and their English counterparts in `data/incident/en/` with matching, unique filenames. The work order uses the existing pair of README files in `system/opt/0xDEAD/`.
 - Run `node scripts/index-system.mjs` after adding or renaming virtual files. Commit the generated files with the site. Neither utility runs in the browser.
 - When replacing the evidence set, update the verification version in `js/apps/incident.js` so old checks do not count for changed documents.
 

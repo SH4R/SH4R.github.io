@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" role="img" aria-labelledby="title desc">
+<title id="title">ACHERON · Remote session and telemetry paths</title>
+<desc id="desc">Workstations A17 and K44 connect via VPN. The firewall routes traffic to internal servers and the public network. Independent sources forward telemetry to DC-02. The IR workstation is offline.</desc>
+<rect width="840" height="600" fill="#101a26"/>
+<g font-family="monospace" font-size="16" fill="#e1edf8">
+<text x="30" y="39" font-size="20" font-weight="bold">ACHERON / NET-07</text><text x="810" y="39" text-anchor="end" fill="#a2c2d6">17 XI 2026   •   UTC</text>
+<g fill="none" stroke="#74dcc9" stroke-width="2.5">
+<path d="M206 140 V165 H634 V140 M420 165 V191 M420 255 V285 M420 350 V375 H206 V400 M420 375 H634 V400"/>
+<path stroke-dasharray="6 5" stroke="#ffc783" d="M233 438 H17 V220 H240 M17 316 H240 M17 438 V531 H30"/>
+</g>
+<g fill="#203044" stroke="#577593" stroke-width="1.5">
+<rect x="30" y="70" width="352" height="70" rx="8"/><rect x="458" y="70" width="352" height="70" rx="8"/>
+<rect x="240" y="191" width="360" height="64" rx="8"/><rect x="240" y="285" width="360" height="65" rx="8"/>
+<rect x="30" y="400" width="352" height="76" rx="8"/><rect x="458" y="400" width="352" height="76" rx="8"/>
+<rect x="30" y="500" width="352" height="68" rx="8" stroke="#ffc783"/><rect x="458" y="500" width="352" height="68" rx="8" stroke-dasharray="5 5"/>
+</g>
+<g text-anchor="middle">
+<text x="206" y="98">A17 · ws-admin-17</text><text x="206" y="121" fill="#a2c2d6">192.0.2.17</text>
+<text x="634" y="98">K44 · ws-exec-44 · F09-R913</text><text x="634" y="121" fill="#a2c2d6">NAT 198.51.100.77</text>
+<text x="420" y="217">vpn-gw-01</text><text x="420" y="240" fill="#74dcc9">10.8.0.0/24</text>
+<text x="420" y="312">fw-edge-01</text><text x="420" y="334" fill="#74dcc9">10.7.0.1</text>
+<text x="206" y="430">AR01 · srv-archive-01</text><text x="206" y="456" fill="#a2c2d6">10.7.2.11</text>
+<text x="634" y="430">External network</text><text x="634" y="456" fill="#a2c2d6">203.0.113.0/24</text>
+<text x="206" y="527" fill="#ffc783">DC-02 · log-mirror-01</text><text x="206" y="550">out-of-band telemetry</text>
+<text x="634" y="527">ir-ws-17</text><text x="634" y="550" fill="#a2c2d6">OFFLINE · W-402</text>
+</g></g></svg>
