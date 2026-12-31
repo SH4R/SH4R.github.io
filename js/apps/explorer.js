@@ -59,15 +59,14 @@
     }
     const path = systemFiles.join(directory, entry.name);
     if (path === "/home/hannah/Downloads/Backstage-Pass.desktop") return simulation.backstage();
-    if (path === systemFiles.about) return openApp("about");
+    if (entry.app==="portfolio") return portfolioContent.open();
     if (entry.app && openApp(entry.app)) return;
     openApp("explorer");
     navigate(path, entry.directory ? null : entry);
   }
 
   function fileButton(directory, entry, onDesktop) {
-    const isAbout = systemFiles.join(directory, entry.name) === systemFiles.about;
-    const label = isAbout ? tr("O mnie","About me") : uiLabel(entry.app==="settings" ? "Ustawienia" : entry.label ?? entry.name);
+    const label = uiLabel(entry.app==="settings" ? "Ustawienia" : entry.label ?? entry.name);
     const element = createButton(onDesktop ? label : entry.name, () => launch(directory, entry));
     const folderIcon = directory === systemFiles.home ? homeIcons.get(entry.name) : null;
     const fileIcon = entry.trash ? (user==="guest" && systemFiles.trashItems().length>0 ? "bin-full" : "bin") : entry.href?.startsWith("https://github.com/") ? "github" : appIcons[entry.app] ?? "file";
@@ -75,6 +74,11 @@
     const path=systemFiles.join(directory,entry.name);
     const {owner,group,mode}=systemFiles.stat(path,entry.directory);
     element.dataset.path=path;
+    if(entry.app==="portfolio"){
+      element.classList.add("portfolio-shortcut");
+      element.setAttribute("aria-haspopup","dialog");
+      element.setAttribute("aria-controls","portfolio-card");
+    }
     element.dataset.permissions=mode+"  "+owner+":"+group;
     if(!onDesktop){
       element.title=element.dataset.permissions;
@@ -93,7 +97,7 @@
       element.replaceChildren(icon, caption);
       element.title = label;
       desktopGrid.enableDragging(element, entry.name);
-      const app = windows.find(item => item.panel.id === (isAbout ? "about" : entry.app));
+      const app = windows.find(item => item.panel.id === entry.app);
       if (app) {
         app.shortcut = element;
         element.setAttribute("aria-controls", app.panel.id);
@@ -143,7 +147,7 @@
         }
         const text = await systemFiles.read(path);
         if (request !== revision) return;
-        if (systemFiles.isPolicy(path)) {
+        if (systemFiles.isPolicy(path) || path.startsWith(systemFiles.desktop+"/Skills/") && path.endsWith(".md")) {
           const policy = renderMarkdown(text);
           policy.className = "privacy-text";
           content.replaceChildren(policy);
@@ -191,27 +195,13 @@
   async function renderDesktop() {
     try {
       const entries = await systemFiles.list(systemFiles.desktop);
+      entries.sort((a,b)=>Number(b.app==="portfolio")-Number(a.app==="portfolio"));
       desktopFiles.replaceChildren(...entries.map(entry => fileButton(systemFiles.desktop, entry, true)));
       desktopGrid.layoutShortcuts();
     } catch (error) {
       const message = document.createElement("div");
       failed(message, error, renderDesktop);
       desktopFiles.replaceChildren(message);
-    }
-  }
-
-  const about = document.querySelector("#about-content");
-  async function readAbout() {
-    try {
-      const text = await systemFiles.read(systemFiles.about);
-      const [title, ...lines] = text.trim().split(/\r?\n/);
-      const heading = document.createElement("h1");
-      heading.textContent = title;
-      const description = document.createElement("p");
-      description.textContent = lines.join("\n").trim();
-      about.replaceChildren(heading, description);
-    } catch (error) {
-      failed(about, error, readAbout);
     }
   }
 
@@ -244,7 +234,6 @@
   });
   window.addEventListener("refreshfolder",render);
   window.addEventListener("resume",()=>{render();renderDesktop()});
-  document.querySelector("#about").addEventListener("appopen", readAbout);
   renderDesktop();
   render();
 })();

@@ -1,5 +1,0 @@
-Podstawy pracy w SOC
-
-• Na scenariuszach szkoleniowych ćwiczę wstępną ocenę alertu. Przy serii nieudanych logowań na konto administratora sprawdzam źródło prób, ich czas i to, czy później wystąpiło udane logowanie.
-• Potrafię wskazać, jakie informacje przekazać analitykowi drugiej linii: konto, źródło zdarzeń, kolejność prób i powód eskalacji.
-• Rozróżniam rolę IDS, IPS i SIEM. Podczas ćwiczeń korzystałem też z Wiresharka do przeglądania przechwyconego ruchu sieciowego.

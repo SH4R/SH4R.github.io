@@ -42,6 +42,8 @@
   <script src="./js/apps/settings.js" defer></script>
   <script src="./js/apps/contact.js" defer></script>
   <script src="./js/core/epilogues.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/portfolio.css">
+  <script src="./js/apps/portfolio.js" defer></script>
   <script src="./js/apps/incident.js" defer></script>
 </head>
 <body>
@@ -53,7 +55,7 @@
         <nav id="app-menu" aria-label="Menu aplikacji"></nav>
       </div>
     </details>
-    <button id="portfolio-open" hidden>Portfolio</button>
+    <button id="portfolio-open" aria-haspopup="dialog" aria-controls="portfolio-card"><svg aria-hidden="true"><use href="./assets/icons.svg#portfolio"/></svg>Portfolio</button>
     <nav id="tasks" aria-label="Pasek zadań"></nav>
     <button id="notifications" type="button" aria-expanded="false" aria-controls="notification-list"><svg aria-hidden="true"><use href="./assets/icons.svg#bell"/></svg></button>
     <button id="lang-switch" type="button"></button><button type="button" id="session-power"><svg aria-hidden="true"><use href="./assets/icons.svg#power"/></svg></button>
@@ -77,13 +79,6 @@
           <div class="theme-options"></div>
         </fieldset>
       </div>
-    </section>
-    <section class="app-window" id="about" data-name="O mnie" aria-labelledby="about-title" hidden>
-      <header class="title-bar">
-        <span id="about-title">O mnie.txt</span>
-        <button class="close" type="button" data-close aria-label="Zamknij okno O mnie">×</button>
-      </header>
-      <div class="document" id="about-content" aria-live="polite"></div>
     </section>
     <section class="app-window" id="contact" data-name="Kontakt" aria-labelledby="contact-title" hidden>
       <header class="title-bar">

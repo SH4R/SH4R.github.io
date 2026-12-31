@@ -1,5 +1,0 @@
-Linux
-
-• Korzystam z Kali Linux w maszynie wirtualnej oraz ze środowiska AttackBox podczas ćwiczeń na TryHackMe.
-• Poruszam się po systemie plików z terminala. Używam pwd, ls i cd, a w ścieżkach rozróżniam katalog główny (/), domowy (~) i nadrzędny (..).
-• Odczytuję pliki tekstowe za pomocą cat. Kiedy szukam konkretnego wpisu, używam grep, żeby wyświetlić pasujące wiersze.

@@ -31,6 +31,7 @@ function renderMarkdown(text) {
   let paragraph = [];
   let list = null;
   let code = null;
+  let table = null;
   function flushParagraph() {
     if (!paragraph.length) return;
     const p = document.createElement("p");
@@ -39,7 +40,26 @@ function renderMarkdown(text) {
     paragraph = [];
   }
   for (const line of text.replace(/\r\n?/g, "\n").split("\n")) {
-    if (/^```/.test(line)) {
+    const cells = !code && /^\|.*\|\s*$/.test(line) ? line.trim().slice(1,-1).split("|").map(cell=>cell.trim()) : null;
+    if (!cells) table = null;
+    if (cells) {
+      flushParagraph();
+      list = null;
+      if (cells.every(cell=>/^:?-{3,}:?$/.test(cell))) continue;
+      const header = !table;
+      if (header) {
+        table = document.createElement("table");
+        article.append(table);
+      }
+      const section = header ? table.createTHead() : table.tBodies[0] || table.createTBody();
+      const row = section.insertRow();
+      for (const value of cells) {
+        const cell = document.createElement(header ? "th" : "td");
+        if (header) cell.scope = "col";
+        appendInline(cell,value);
+        row.append(cell);
+      }
+    } else if (/^```/.test(line)) {
       flushParagraph();
       list = null;
       if (code) code = null;

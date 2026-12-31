@@ -1,13 +1,11 @@
-# Pulpit portfolio
+## sh4rOS
+**HTML5 · CSS3 · JavaScript · GitHub Pages**
 
-Buduję interaktywne portfolio w stylu pulpitu Linuxa. Gość może otworzyć aplikację z menu lub bocznego panelu i przeglądać projekty jak pliki.
+Interaktywne portfolio w formie pulpitu inspirowanego Linuksem. Okna, profile, uprawnienia, terminal i system plików działają w przeglądarce. Postępy i ustawienia są zapisywane lokalnie.
 
-## Jak to działa
+Formularz kontaktowy korzysta z Formspree i Cloudflare Turnstile. Strona ma politykę Content Security Policy. Projekt rozwijam z pomocą AI, a zmiany wersjonuję w Git.
 
-- HTML opisuje pulpit, panel i zawartość okien.
-- CSS odpowiada za układ, tapetę i kolory motywu Kali.
-- JavaScript obsługuje przesuwanie, zmianę rozmiaru i przełączanie okien.
+## Incident 0xDEAD
+**Analiza incydentów · Mini SIEM · CTF**
 
-## Pliki projektów
-
-Folder pobiera listę plików z `data/filesystem.json`. Każdy opis jest osobnym dokumentem, więc kolejny projekt mogę dodać bez zmiany kodu strony.
+W fikcyjnej sprawie Acheron Systems gracz sprawdza, czy dowody potwierdzają wnioski autora raportu. Porównuje logi SSH, VPN, zapory i kontroli dostępu, odtwarza oś czasu, sprawdza sumy SHA-256 i uzasadnia ustalenia źródłami. Śledztwo ma pięć zakończeń.

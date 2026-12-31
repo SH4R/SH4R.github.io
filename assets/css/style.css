@@ -219,7 +219,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .places > span { display: none; }
   .places button { overflow: hidden; white-space: nowrap; font-size: 0; justify-content: center; gap: 0; }
 }
-#explorer-content pre, #about-content p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#explorer-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #explorer-content pre { margin: 0; }
 #explorer-content a { color: var(--accent); }
 #explorer button:disabled { opacity: .5; cursor: default; }

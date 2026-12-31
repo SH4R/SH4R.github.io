@@ -80,4 +80,10 @@
   </symbol>
   <symbol id="bin" viewBox="0 0 48 48"><path d="M10 13h28l-3 29H13Z" fill="#8099b4" stroke="#bdd5e7" stroke-width="2"/><path d="M7 9h34M19 5h10M19 18l1 18m9-18-1 18" fill="none" stroke="#edf6ff" stroke-width="4" stroke-linecap="round"/></symbol>
   <symbol id="bin-full" viewBox="0 0 48 48"><use href="#bin"/><path fill="#ffc34c" d="M14 4h19v23H14z"/><path stroke="#745422" stroke-width="2" d="M17 10h13m-13 5h13m-13 5h9"/></symbol>
+  <symbol id="portfolio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16q3.5-5 7 0M15 10h4m-4 4h3"/>
+  </symbol>
+  <symbol id="work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 12v4"/></symbol>
+  <symbol id="skills" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
 </svg>

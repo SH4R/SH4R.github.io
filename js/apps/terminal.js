@@ -246,7 +246,7 @@
       }
       case "date":return new Date().toLocaleString(tr("pl-PL","en-GB"));
       case "history":return history.map((line,i)=>(i+1)+"  "+line).join("\n");
-      case "about":return files.read(files.about);
+      case "about":return portfolioContent.read("about-me.md");
       case "contact":openApp("contact");return;
       case "clear":log.replaceChildren();return;
       case "exit":

@@ -1,5 +1,0 @@
-Windows
-
-• Rozpoznaję adres z zakresu 169.254.0.0/16. Gdy widzę go na stacji, która powinna dostać adres przez DHCP, sprawdzam, czy klient otrzymał dzierżawę.
-• Rozumiem rolę domeny Active Directory i jednostek organizacyjnych (OU) w porządkowaniu kont użytkowników i komputerów.
-• Potrafię wyjaśnić, dlaczego pracownik może zalogować się do domeny, a mimo to otrzymać odmowę dostępu do folderu. Rozróżniam sprawdzenie tożsamości i sprawdzenie uprawnień.

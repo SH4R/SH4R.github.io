@@ -1,13 +1,4 @@
-#portfolio-open{border:1px solid var(--accent);color:var(--accent);background:var(--panel);padding:.38rem .55rem;border-radius:.32rem;font-weight:600}
-#portfolio-card{width:min(43rem,94vw);max-height:88dvh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:clamp(.85rem,3vw,1.65rem);border-radius:.6rem;box-shadow:var(--elevation);line-height:1.55}
-#portfolio-card::backdrop{background:#050a14bb}
-#portfolio-card header,#portfolio-card nav{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-#portfolio-card header{justify-content:space-between;font-size:1.15rem}
-#portfolio-card nav{margin:1rem 0}
-#portfolio-card a{color:var(--accent);overflow-wrap:anywhere}
-#portfolio-card article{margin:1rem 0;padding:.85rem;background:var(--canvas);border-radius:.45rem;overflow-wrap:anywhere}
-#portfolio-card pre{white-space:pre-wrap;font:inherit;margin:0}
-#portfolio-card summary,#case-body summary{cursor:pointer;color:var(--accent);padding:.42rem 0}
+#case-body summary{cursor:pointer;color:var(--accent);padding:.42rem 0}
 #incident{container-type:inline-size}
 #case-body{display:grid;grid-template-columns:11.2rem minmax(0,1fr);flex:1;min-height:0;background:var(--canvas);font: .89rem/1.5 system-ui,sans-serif}
 #case-view,#case-nav{overflow:auto;overscroll-behavior:contain}
@@ -15,11 +6,11 @@
 #case-view article{padding:clamp(.85rem,3cqw,1.65rem)}
 #case-body h2{margin:.25rem 0 .85rem;font-size:1.35rem}
 #case-body small{font: .73rem/1.5 monospace;letter-spacing:.04em;color:var(--muted)}
-#case-body :is(input,select,button),#portfolio-card button{max-width:100%;min-width:0;font:inherit;padding:.5rem .65rem;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:.32rem;margin:.18rem 0}
+#case-body :is(input,select,button){max-width:100%;min-width:0;font:inherit;padding:.5rem .65rem;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:.32rem;margin:.18rem 0}
 #case-body :is(input,select){width:100%}
 #case-body button{display:block;text-align:left}
 #case-nav button{width:100%;border-color:transparent;background:transparent}
-#case-body button:is(:hover,[aria-pressed=true]),#portfolio-card button:is(:hover,[aria-pressed=true]),#portfolio-open:hover{background:var(--selected);border-color:var(--accent)}
+#case-body button:is(:hover,[aria-pressed=true]){background:var(--selected);border-color:var(--accent)}
 #case-body section{padding:.75rem 0;border-bottom:1px solid var(--border)}
 .timeline-row{display:grid;grid-template-columns:minmax(0,1fr) 6rem minmax(0,1.1fr);max-width:45rem;align-items:center;gap:.5rem;border-bottom:1px solid var(--border);padding:.25rem 0}
 /* Keep the arrow inside the select's own hit area. */
@@ -55,7 +46,6 @@
 }
 @media(max-width:480px){
   .system-bar:has(#portfolio-open:not([hidden])) .panel-clock{display:none}
-  #portfolio-open{padding:.3rem;font-size:.73rem}
 }
 
 #case-nav button:disabled{opacity:.52;cursor:default}

@@ -14,54 +14,6 @@
   const get=k=>os.get("case:"+k);
   const set=(k,v)=>os.set("case:"+k,v);
   const seen=p=>get("seen:"+p)==="1";
-  const portfolio=$("#portfolio-card");
-  const opener=$("#portfolio-open");
-  opener.hidden=user!=="guest";
-  opener.onclick=()=>{
-    const head=node("header");
-    head.append(node("strong","Szymon Harciarek"),button(tr("Zamknij","Close"),()=>portfolio.close()));
-    const tabs=node("nav"), content=node("article");
-    const email=node("a","sh4rcybersecurity@gmail.com");
-    email.href="mailto:"+email.textContent;
-    portfolio.replaceChildren(head,tabs,content,email);
-    portfolio.showModal();
-    let revision=0;
-    async function show(tab,load){
-      const token=++revision;
-      for(const b of tabs.children)b.setAttribute("aria-pressed",String(b===tab));
-      content.replaceChildren(node("p",tr("Wczytywanie…","Loading…")));
-      try{
-        const items=await load();
-        if(token===revision){content.replaceChildren(...items);content.scrollTop=0}
-      }catch{if(token===revision)content.textContent=tr("Nie można wczytać dokumentu.","Document unavailable.")}
-    }
-    const add=(name,load)=>{
-      const tab=button(name,()=>show(tab,load));
-      tabs.append(tab);
-    };
-    const read=path=>systemFiles.read(systemFiles.desktop+"/"+path);
-    add(tr("O mnie","About"),async()=>[node("pre",await read("O mnie.txt"))]);
-    add(tr("Doświadczenie i certyfikaty","Experience & certificates"),async()=>{
-      const text=await read("Doświadczenie i certyfikaty.txt");
-      return [node("pre",text.includes("[Stanowisko lub rola]")?tr("Sekcja w przygotowaniu.","This section is in progress."):text)];
-    });
-    add(tr("Umiejętności","Skills"),async()=>{
-      const entries=await systemFiles.list(systemFiles.desktop+"/Skills");
-      return Promise.all(entries.filter(e=>e.name.endsWith(".txt")).map(async e=>{
-        const details=node("details");
-        details.append(node("summary",e.name.slice(0,-4)),node("pre",await read("Skills/"+e.name)));
-        return details;
-      }));
-    });
-    add(tr("Projekty","Projects"),async()=>Promise.all(Array.from(await projectFiles.list(),async ([name,src])=>{
-      const section=node("section");
-      const text=await projectFiles.read(src);
-      section.append(node("h3",name),src.endsWith(".md")?renderMarkdown(text):node("pre",text));
-      return section;
-    })));
-    tabs.firstChild.click();
-  };
-
   const panel=$("#incident"), nav=$("#case-nav"), view=$("#case-view");
   const tools=["Case Manager","Log Viewer","Mini SIEM","Network Monitor","Mail Client","Metadata Viewer","Hex Viewer","Decryption Utility","Hash Utility","Incident Report","Shift Handbook"];
   let tab=0;

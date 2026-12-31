@@ -236,13 +236,6 @@
       "label": "Kontakt"
     },
     {
-      "name": "Doświadczenie i certyfikaty.txt"
-    },
-    {
-      "name": "experience",
-      "directory": true
-    },
-    {
       "name": "explorer.desktop",
       "app": "explorer",
       "label": "Eksplorator"
@@ -258,12 +251,9 @@
       "label": "Incident 0xDEAD"
     },
     {
-      "name": "O mnie.txt"
-    },
-    {
-      "name": "projects.desktop",
-      "app": "projects",
-      "label": "Projekty"
+      "name": "Portfolio.desktop",
+      "app": "portfolio",
+      "label": "Portfolio"
     },
     {
       "name": "recovery_notice.txt"
@@ -283,22 +273,69 @@
       "label": "Terminal"
     }
   ],
-  "/home/guest/Desktop/experience": [],
   "/home/guest/Desktop/Skills": [
     {
-      "name": "Linux.txt"
+      "name": "Currently-Learning",
+      "directory": true
     },
     {
-      "name": "Network.txt"
+      "name": "Cybersecurity",
+      "directory": true
     },
     {
-      "name": "PowerShell.txt"
+      "name": "Development",
+      "directory": true
     },
     {
-      "name": "SOC.txt"
+      "name": "Linux",
+      "directory": true
     },
     {
-      "name": "Windows.txt"
+      "name": "Networking",
+      "directory": true
+    },
+    {
+      "name": "Tools",
+      "directory": true
+    },
+    {
+      "name": "Windows",
+      "directory": true
+    }
+  ],
+  "/home/guest/Desktop/Skills/Currently-Learning": [
+    {
+      "name": "learning.md"
+    }
+  ],
+  "/home/guest/Desktop/Skills/Cybersecurity": [
+    {
+      "name": "security.md"
+    }
+  ],
+  "/home/guest/Desktop/Skills/Development": [
+    {
+      "name": "development.md"
+    }
+  ],
+  "/home/guest/Desktop/Skills/Linux": [
+    {
+      "name": "linux.md"
+    }
+  ],
+  "/home/guest/Desktop/Skills/Networking": [
+    {
+      "name": "networking.md"
+    }
+  ],
+  "/home/guest/Desktop/Skills/Tools": [
+    {
+      "name": "tools.md"
+    }
+  ],
+  "/home/guest/Desktop/Skills/Windows": [
+    {
+      "name": "windows.md"
     }
   ],
   "/home/guest/Documents": [

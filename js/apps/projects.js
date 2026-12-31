@@ -61,5 +61,8 @@
   }
 
   back.addEventListener("click", () => renderDirectory(path.textContent.slice(directory.length)));
+  window.addEventListener("localechange",()=>{
+    if(!back.hidden)openFile(path.textContent.slice(directory.length));
+  });
   loadDirectory();
 })();

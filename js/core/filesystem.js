@@ -89,6 +89,13 @@ function filesFor(user) {
   const join = (directory, name) => (directory === "/" ? "" : directory) + "/" + name;
 
   function url(path, entry, language=os.lang) {
+    if(language==="en"){
+      const skills=desktop+"/Skills/";
+      if(path.startsWith(skills) && path.endsWith(".md")){
+        return "./data/portfolio/en/skills/"+path.slice(skills.length).split("/").map(encodeURIComponent).join("/");
+      }
+      if(parent(path)===home+"/projects" && entry.source==="portfolio.md")return "./data/portfolio/en/projects/portfolio.md";
+    }
     const translation=caseAsset(path,language);
     if(translation)return translation;
     // Ścieżka w terminalu jest wirtualna. Na serwerze plik leży w system/ i może mieć nazwę source.
@@ -124,7 +131,7 @@ function filesFor(user) {
   }
 
 
-  return { sealed, stat, groups, home, desktop, about: desktop + "/O mnie.txt", privacyForLanguage, isPolicy, trash, inTrash, trashItems, restore, list, parent, join, url, read };
+  return { sealed, stat, groups, home, desktop, privacyForLanguage, isPolicy, trash, inTrash, trashItems, restore, list, parent, join, url, read };
 }
 const systemFiles = filesFor(user);
 
@@ -146,7 +153,8 @@ const projectFiles = {
     if (typeof source !== "string" || !/^[^/\\:]+\.(md|txt)$/i.test(source)) {
       throw new Error("Nieprawidłowa ścieżka pliku.");
     }
-    const response = await fetch("./system/home/guest/projects/" + encodeURIComponent(source));
+    const folder=source==="portfolio.md" && os.lang==="en" ? "./data/portfolio/en/projects/" : "./system/home/guest/projects/";
+    const response = await fetch(folder + encodeURIComponent(source));
     if (!response.ok) throw new Error("Nie udało się odczytać pliku.");
     return response.text();
   }
